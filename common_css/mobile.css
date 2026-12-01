@@ -1,36 +1,34 @@
 /* =========================================================
    スマホ・タブレット用のヘッダー（幅768px以下）
-   メニューを☰ボタンの中にしまう
+   左にハンバーガー、中央にタイトル、右にモード切替
    ========================================================= */
 @media (max-width: 768px) {
     header {
-        padding: 0 12px 0 10px;
-        gap: 6px;
-    }
-
-    .logo {
-        font-size: 15px;
+        padding: 0 12px;
         gap: 8px;
     }
 
-    .logo_mark {
-        width: 12px;
-        height: 12px;
-    }
-
-    /* ☰ボタンを表示 */
+    /* ☰ボタンを表示（左） */
     .menu_button {
         display: flex;
+        justify-self: start;
     }
 
-    /* モード切替ボタンを右端に */
-    .mode_button {
-        margin-left: auto;
+    /* タイトルを中央に */
+    .logo {
+        justify-self: center;
+        font-size: 18px;
+        gap: 8px;
+    }
+
+    .logo_cat {
+        width: 26px;
+        height: 21px;
     }
 
     /* メニューはヘッダーの下に、画面いっぱいに広げて出す。ふだんは隠しておく */
     nav {
-        position: absolute;
+        position: absolute;    /* グリッドの場所を使わないので、3つの並びに影響しない */
         top: 100%;
         left: 0;
         right: 0;
@@ -38,7 +36,6 @@
         height: calc(100dvh - var(--header-height));   /* スマホのアドレスバーを除いた高さ */
         flex-direction: column;
         gap: 0;
-        margin: 0;
         padding: 8px 20px;
         background-color: var(--bg);
         opacity: 0;

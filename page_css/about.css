@@ -56,20 +56,25 @@
 }
 
 .profile_avatar {
+    position: relative;
     width: 120px;
     aspect-ratio: 1 / 1;
-    display: grid;
-    place-items: center;
+    overflow: hidden;          /* 円の下のふちから猫が顔を出しているように見せる */
+    border: 1px solid var(--text);
     border-radius: 50%;
-    background-color: var(--text);
-    color: var(--bg);
-    font-size: 48px;
-    font-weight: 800;
-    transition: background-color 0.4s, color 0.4s, transform 0.4s;
 }
 
-/* マウスを乗せると少し回る */
-.profile_avatar:hover {
+.profile_avatar svg {
+    position: absolute;
+    left: 12%;
+    bottom: -2px;
+    width: 76%;
+    transform-origin: 50% 100%;
+    transition: transform 0.4s;
+}
+
+/* マウスを乗せると首をかしげる */
+.profile_avatar:hover svg {
     transform: rotate(-8deg);
 }
 
@@ -168,6 +173,41 @@
     color: var(--bg);
 }
 
+/* 将来の夢（大きな文字） */
+.dream_text {
+    margin-top: 28px;
+    font-size: clamp(26px, 3.2vw, 48px);
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    line-height: 1.3;
+}
+
+/* 使える言語（4列のマス目。スマホでは2列） */
+.skill_list {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    margin: 28px 0 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--border);
+    border-left: 1px solid var(--border);
+}
+
+.skill_list li {
+    padding: 18px 16px;
+    border-right: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    font-weight: 700;
+    text-align: center;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+/* マウスを乗せると白黒反転 */
+.skill_list li:hover {
+    background-color: var(--text);
+    color: var(--bg);
+}
+
 /* 目標（左に番号、右に状態） */
 .goal_list {
     margin: 0;
@@ -198,19 +238,6 @@
     border-radius: 999px;
     font-size: 12px;
     white-space: nowrap;
-}
-
-/* 達成したものは黒くぬる */
-.goal_done .goal_status {
-    background-color: var(--text);
-    color: var(--bg);
-}
-
-/* これからのものは点線 */
-.goal_next .goal_status {
-    border-style: dashed;
-    color: var(--text-soft);
-    border-color: var(--text-soft);
 }
 
 /* ---------- スマホ：必要な情報だけを見やすく ---------- */
@@ -246,7 +273,6 @@
     .profile_avatar {
         width: 64px;
         grid-row: span 2;
-        font-size: 26px;
     }
 
     .profile_name {
@@ -265,6 +291,14 @@
 
     .profile_links {
         margin-top: 20px;
+    }
+
+    .skill_list {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .skill_list li {
+        padding: 14px 12px;
     }
 
     .goal_list li {

@@ -1,12 +1,15 @@
 /* =========================================================
    ヘッダー
+   PC  ：左にタイトル、中央にメニュー、右にモード切替
+   （スマホの並びは mobile.css）
    ========================================================= */
 header {
     position: sticky;              /* スクロールしても上にくっついてくる */
     top: 0;
     z-index: 100;
     height: var(--header-height);  /* 中身を読み込む前から高さを確保（ガタつき防止） */
-    display: flex;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;   /* 左・中央・右の3つの場所を作る */
     align-items: center;
     gap: 12px;
     padding: 0 var(--gutter);      /* 左右のすき間を .container とそろえる */
@@ -15,38 +18,36 @@ header {
     transition: background-color 0.4s, border-color 0.4s;
 }
 
-/* ---------- ロゴ ---------- */
+/* ---------- タイトル（左） ---------- */
 .logo {
+    justify-self: start;
     display: flex;
     align-items: center;
     gap: 10px;
     color: var(--text);
     text-decoration: none;
-    font-size: 17px;
+    font-size: 20px;
     font-weight: 800;
     letter-spacing: 0.02em;
     white-space: nowrap;
 }
 
-/* ロゴの前の小さな黒い四角（マウスを乗せると45度回ってひし形に） */
-.logo_mark {
-    width: 14px;
-    height: 14px;
+.logo_cat {
+    width: 30px;
+    height: 24px;
     flex-shrink: 0;
-    background-color: var(--text);
     transition: transform 0.4s;
 }
 
-.logo:hover .logo_mark {
-    transform: rotate(45deg);
+.logo:hover .logo_cat {
+    transform: rotate(-10deg);
 }
 
-/* ---------- メニュー ---------- */
+/* ---------- メニュー（中央） ---------- */
 nav {
+    justify-self: center;
     display: flex;
-    gap: 36px;
-    margin-left: auto;             /* 右側に寄せる */
-    margin-right: 20px;
+    gap: 40px;
 }
 
 nav a {
@@ -91,6 +92,11 @@ nav a.is_current::after {
     transform: scaleX(1);
 }
 
+/* ---------- モード切替（右） ---------- */
+.mode_button {
+    justify-self: end;
+}
+
 /* ---------- ハンバーガーボタン（パソコンでは隠す。スマホ用は mobile.css） ---------- */
 .menu_button {
     display: none;
@@ -107,7 +113,6 @@ nav a.is_current::after {
     cursor: pointer;
 }
 
-/* 3本線 → 2本線のシンプルな形 */
 .menu_button span {
     display: block;
     width: 22px;

@@ -34,6 +34,7 @@ body.dark {
 
 html {
     scroll-behavior: smooth;
+    scrollbar-gutter: stable;   /* スクロールバーの分の幅を常に確保（ページ移動や読み込みで横にガクッとずれるのを防ぐ） */
 }
 
 body {
@@ -42,7 +43,7 @@ body {
     color: var(--text);
     font-family: "Noto Sans JP", sans-serif;
     line-height: 1.8;
-    overflow-x: hidden;
+    overflow-x: clip;         /* 横のはみ出しを隠す（hidden と違って、上にくっつくヘッダーを邪魔しない） */
     -webkit-font-smoothing: antialiased;
     transition: background-color 0.4s, color 0.4s;
 }
@@ -173,11 +174,47 @@ p {
     color: var(--bg);
 }
 
+/* ---------- 黒猫（白モードでは黒、黒モードでは白に反転） ---------- */
+.cat_fill {
+    fill: var(--text);
+    stroke: var(--text);
+    stroke-width: 4;
+    stroke-linejoin: round;   /* 耳の先を少し丸く */
+    transition: fill 0.4s, stroke 0.4s;
+}
+
+.cat_eye {
+    fill: var(--bg);
+    transition: fill 0.4s;
+}
+
+.cat_pupil {
+    fill: var(--text);
+    transition: fill 0.4s;
+}
+
+/* まばたき */
+.cat_eyes {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: cat_blink 5s infinite;
+}
+
+@keyframes cat_blink {
+    0%, 93%, 100% { transform: scaleY(1); }
+    96%           { transform: scaleY(0.1); }
+}
+
+/* 目玉がマウスを追いかけるとき、なめらかに（animation.js） */
+.cat_pupils {
+    transition: transform 0.2s ease-out;
+}
+
 /* ---------- スクロールで出てくるアニメーション ---------- */
 /* .js は JavaScript が動いているときだけ付く（JSが動かなくても中身が消えないように） */
 .js .reveal {
     opacity: 0;
-    transform: translateY(24px);
+    transform: translateY(16px);
     transition: opacity 0.9s cubic-bezier(0.2, 0.7, 0.2, 1),
                 transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
     transition-delay: var(--delay, 0s);

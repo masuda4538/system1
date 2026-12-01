@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>自己紹介 | Web学習帳</title>
-    <meta name="description" content="プログラミングを勉強中の masuda4538 の自己紹介ページです。">
+    <title>自己紹介 | miffy</title>
+    <meta name="description" content="フルスタックエンジニアを目指す miffy の自己紹介ページです。">
 
     <!-- JavaScript が動いていることを CSS に知らせる（アニメーション用） -->
     <script>document.documentElement.classList.add('js');</script>
@@ -39,17 +39,29 @@
         <section class="page_head">
             <span class="eyebrow page_anim" style="--delay: 0.1s">ABOUT</span>
             <h1 class="page_anim" style="--delay: 0.2s">自己紹介</h1>
-            <p class="page_anim" style="--delay: 0.3s">Webサイトやアプリを作れるようになるために、毎日少しずつ勉強中です。</p>
+            <p class="page_anim" style="--delay: 0.3s">フルスタックエンジニアを目指して、毎日少しずつ勉強中です。</p>
         </section>
 
         <div class="about_layout">
             <!-- ===== 左：プロフィール ===== -->
             <aside class="profile page_anim" style="--delay: 0.4s">
-                <!-- 名前の頭文字のアイコン -->
-                <div class="profile_avatar" aria-hidden="true">M</div>
-                <h2 class="profile_name">masuda4538</h2>
-                <p class="profile_role">プログラミング勉強中</p>
-                <p class="profile_text">プログラミングを勉強中です。Webサイトやアプリを作れるようになりたいです。このサイトも、HTML・CSS・JavaScript を使って自分で作っています。</p>
+                <!-- のぞいている黒猫のアイコン -->
+                <div class="profile_avatar" aria-hidden="true">
+                    <svg viewBox="0 0 100 80">
+                        <path class="cat_fill" d="M8 80 C8 48 13 28 22 18 L20 3 L37 13 C45 10 55 10 63 13 L80 3 L78 18 C87 28 92 48 92 80 Z"></path>
+                        <g class="cat_eyes">
+                            <circle class="cat_eye" cx="36" cy="46" r="12"></circle>
+                            <circle class="cat_eye" cx="64" cy="46" r="12"></circle>
+                            <g class="cat_pupils">
+                                <circle class="cat_pupil" cx="37" cy="47" r="5"></circle>
+                                <circle class="cat_pupil" cx="65" cy="47" r="5"></circle>
+                            </g>
+                        </g>
+                    </svg>
+                </div>
+                <h2 class="profile_name">miffy</h2>
+                <p class="profile_role">エンジニア志望・就活中</p>
+                <p class="profile_text">フルスタックエンジニアを目指して、Webサイトやシステムの開発に取り組んでいます。このサイトも HTML・CSS・JavaScript で自分で作っています。</p>
                 <ul class="profile_links">
                     <li>
                         <a href="https://github.com/masuda4538" target="_blank" rel="noopener">
@@ -69,33 +81,47 @@
             <!-- ===== 右：中身 ===== -->
             <div class="about_content">
                 <section class="about_block reveal">
-                    <h2>好きなもの <span>LIKES</span></h2>
-                    <!-- ここを自分の好きなものに書き換えてね -->
-                    <ul class="like_list">
-                        <li>好きなもの 1</li>
-                        <li>好きなもの 2</li>
-                        <li>好きなもの 3</li>
+                    <h2>将来の夢 <span>DREAM</span></h2>
+                    <p class="dream_text">フルスタックエンジニアになること。</p>
+                </section>
+
+                <section class="about_block reveal">
+                    <h2>最近の目標 <span>GOALS</span></h2>
+                    <ul class="goal_list">
+                        <li>
+                            <span class="goal_no">01</span>
+                            <span>就活をがんばる</span>
+                            <span class="goal_status">進行中</span>
+                        </li>
+                        <li>
+                            <span class="goal_no">02</span>
+                            <span>システム開発をがんばる</span>
+                            <span class="goal_status">進行中</span>
+                        </li>
                     </ul>
                 </section>
 
                 <section class="about_block reveal">
-                    <h2>目標 <span>GOALS</span></h2>
-                    <ul class="goal_list">
-                        <li class="goal_done">
-                            <span class="goal_no">01</span>
-                            <span>Webサイトを作って公開する</span>
-                            <span class="goal_status">達成</span>
-                        </li>
-                        <li class="goal_doing">
-                            <span class="goal_no">02</span>
-                            <span>JavaScript でアプリを作る</span>
-                            <span class="goal_status">挑戦中</span>
-                        </li>
-                        <li class="goal_next">
-                            <span class="goal_no">03</span>
-                            <span>React に挑戦する</span>
-                            <span class="goal_status">これから</span>
-                        </li>
+                    <h2>使える言語 <span>SKILLS</span></h2>
+                    <ul class="skill_list">
+                        <li>Java</li>
+                        <li>C++</li>
+                        <li>HTML</li>
+                        <li>CSS</li>
+                        <li>JavaScript</li>
+                        <li>Rust</li>
+                        <li>Python</li>
+                        <li>React</li>
+                    </ul>
+                </section>
+
+                <section class="about_block reveal">
+                    <h2>好きなこと <span>LIKES</span></h2>
+                    <ul class="like_list">
+                        <li>ゲーム</li>
+                        <li>ご飯を食べること</li>
+                        <li>スポーツ</li>
+                        <li>本を読む</li>
                     </ul>
                 </section>
             </div>

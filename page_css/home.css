@@ -61,6 +61,7 @@
 }
 
 .hero_bottom {
+    position: relative;              /* のぞいている猫の位置の基準 */
     display: grid;
     grid-template-columns: 1fr auto;   /* 左：説明文、右：ボタン */
     align-items: end;
@@ -143,11 +144,52 @@
     100% { transform: translateX(100%); }
 }
 
+/* ---------- 線の向こうからのぞいている黒猫 ---------- */
+.peek_cat {
+    position: absolute;
+    right: 6%;
+    bottom: 100%;           /* 線のすぐ上に置く */
+    width: 120px;
+    height: 84px;
+    overflow: hidden;       /* 線より下の部分は見えない → 線の向こうから顔を出しているように見える */
+}
+
+.peek_cat svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    transform: translateY(100%);
+    animation: peek 9s 1.2s ease-in-out infinite both;
+}
+
+/* 顔を出して → しばらく見て → 一瞬ひっこむ */
+@keyframes peek {
+    0%       { transform: translateY(100%); }
+    10%, 76% { transform: translateY(6%); }
+    82%      { transform: translateY(75%); }
+    88%, 100%{ transform: translateY(6%); }
+}
+
+/* マウスを乗せると、ぴょこっと首をかしげる */
+.peek_cat:hover svg {
+    animation-play-state: paused;
+}
+
+.peek_cat:hover .cat_whole {
+    transform: rotate(-8deg);
+}
+
+.cat_whole {
+    transform-box: fill-box;
+    transform-origin: 50% 100%;
+    transition: transform 0.3s;
+}
+
 /* ---------- 学んだこと（カード） ---------- */
 /* カード同士の間をあけず、線で区切る */
 .cards {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(3, 1fr);
     border-top: 1px solid var(--border);
     border-left: 1px solid var(--border);
 }
@@ -217,6 +259,36 @@
     opacity: 0.75;
 }
 
+/* カードの中の箇条書き */
+.card_list {
+    margin: 16px 0 0;
+    padding: 0;
+    list-style: none;
+    font-size: 14.5px;
+}
+
+.card_list li {
+    position: relative;
+    padding: 6px 0 6px 18px;
+    border-top: 1px solid var(--border);
+    opacity: 0.85;
+}
+
+.card:hover .card_list li {
+    border-color: rgba(128, 128, 128, 0.35);
+}
+
+/* 先頭の短い線 */
+.card_list li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: calc(6px + 0.9em);   /* 1行目の高さの真ん中 */
+    width: 8px;
+    height: 1px;
+    background-color: currentColor;
+}
+
 .tags {
     display: flex;
     flex-wrap: wrap;
@@ -234,10 +306,10 @@
     opacity: 0.7;
 }
 
-/* ---------- 学習の道のり（PCでは横に並べる） ---------- */
+/* ---------- 最近の学習の道のり（PCでは横に並べる） ---------- */
 .roadmap {
     display: grid;
-    grid-template-columns: repeat(6, 1fr);
+    grid-template-columns: repeat(5, 1fr);
     margin: 0;
     padding: 0;
     list-style: none;
@@ -245,7 +317,7 @@
 
 .roadmap_item {
     position: relative;
-    padding: 40px 24px 0 0;
+    padding: 44px 28px 0 0;
 }
 
 /* 横の線 */
@@ -271,16 +343,19 @@
     border: 1px solid var(--text);
 }
 
-.roadmap_step {
-    font-size: 12px;
+/* 期間（2026.04 — 2026.08 など） */
+.roadmap_period {
+    display: block;
+    font-size: 13px;
     font-weight: 700;
-    letter-spacing: 0.15em;
+    letter-spacing: 0.06em;
     color: var(--text-soft);
+    font-variant-numeric: tabular-nums;   /* 数字の幅をそろえる */
 }
 
 .roadmap_item h3 {
     margin-top: 8px;
-    font-size: clamp(16px, 1.3vw, 20px);
+    font-size: clamp(17px, 1.4vw, 22px);
     font-weight: 800;
 }
 
@@ -290,12 +365,24 @@
     font-size: 14px;
 }
 
-/* これからやること（点線・中が白い丸・点滅） */
-.roadmap_item.is_next::before {
+/* 「現在」のマーク */
+.now_badge {
+    display: inline-block;
+    margin-left: 8px;
+    padding: 0 8px;
+    background-color: var(--text);
+    color: var(--bg);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    vertical-align: 2px;
+}
+
+/* 今やっていること：中が白い丸がふくらむ・線は点線 */
+.roadmap_item.is_now::before {
     background: repeating-linear-gradient(90deg, var(--text) 0 6px, transparent 6px 12px);
 }
 
-.roadmap_item.is_next .roadmap_dot {
+.roadmap_item.is_now .roadmap_dot {
     background-color: var(--bg);
     animation: dot_pulse 1.6s ease-in-out infinite;
 }
@@ -350,9 +437,51 @@
         grid-template-columns: repeat(2, 1fr);
     }
 
+    /* 道のり：たて1列にする（左に期間、右に内容） */
     .roadmap {
-        grid-template-columns: repeat(3, 1fr);
-        row-gap: 48px;
+        grid-template-columns: 1fr;
+    }
+
+    .roadmap_item {
+        display: grid;
+        grid-template-columns: 180px 1fr;
+        gap: 4px 24px;
+        padding: 0 0 36px 40px;
+    }
+
+    /* 横線 → たて線 */
+    .roadmap_item::before {
+        top: 8px;
+        bottom: -8px;
+        left: 7px;
+        right: auto;
+        width: 1px;
+        height: auto;
+    }
+
+    .roadmap_item:last-child::before {
+        display: none;
+    }
+
+    .roadmap_item.is_now::before {
+        background: none;
+    }
+
+    .roadmap_dot {
+        top: 4px;
+    }
+
+    .roadmap_period {
+        padding-top: 1px;
+    }
+
+    .roadmap_item h3 {
+        margin-top: 0;
+    }
+
+    .roadmap_item p {
+        grid-column: 2;
+        margin-top: 0;
     }
 }
 
@@ -375,9 +504,14 @@
     .hero_bottom {
         grid-template-columns: 1fr;   /* 縦に並べる */
         gap: 0;
-        margin-top: 28px;
-        padding-top: 0;
-        border-top: none;
+        margin-top: 64px;             /* 上にのぞいている猫のぶん、すき間をあける */
+        padding-top: 24px;
+    }
+
+    .peek_cat {
+        right: 4px;
+        width: 76px;
+        height: 54px;
     }
 
     .hero_side {
@@ -397,8 +531,20 @@
         gap: 6px 14px;
     }
 
+    /* スマホでは「/」をやめて、小さな枠で囲む（折り返しても見やすいように） */
+    .hero_tech {
+        gap: 6px;
+    }
+
+    .hero_tech li {
+        padding: 2px 10px;
+        border: 1px solid var(--border);
+        border-radius: 999px;
+        letter-spacing: 0.06em;
+    }
+
     .hero_tech li + li::before {
-        margin-right: 14px;
+        content: none;
     }
 
     /* カード：1列にして、アイコンを左に置いたコンパクトな形 */
@@ -414,7 +560,7 @@
     }
 
     .card_icon {
-        grid-row: span 3;
+        grid-row: span 2;
         width: 40px;
         height: 40px;
     }
@@ -443,53 +589,21 @@
         font-size: 14px;
     }
 
-    .tags {
-        display: none;    /* スマホではタグを隠して、すっきりさせる */
+    .card_list {
+        grid-column: 1 / -1;   /* 箇条書きは横いっぱいに */
+        margin-top: 14px;
+        font-size: 14px;
     }
 
-    /* 道のり：たて1列。説明文は隠してタイトルだけ */
-    .roadmap {
-        grid-template-columns: 1fr;
-        row-gap: 0;
-    }
-
+    /* 道のり：期間を上、タイトルを下に。説明文は隠してすっきり */
     .roadmap_item {
-        display: flex;
-        align-items: baseline;
-        gap: 16px;
-        padding: 0 0 24px 32px;
-    }
-
-    /* 横線 → たて線 */
-    .roadmap_item::before {
-        top: 8px;
-        bottom: -8px;
-        left: 7px;
-        right: auto;
-        width: 1px;
-        height: auto;
-    }
-
-    .roadmap_item:last-child::before {
-        display: none;
-    }
-
-    .roadmap_item.is_next::before {
-        background: none;
-    }
-
-    .roadmap_dot {
-        top: 6px;
-    }
-
-    .roadmap_step {
-        flex-shrink: 0;
-        width: 52px;
+        grid-template-columns: 1fr;
+        gap: 2px;
+        padding: 0 0 26px 32px;
     }
 
     .roadmap_item h3 {
-        margin-top: 0;
-        font-size: 16px;
+        font-size: 17px;
     }
 
     .roadmap_item p {

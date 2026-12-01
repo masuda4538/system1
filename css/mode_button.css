@@ -1,3 +1,19 @@
+/* ボタンのデザイン変更 */
+.mode_button {
+    background-color: #4a90e2;  /* ボタンの色（青） */
+    color: white;               /* 文字の色 */
+    border: none;               /* 枠線を消す */
+    border-radius: 8px;         /* 角を丸くする */
+    padding: 10px 20px;         /* 内側の余白（上下 左右） */
+    font-size: 16px;            /* 文字の大きさ */
+    cursor: pointer;            /* マウスを乗せると指マークになる */
+}
+.mode_button:hover {
+    background-color: #357abd;  /* 少し濃い青にする */
+}
+
+
+/* 背景色の色切り替え値 */
 body.dark {
     background-color: #000000;
     color: #FFFFFF;

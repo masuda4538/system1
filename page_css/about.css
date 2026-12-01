@@ -96,39 +96,6 @@
     font-size: 15px;
 }
 
-/* リンク（線で区切ったリスト） */
-.profile_links {
-    margin: 32px 0 0;
-    padding: 0;
-    list-style: none;
-    border-top: 1px solid var(--border);
-}
-
-.profile_links a {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 16px 0;
-    border-bottom: 1px solid var(--border);
-    font-weight: 700;
-    text-decoration: none;
-    transition: padding-left 0.3s;
-}
-
-.profile_links a:hover {
-    padding-left: 8px;
-}
-
-.profile_links svg {
-    width: 18px;
-    height: 18px;
-    transition: transform 0.3s;
-}
-
-.profile_links a:hover svg {
-    transform: translate(3px, -3px);
-}
-
 /* ---------- 右側の中身 ---------- */
 .about_block + .about_block {
     margin-top: clamp(48px, 6vw, 96px);
@@ -180,6 +147,11 @@
     font-weight: 800;
     letter-spacing: -0.01em;
     line-height: 1.3;
+}
+
+/* この中では改行しない（「なるこ／と。」のような変な折り返しを防ぐ） */
+.nowrap {
+    display: inline-block;
 }
 
 /* 使える言語（4列のマス目。スマホでは2列） */
@@ -280,8 +252,7 @@
         font-size: 22px;
     }
 
-    .profile_text,
-    .profile_links {
+    .profile_text {
         grid-column: 1 / -1;   /* 横いっぱいに使う */
     }
 
@@ -289,9 +260,6 @@
         margin-top: 16px;
     }
 
-    .profile_links {
-        margin-top: 20px;
-    }
 
     .skill_list {
         grid-template-columns: repeat(2, 1fr);

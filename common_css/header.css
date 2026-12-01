@@ -12,7 +12,7 @@ header {
     grid-template-columns: 1fr auto 1fr;   /* 左・中央・右の3つの場所を作る */
     align-items: center;
     gap: 12px;
-    padding: 0 var(--gutter);      /* 左右のすき間を .container とそろえる */
+    padding: 0 var(--side);         /* 左右のすき間を .container とそろえる */
     background-color: var(--bg);
     border-bottom: 1px solid var(--border);
     transition: background-color 0.4s, border-color 0.4s;

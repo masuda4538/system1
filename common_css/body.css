@@ -13,6 +13,8 @@
     --border: #E3E3E3;      /* 線 */
 
     --gutter: clamp(20px, 5vw, 80px);   /* 画面の左右のすき間（画面幅に合わせて変わる） */
+    --max-width: 1300px;                 /* PCでの中身の最大の横幅 */
+    --side: max(var(--gutter), calc((100% - var(--max-width)) / 2));   /* ヘッダーなどの左右の余白（中身とそろえる） */
     --header-height: 72px;
 }
 
@@ -72,9 +74,9 @@ p {
     margin: 0;
 }
 
-/* 中身の横幅：画面いっぱいに使う（左右に --gutter のすき間だけあける） */
+/* 中身の横幅：最大1300px。それより狭い画面では左右に --gutter のすき間をあける */
 .container {
-    width: calc(100% - var(--gutter) * 2);
+    width: min(var(--max-width), 100% - var(--gutter) * 2);
     margin-inline: auto;
 }
 
@@ -177,10 +179,16 @@ p {
 /* ---------- 黒猫（白モードでは黒、黒モードでは白に反転） ---------- */
 .cat_fill {
     fill: var(--text);
+    transition: fill 0.4s;
+}
+
+/* しっぽ（線で描く） */
+.cat_tail_line {
+    fill: none;
     stroke: var(--text);
-    stroke-width: 4;
-    stroke-linejoin: round;   /* 耳の先を少し丸く */
-    transition: fill 0.4s, stroke 0.4s;
+    stroke-width: 4.5;
+    stroke-linecap: round;
+    transition: stroke 0.4s;
 }
 
 .cat_eye {

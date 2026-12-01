@@ -38,13 +38,19 @@
 
 .hero_title {
     margin-top: 24px;
-    font-size: clamp(44px, 9vw, 168px);   /* 画面が広いほど大きく（PCでは横いっぱいの大きな文字） */
+    font-size: clamp(40px, 8vw, 112px);   /* 画面が広いほど大きく */
     font-weight: 800;
     line-height: 1.15;
     letter-spacing: -0.02em;
 }
 
-/* 2行目の下に線が引かれるアニメーション */
+/* 「あせらず、」「ゆっくり、」「まったりと」のかたまりの途中では改行しない
+   （スマホでは かたまりごとに3行に分かれる） */
+.title_line {
+    display: inline-block;
+}
+
+/* 最後の行の下に線が引かれるアニメーション */
 .underline {
     background-image: linear-gradient(var(--text), var(--text));
     background-repeat: no-repeat;
@@ -112,7 +118,7 @@
 /* 「SCROLL」の表示と、上下に流れる線 */
 .scroll_hint {
     position: absolute;
-    left: var(--gutter);
+    left: var(--side);
     bottom: 28px;
     display: flex;
     align-items: center;
@@ -150,7 +156,7 @@
     right: 6%;
     bottom: 100%;           /* 線のすぐ上に置く */
     width: 120px;
-    height: 84px;
+    height: 92px;
     overflow: hidden;       /* 線より下の部分は見えない → 線の向こうから顔を出しているように見える */
 }
 
@@ -498,7 +504,7 @@
 
     .hero_title {
         margin-top: 16px;
-        font-size: clamp(36px, 12vw, 56px);
+        font-size: clamp(36px, 11vw, 56px);
     }
 
     .hero_bottom {
@@ -510,8 +516,8 @@
 
     .peek_cat {
         right: 4px;
-        width: 76px;
-        height: 54px;
+        width: 78px;
+        height: 60px;
     }
 
     .hero_side {

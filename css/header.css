@@ -1,0 +1,25 @@
+/* ヘッダー全体 */
+header {
+    display: flex;                   /* 中身を横に並べる */
+    justify-content: space-between;  /* 両端に広げて、間を均等にあける */
+    align-items: center;             /* 縦方向の真ん中にそろえる */
+    padding: 10px 20px;              /* 内側の余白 */
+    border-bottom: 1px solid #ccc;   /* 下に線を引く */
+}
+
+/* サイト名 */
+header h1 {
+    margin: 0;          /* h1にもともと付いている余白を消す */
+    font-size: 24px;
+}
+
+/* メニュー */
+nav {
+    display: flex;      /* メニューのリンクも横に並べる */
+    gap: 16px;          /* リンク同士の間隔 */
+}
+
+nav a {
+    color: inherit;         /* 文字色を周りに合わせる（黒モード対策） */
+    text-decoration: none;  /* 下線を消す */
+}

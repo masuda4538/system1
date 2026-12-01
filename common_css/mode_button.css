@@ -1,20 +1,55 @@
-/* ボタンのデザイン変更 */
+/* モード切替ボタン（角の丸い四角の中にアイコン） */
 .mode_button {
-    background-color: #4a90e2;  /* ボタンの色（青） */
-    color: white;               /* 文字の色 */
-    border: none;               /* 枠線を消す */
-    border-radius: 8px;         /* 角を丸くする */
-    padding: 10px 20px;         /* 内側の余白（上下 左右） */
-    font-size: 16px;            /* 文字の大きさ */
-    cursor: pointer;            /* マウスを乗せると指マークになる */
-}
-.mode_button:hover {
-    background-color: #357abd;  /* 少し濃い青にする */
+    display: flex;                   /* アイコンを真ん中に置くため */
+    align-items: center;
+    justify-content: center;
+    width: 40px;                     /* 正方形にする */
+    height: 40px;
+    padding: 0;
+    background-color: transparent;   /* 背景は透明 */
+    color: inherit;                  /* アイコンの色を文字色に合わせる */
+    border: 1px solid #ccc;          /* 枠線で囲う */
+    border-radius: 10px;             /* 角を丸くする */
+    cursor: pointer;                 /* マウスを乗せると指マークになる */
+    transition: background-color 0.3s;
 }
 
+/* マウスを乗せたとき、うっすら色を付ける */
+.mode_button:hover {
+    background-color: rgba(0, 0, 0, 0.08);
+}
+
+/* アイコンの大きさ */
+.mode_button svg {
+    width: 20px;
+    height: 20px;
+}
+
+/* 白モード：三日月を表示して、太陽は隠す */
+.icon_sun {
+    display: none;
+}
 
 /* 背景色の色切り替え値 */
 body.dark {
     background-color: #000000;
     color: #FFFFFF;
+}
+
+/* 黒モード：太陽を表示して、三日月は隠す */
+body.dark .icon_moon {
+    display: none;
+}
+
+body.dark .icon_sun {
+    display: block;
+}
+
+/* 黒モードのときの枠線とマウスを乗せたときの色 */
+body.dark .mode_button {
+    border-color: #555;
+}
+
+body.dark .mode_button:hover {
+    background-color: rgba(255, 255, 255, 0.15);
 }

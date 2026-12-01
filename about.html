@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>自己紹介 | ねこのWeb学習帳</title>
+    <title>自己紹介 | Web学習帳</title>
     <meta name="description" content="プログラミングを勉強中の masuda4538 の自己紹介ページです。">
 
     <!-- JavaScript が動いていることを CSS に知らせる（アニメーション用） -->
@@ -12,7 +12,7 @@
     <!-- Googleフォントの読み込み -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;800&display=swap" rel="stylesheet">
 
     <!-- 共通のCSS -->
     <link rel="stylesheet" href="./common_css/body.css">
@@ -34,58 +34,42 @@
     <!-- ヘッダー（中身は parts/header.html から読み込む） -->
     <header id="site_header"></header>
 
-    <main class="about_main">
+    <main class="container">
         <!-- ===== ページの見出し ===== -->
-        <section class="page_hero">
-            <div class="container">
-                <span class="eyebrow page_anim" style="--delay: 0.1s">ABOUT</span>
-                <h1 class="page_anim" style="--delay: 0.2s">自己紹介</h1>
-                <p class="page_anim" style="--delay: 0.3s">Webサイトやアプリを作れるようになるために、毎日少しずつ勉強中です。</p>
-            </div>
+        <section class="page_head">
+            <span class="eyebrow page_anim" style="--delay: 0.1s">ABOUT</span>
+            <h1 class="page_anim" style="--delay: 0.2s">自己紹介</h1>
+            <p class="page_anim" style="--delay: 0.3s">Webサイトやアプリを作れるようになるために、毎日少しずつ勉強中です。</p>
         </section>
 
-        <div class="container">
-            <!-- ===== プロフィール ===== -->
-            <section class="profile_card page_anim" style="--delay: 0.4s">
-                <div class="profile_avatar">
-                    <!-- ねこのアイコン -->
-                    <svg viewBox="0 0 120 110" aria-hidden="true">
-                        <path class="c_fur s_fur_join" d="M16 52 L22 10 L52 32 Z" style="stroke-width: 7"></path>
-                        <path class="c_fur s_fur_join" d="M104 52 L98 10 L68 32 Z" style="stroke-width: 7"></path>
-                        <path class="c_pink" d="M24 42 L27 22 L44 33 Z"></path>
-                        <path class="c_pink" d="M96 42 L93 22 L76 33 Z"></path>
-                        <ellipse class="c_fur" cx="60" cy="64" rx="48" ry="42"></ellipse>
-                        <path class="s_dark" d="M51 26 q3 7 1 13 M60 24 v15 M69 26 q-3 7 -1 13" style="stroke-width: 3.5"></path>
-                        <ellipse class="c_light" cx="51" cy="80" rx="12.5" ry="9.5"></ellipse>
-                        <ellipse class="c_light" cx="69" cy="80" rx="12.5" ry="9.5"></ellipse>
-                        <ellipse class="c_eye" cx="41" cy="61" rx="7.5" ry="9.5"></ellipse>
-                        <ellipse class="c_eye" cx="79" cy="61" rx="7.5" ry="9.5"></ellipse>
-                        <circle class="c_white" cx="43.5" cy="57.5" r="2.8"></circle>
-                        <circle class="c_white" cx="81.5" cy="57.5" r="2.8"></circle>
-                        <ellipse class="c_pink" cx="27" cy="78" rx="7" ry="4.5" opacity="0.55"></ellipse>
-                        <ellipse class="c_pink" cx="93" cy="78" rx="7" ry="4.5" opacity="0.55"></ellipse>
-                        <path class="c_pink s_pink_join" d="M55 73 h10 l-5 5 z" style="stroke-width: 2.2"></path>
-                        <path class="s_mouth" d="M60 78 q-3 6 -8 3 M60 78 q3 6 8 3" style="stroke-width: 2"></path>
-                    </svg>
-                </div>
+        <div class="about_layout">
+            <!-- ===== 左：プロフィール ===== -->
+            <aside class="profile page_anim" style="--delay: 0.4s">
+                <!-- 名前の頭文字のアイコン -->
+                <div class="profile_avatar" aria-hidden="true">M</div>
+                <h2 class="profile_name">masuda4538</h2>
+                <p class="profile_role">プログラミング勉強中</p>
+                <p class="profile_text">プログラミングを勉強中です。Webサイトやアプリを作れるようになりたいです。このサイトも、HTML・CSS・JavaScript を使って自分で作っています。</p>
+                <ul class="profile_links">
+                    <li>
+                        <a href="https://github.com/masuda4538" target="_blank" rel="noopener">
+                            GitHub
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="https://github.com/masuda4538/system1" target="_blank" rel="noopener">
+                            このサイトのコード
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg>
+                        </a>
+                    </li>
+                </ul>
+            </aside>
 
-                <div class="profile_body">
-                    <h2 class="profile_name">masuda4538</h2>
-                    <span class="profile_role">プログラミング勉強中</span>
-                    <p class="profile_text">
-                        プログラミングを勉強中です。Webサイトやアプリを作れるようになりたいです。<br>
-                        このサイトも、HTML・CSS・JavaScript を使って自分で作っています。
-                    </p>
-                </div>
-            </section>
-
-            <div class="about_grid">
-                <!-- ===== 好きなもの ===== -->
-                <section class="about_box reveal">
-                    <h2>
-                        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 2.9 4.5 6.6 4.1c2.1-.2 3.9.9 5.4 2.8 1.5-1.9 3.3-3 5.4-2.8 3.7.4 5.7 4.3 4.2 7.7C19.5 16.4 12 21 12 21z"/></svg>
-                        好きなもの
-                    </h2>
+            <!-- ===== 右：中身 ===== -->
+            <div class="about_content">
+                <section class="about_block reveal">
+                    <h2>好きなもの <span>LIKES</span></h2>
                     <!-- ここを自分の好きなものに書き換えてね -->
                     <ul class="like_list">
                         <li>好きなもの 1</li>
@@ -94,52 +78,27 @@
                     </ul>
                 </section>
 
-                <!-- ===== 目標 ===== -->
-                <section class="about_box reveal" style="--delay: 0.1s">
-                    <h2>
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg>
-                        目標
-                    </h2>
+                <section class="about_block reveal">
+                    <h2>目標 <span>GOALS</span></h2>
                     <ul class="goal_list">
                         <li class="goal_done">
-                            <span class="goal_mark" aria-hidden="true">✓</span>
-                            <span>Webサイトを作って公開する<span class="goal_status">達成！</span></span>
+                            <span class="goal_no">01</span>
+                            <span>Webサイトを作って公開する</span>
+                            <span class="goal_status">達成</span>
                         </li>
                         <li class="goal_doing">
-                            <span class="goal_mark" aria-hidden="true">…</span>
-                            <span>JavaScript でアプリを作る<span class="goal_status">挑戦中</span></span>
+                            <span class="goal_no">02</span>
+                            <span>JavaScript でアプリを作る</span>
+                            <span class="goal_status">挑戦中</span>
                         </li>
                         <li class="goal_next">
-                            <span class="goal_mark" aria-hidden="true">→</span>
-                            <span>React に挑戦する<span class="goal_status">これから</span></span>
+                            <span class="goal_no">03</span>
+                            <span>React に挑戦する</span>
+                            <span class="goal_status">これから</span>
                         </li>
                     </ul>
                 </section>
             </div>
-
-            <!-- ===== リンク ===== -->
-            <section class="link_cards">
-                <a href="https://github.com/masuda4538" class="link_card reveal" target="_blank" rel="noopener">
-                    <span class="link_icon">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg>
-                    </span>
-                    <span>
-                        <span class="link_title">GitHub</span>
-                        <span class="link_desc">github.com/masuda4538</span>
-                    </span>
-                    <svg class="link_arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-                </a>
-                <a href="https://github.com/masuda4538/system1" class="link_card reveal" style="--delay: 0.1s" target="_blank" rel="noopener">
-                    <span class="link_icon">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
-                    </span>
-                    <span>
-                        <span class="link_title">このサイトのコード</span>
-                        <span class="link_desc">masuda4538/system1</span>
-                    </span>
-                    <svg class="link_arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-                </a>
-            </section>
         </div>
     </main>
 
@@ -148,7 +107,7 @@
 
     <!-- 上に戻るボタン -->
     <button id="to_top" class="to_top" aria-label="ページの上に戻る">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="18 15 12 9 6 15"></polyline></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="18 15 12 9 6 15"></polyline></svg>
     </button>
 
     <!-- JavaScript（include.js は必ず最後） -->

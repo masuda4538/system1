@@ -1,53 +1,28 @@
 /* =========================================================
-   全ページ共通の設定
+   全ページ共通の設定（白黒のシンプルなデザイン）
    ・色はすべて「CSS変数（--名前）」で管理しています
-   ・黒モードのときは body.dark の変数で上書きされます
+   ・黒モードのときは body.dark の変数で白と黒が入れ替わります
    ========================================================= */
 
-/* ---------- 色の変数（白モード） ---------- */
+/* ---------- 色とサイズの変数（白モード） ---------- */
 :root {
-    --bg: #FFF9F1;            /* ページの背景 */
-    --bg-soft: #FFF1DE;       /* 少し濃い背景 */
-    --surface: #FFFFFF;       /* カードなどの背景 */
-    --text: #3A2E27;          /* 文字 */
-    --text-soft: #7A6A5F;     /* うすい文字 */
-    --accent: #F28C38;        /* メインの色（オレンジ） */
-    --accent-strong: #C9661A; /* 濃いオレンジ（文字用） */
-    --accent-soft: #FFE6CC;   /* うすいオレンジ */
-    --sub: #3E9C84;           /* サブの色（ミント） */
-    --sub-soft: #DDF3EB;      /* うすいミント */
-    --border: #F0E1CF;        /* 線 */
-    --header-bg: rgba(255, 249, 241, 0.82);
-    --shadow: 0 10px 30px rgba(186, 120, 60, 0.12);
-    --shadow-strong: 0 18px 40px rgba(186, 120, 60, 0.2);
+    --bg: #FFFFFF;          /* ページの背景 */
+    --bg-soft: #F5F5F5;     /* 少しグレーの背景 */
+    --text: #111111;        /* 文字・線 */
+    --text-soft: #6B6B6B;   /* うすい文字 */
+    --border: #E3E3E3;      /* 線 */
 
-    /* ねこの色 */
-    --cat-fur: #F4B76A;
-    --cat-fur-dark: #DE9447;
-    --cat-light: #FFF5E8;
-    --cat-pink: #F7A1A6;
-    --cat-eye: #3B2F2A;
-    --cat-whisker: #C98A55;
+    --gutter: clamp(20px, 5vw, 80px);   /* 画面の左右のすき間（画面幅に合わせて変わる） */
+    --header-height: 72px;
 }
 
 /* ---------- 色の変数（黒モード） ---------- */
 body.dark {
-    --bg: #1D1A24;
-    --bg-soft: #262230;
-    --surface: #2B2736;
-    --text: #F4ECE4;
-    --text-soft: #B9AEA6;
-    --accent: #FFA552;
-    --accent-strong: #FFB874;
-    --accent-soft: #3E3029;
-    --sub: #7FD3BB;
-    --sub-soft: #233A35;
-    --border: #3A3546;
-    --header-bg: rgba(29, 26, 36, 0.82);
-    --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
-    --shadow-strong: 0 18px 40px rgba(0, 0, 0, 0.5);
-
-    --cat-whisker: #E8C49F;
+    --bg: #0E0E0E;
+    --bg-soft: #181818;
+    --text: #F2F2F2;
+    --text-soft: #9A9A9A;
+    --border: #2A2A2A;
 }
 
 /* ---------- 基本 ---------- */
@@ -58,7 +33,7 @@ body.dark {
 }
 
 html {
-    scroll-behavior: smooth;  /* ページ内リンクでなめらかにスクロール */
+    scroll-behavior: smooth;
 }
 
 body {
@@ -67,7 +42,8 @@ body {
     color: var(--text);
     font-family: "Noto Sans JP", sans-serif;
     line-height: 1.8;
-    overflow-x: hidden;       /* 横にはみ出したものでスクロールしないように */
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
     transition: background-color 0.4s, color 0.4s;
 }
 
@@ -81,14 +57,13 @@ svg {
 }
 
 a {
-    color: var(--accent-strong);
+    color: inherit;
 }
 
 h1,
 h2,
 h3 {
-    font-family: "M PLUS Rounded 1c", "Noto Sans JP", sans-serif;
-    line-height: 1.4;
+    line-height: 1.3;
     margin: 0;
 }
 
@@ -96,49 +71,60 @@ p {
     margin: 0;
 }
 
-/* 中身の横幅をそろえる箱（最大1100px、左右に20pxのすき間） */
+/* 中身の横幅：画面いっぱいに使う（左右に --gutter のすき間だけあける） */
 .container {
-    width: min(1100px, 100% - 40px);
+    width: calc(100% - var(--gutter) * 2);
     margin-inline: auto;
 }
 
 /* ---------- セクション共通 ---------- */
 .section {
-    padding: 96px 0;
+    padding: clamp(64px, 9vw, 140px) 0;
+    border-top: 1px solid var(--border);
 }
 
+/* 見出し：PCでは「番号」と「タイトル」を左右に並べる */
 .section_head {
-    text-align: center;
-    margin-bottom: 48px;
+    display: grid;
+    grid-template-columns: minmax(180px, 1fr) 3fr;
+    gap: 24px;
+    margin-bottom: clamp(32px, 5vw, 72px);
+}
+
+.section_number {
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    color: var(--text-soft);
 }
 
 .section_head h2 {
-    font-size: clamp(26px, 4vw, 36px);   /* 画面幅に合わせて文字の大きさが変わる */
-    margin-top: 12px;
+    font-size: clamp(28px, 3.6vw, 52px);
+    font-weight: 800;
+    letter-spacing: -0.01em;
 }
 
 .section_head p {
+    margin-top: 12px;
     color: var(--text-soft);
-    margin-top: 10px;
 }
 
-/* 小さいラベル（肉球つき） */
+/* 小さいラベル（前に短い線） */
 .eyebrow {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
-    padding: 4px 14px;
-    border-radius: 999px;
-    background-color: var(--accent-soft);
-    color: var(--accent-strong);
+    gap: 10px;
     font-size: 13px;
     font-weight: 700;
-    letter-spacing: 0.08em;
+    letter-spacing: 0.2em;
+    color: var(--text-soft);
 }
 
-.eyebrow svg {
-    width: 14px;
-    height: 14px;
+.eyebrow::before {
+    content: "";
+    width: 28px;
+    height: 1px;
+    background-color: currentColor;
 }
 
 /* ---------- ボタン ---------- */
@@ -146,87 +132,55 @@ p {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 8px;
-    padding: 14px 28px;
-    border-radius: 999px;
+    gap: 10px;
+    padding: 16px 30px;
+    border: 1px solid var(--text);
+    font-size: 15px;
     font-weight: 700;
     text-decoration: none;
-    transition: transform 0.25s, box-shadow 0.25s, background-color 0.25s;
+    transition: background-color 0.3s, color 0.3s;
 }
 
-.btn:hover {
-    transform: translateY(-3px);
+.btn svg {
+    width: 18px;
+    height: 18px;
+    transition: transform 0.3s;
 }
 
+.btn:hover svg {
+    transform: translateX(4px);
+}
+
+/* 黒いボタン（黒モードでは白いボタン） */
 .btn_primary {
-    background-color: var(--accent);
-    color: #FFFFFF;
-    box-shadow: 0 8px 20px rgba(242, 140, 56, 0.35);
+    background-color: var(--text);
+    color: var(--bg);
 }
 
 .btn_primary:hover {
-    box-shadow: 0 12px 28px rgba(242, 140, 56, 0.45);
+    background-color: transparent;
+    color: var(--text);
 }
 
+/* 線だけのボタン */
 .btn_ghost {
-    background-color: var(--surface);
+    background-color: transparent;
     color: var(--text);
-    border: 2px solid var(--border);
 }
 
 .btn_ghost:hover {
-    border-color: var(--accent);
-}
-
-/* ---------- ねこのSVGの色（全ページで使う） ---------- */
-.c_fur { fill: var(--cat-fur); }
-.c_dark { fill: var(--cat-fur-dark); }
-.c_light { fill: var(--cat-light); }
-.c_pink { fill: var(--cat-pink); }
-.c_eye { fill: var(--cat-eye); }
-.c_white { fill: #FFFFFF; }
-
-.s_fur_join {
-    stroke: var(--cat-fur);
-    stroke-width: 10;
-    stroke-linejoin: round;   /* 耳の角を丸くする */
-}
-
-.s_dark {
-    fill: none;
-    stroke: var(--cat-fur-dark);
-    stroke-width: 5;
-    stroke-linecap: round;
-}
-
-.s_pink_join {
-    stroke: var(--cat-pink);
-    stroke-width: 3;
-    stroke-linejoin: round;
-}
-
-.s_mouth {
-    fill: none;
-    stroke: var(--cat-eye);
-    stroke-width: 2.5;
-    stroke-linecap: round;
-}
-
-.s_whisker {
-    fill: none;
-    stroke: var(--cat-whisker);
-    stroke-width: 2;
-    stroke-linecap: round;
+    background-color: var(--text);
+    color: var(--bg);
 }
 
 /* ---------- スクロールで出てくるアニメーション ---------- */
 /* .js は JavaScript が動いているときだけ付く（JSが動かなくても中身が消えないように） */
 .js .reveal {
     opacity: 0;
-    transform: translateY(28px);
-    transition: opacity 0.8s cubic-bezier(0.2, 0.7, 0.2, 1),
-                transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
-    transition-delay: var(--delay, 0s);   /* 少しずつずらして出すための待ち時間 */
+    transform: translateY(24px);
+    transition: opacity 0.9s cubic-bezier(0.2, 0.7, 0.2, 1),
+                transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+    transition-delay: var(--delay, 0s);
 }
 
 .js .reveal.is_visible {
@@ -237,23 +191,21 @@ p {
 /* ---------- 上に戻るボタン ---------- */
 .to_top {
     position: fixed;
-    right: 20px;
-    bottom: 20px;
+    right: var(--gutter);
+    bottom: 24px;
     z-index: 90;
-    width: 52px;
-    height: 52px;
+    width: 48px;
+    height: 48px;
     display: grid;
     place-items: center;
-    border: none;
-    border-radius: 50%;
-    background-color: var(--accent);
-    color: #FFFFFF;
-    box-shadow: var(--shadow-strong);
+    border: 1px solid var(--text);
+    background-color: var(--bg);
+    color: var(--text);
     cursor: pointer;
     opacity: 0;
-    transform: translateY(20px) scale(0.8);
-    pointer-events: none;     /* 見えていないときは押せないように */
-    transition: opacity 0.3s, transform 0.3s;
+    transform: translateY(16px);
+    pointer-events: none;
+    transition: opacity 0.3s, transform 0.3s, background-color 0.3s, color 0.3s;
 }
 
 .to_top.is_show {
@@ -263,22 +215,35 @@ p {
 }
 
 .to_top:hover {
-    transform: translateY(-4px);
+    background-color: var(--text);
+    color: var(--bg);
 }
 
 .to_top svg {
-    width: 24px;
-    height: 24px;
+    width: 20px;
+    height: 20px;
 }
 
 /* ---------- スマホ ---------- */
 @media (max-width: 768px) {
-    .section {
-        padding: 64px 0;
+    :root {
+        --header-height: 60px;
     }
 
     .section_head {
-        margin-bottom: 32px;
+        grid-template-columns: 1fr;   /* 番号とタイトルを縦に */
+        gap: 6px;
+    }
+
+    .btn {
+        padding: 14px 20px;
+    }
+
+    .to_top {
+        right: 16px;
+        bottom: 16px;
+        width: 44px;
+        height: 44px;
     }
 }
 

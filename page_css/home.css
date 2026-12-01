@@ -3,25 +3,25 @@
    ========================================================= */
 
 /* ---------- ヒーロー（一番上の大きなエリア） ---------- */
+/* PCでは画面の高さいっぱいに広げる */
 .hero {
     position: relative;
-    padding: 72px 0 96px;
-    overflow: hidden;          /* 飾りがはみ出しても横スクロールしないように */
+    min-height: calc(100vh - var(--header-height));
+    min-height: calc(100svh - var(--header-height));
+    display: flex;
+    align-items: center;
+    padding: 48px 0 96px;
 }
 
 .hero_inner {
-    position: relative;
-    z-index: 1;
-    display: grid;
-    grid-template-columns: 1.1fr 0.9fr;   /* 左：文章、右：ねこ */
-    align-items: center;
-    gap: 40px;
+    display: flex;
+    flex-direction: column;
 }
 
 /* ページを開いたときに、順番にふわっと出てくる */
 .hero_anim {
     opacity: 0;
-    animation: fade_up 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+    animation: fade_up 1s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
     animation-delay: var(--delay, 0s);
 }
 
@@ -37,643 +37,473 @@
 }
 
 .hero_title {
-    margin-top: 18px;
-    font-size: clamp(34px, 5.6vw, 60px);
+    margin-top: 24px;
+    font-size: clamp(44px, 9vw, 168px);   /* 画面が広いほど大きく（PCでは横いっぱいの大きな文字） */
     font-weight: 800;
-    letter-spacing: 0.02em;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
 }
 
-/* 文字の下に蛍光ペンを引くアニメーション */
-.marker {
-    background-image: linear-gradient(transparent 62%, var(--accent-soft) 62%);
+/* 2行目の下に線が引かれるアニメーション */
+.underline {
+    background-image: linear-gradient(var(--text), var(--text));
     background-repeat: no-repeat;
-    background-size: 0% 100%;
-    animation: marker_draw 1s 1s ease forwards;
+    background-position: 0 100%;
+    background-size: 0% 0.05em;
+    padding-bottom: 0.06em;
+    animation: underline_draw 1s 1s cubic-bezier(0.6, 0, 0.2, 1) forwards;
 }
 
-/* 黒モードでは蛍光ペンを半透明のオレンジに */
-body.dark .marker {
-    background-image: linear-gradient(transparent 62%, rgba(255, 165, 82, 0.3) 62%);
-}
-
-@keyframes marker_draw {
+@keyframes underline_draw {
     to {
-        background-size: 100% 100%;
+        background-size: 100% 0.05em;
     }
 }
 
+.hero_bottom {
+    display: grid;
+    grid-template-columns: 1fr auto;   /* 左：説明文、右：ボタン */
+    align-items: end;
+    gap: 40px;
+    margin-top: clamp(40px, 5vw, 80px);
+    padding-top: 32px;
+    border-top: 1px solid var(--border);
+}
+
+.hero_side {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+}
+
 .hero_text {
-    margin-top: 20px;
+    max-width: 640px;
     color: var(--text-soft);
-    font-size: 17px;
-    max-width: 520px;
+    font-size: clamp(15px, 1.2vw, 18px);
 }
 
 .hero_buttons {
     display: flex;
-    flex-wrap: wrap;           /* 狭いときは折り返す */
+    flex-wrap: wrap;
     gap: 12px;
-    margin-top: 32px;
 }
 
-/* ---------- 背景の飾り ---------- */
-.hero_blob {
-    position: absolute;
-    border-radius: 50%;
-    filter: blur(40px);
-    opacity: 0.6;
-    animation: blob_drift 12s ease-in-out infinite alternate;
-}
-
-.hero_blob_1 {
-    width: 340px;
-    height: 340px;
-    top: -80px;
-    right: -60px;
-    background-color: var(--accent-soft);
-}
-
-.hero_blob_2 {
-    width: 260px;
-    height: 260px;
-    bottom: -60px;
-    left: -80px;
-    background-color: var(--sub-soft);
-    animation-delay: -6s;
-}
-
-@keyframes blob_drift {
-    to {
-        transform: translate(30px, 40px) scale(1.1);
-    }
-}
-
-/* ふわふわ浮かぶ肉球 */
-.float_paw {
-    position: absolute;
-    width: 26px;
-    height: 26px;
-    color: var(--accent);
-    opacity: 0.25;
-    animation: paw_float 6s ease-in-out infinite;
-}
-
-.float_paw_1 { top: 18%; left: 6%; }
-.float_paw_2 { top: 70%; left: 46%; width: 20px; height: 20px; animation-delay: -2s; }
-.float_paw_3 { top: 12%; left: 52%; width: 18px; height: 18px; animation-delay: -4s; }
-
-@keyframes paw_float {
-    0%, 100% { transform: translateY(0) rotate(-10deg); }
-    50%      { transform: translateY(-16px) rotate(10deg); }
-}
-
-/* 黒モードのときだけ出てくる星 */
-.star {
-    position: absolute;
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background-color: #FFE9A8;
-    box-shadow: 0 0 10px #FFE9A8;
-    opacity: 0;
-    transition: opacity 0.6s;
-}
-
-body.dark .star {
-    animation: twinkle 3s ease-in-out infinite;
-}
-
-.star_1 { top: 14%; left: 12%; }
-.star_2 { top: 30%; left: 44%; animation-delay: -1s !important; }
-.star_3 { top: 10%; right: 10%; animation-delay: -2s !important; }
-.star_4 { top: 62%; right: 6%; width: 4px; height: 4px; animation-delay: -0.5s !important; }
-.star_5 { top: 80%; left: 30%; width: 4px; height: 4px; animation-delay: -1.5s !important; }
-
-@keyframes twinkle {
-    0%, 100% { opacity: 0.2; transform: scale(0.8); }
-    50%      { opacity: 1;   transform: scale(1.2); }
-}
-
-/* ---------- ねこのエリア ---------- */
-.hero_visual {
+/* 使っている技術（HTML / CSS / ...） */
+.hero_tech {
     display: flex;
-    flex-direction: column;
-    align-items: center;
-}
-
-.cat_stage {
-    position: relative;
-    width: min(360px, 78vw);
-    aspect-ratio: 1 / 1;
-    display: grid;
-    place-items: center;
-}
-
-/* ねこの後ろの丸（白モードは太陽、黒モードは月っぽく光る） */
-.cat_stage::before {
-    content: "";
-    position: absolute;
-    inset: 6%;
-    border-radius: 50%;
-    background: radial-gradient(circle at 35% 30%, var(--surface), var(--accent-soft));
-    box-shadow: var(--shadow);
-    transition: background 0.4s;
-}
-
-body.dark .cat_stage::before {
-    background: radial-gradient(circle at 35% 30%, #3B3550, #262230);
-    box-shadow: 0 0 60px rgba(255, 233, 168, 0.15);
-}
-
-/* ねこ本体はボタンにしている（クリック・タップ・キーボードで反応する） */
-.cat_button {
-    position: relative;
-    width: 82%;
+    flex-wrap: wrap;
+    gap: 8px 20px;
+    margin: 24px 0 0;
     padding: 0;
-    border: none;
-    background: none;
-    cursor: pointer;
-    -webkit-tap-highlight-color: transparent;
-}
-
-.cat_svg {
-    display: block;
-    width: 100%;
-    overflow: visible;
-    animation: cat_float 4s ease-in-out infinite;
-}
-
-@keyframes cat_float {
-    0%, 100% { transform: translateY(0); }
-    50%      { transform: translateY(-10px); }
-}
-
-/* クリックしたときのジャンプ（animation.js が is_jump を付ける） */
-.cat_button.is_jump .cat_svg {
-    animation: cat_jump 0.6s cubic-bezier(0.3, 1.6, 0.5, 1);
-}
-
-@keyframes cat_jump {
-    0%   { transform: translateY(0) scale(1, 1); }
-    20%  { transform: translateY(6px) scale(1.06, 0.92); }
-    50%  { transform: translateY(-36px) scale(0.96, 1.06); }
-    80%  { transform: translateY(2px) scale(1.04, 0.96); }
-    100% { transform: translateY(0) scale(1, 1); }
-}
-
-/* しっぽをゆらゆら */
-.cat_tail {
-    transform-box: fill-box;
-    transform-origin: 0% 100%;
-    animation: tail_wag 2.4s ease-in-out infinite alternate;
-}
-
-@keyframes tail_wag {
-    from { transform: rotate(-10deg); }
-    to   { transform: rotate(12deg); }
-}
-
-/* まばたき */
-.cat_eye_blink {
-    transform-box: fill-box;
-    transform-origin: center;
-    animation: blink 4.5s infinite;
-}
-
-@keyframes blink {
-    0%, 92%, 100% { transform: scaleY(1); }
-    95%           { transform: scaleY(0.1); }
-}
-
-/* 目が動くときになめらかに */
-.cat_eye_move {
-    transition: transform 0.15s ease-out;
-}
-
-/* 耳がときどきピクッと動く */
-.cat_ear {
-    transform-box: fill-box;
-    transform-origin: 50% 90%;
-}
-
-.cat_ear_left {
-    animation: ear_twitch_left 5s infinite;
-}
-
-.cat_ear_right {
-    animation: ear_twitch_right 7s infinite;
-}
-
-@keyframes ear_twitch_left {
-    0%, 88%, 100% { transform: rotate(0); }
-    91%           { transform: rotate(-14deg); }
-    94%           { transform: rotate(4deg); }
-}
-
-@keyframes ear_twitch_right {
-    0%, 85%, 100% { transform: rotate(0); }
-    88%           { transform: rotate(14deg); }
-    91%           { transform: rotate(-4deg); }
-}
-
-/* マウスを乗せると首をかしげる */
-.cat_head {
-    transform-box: fill-box;
-    transform-origin: 50% 95%;
-    transition: transform 0.4s;
-}
-
-.cat_button:hover .cat_head,
-.cat_button:focus-visible .cat_head {
-    transform: rotate(-6deg);
-}
-
-/* ほっぺ：なでると赤くなる */
-.cat_blush {
-    opacity: 0.55;
-    transition: opacity 0.3s;
-}
-
-.cat_button.is_jump .cat_blush {
-    opacity: 1;
-}
-
-/* ねこのふきだし */
-.cat_bubble {
-    position: absolute;
-    top: 0;
-    left: 50%;
-    z-index: 2;
-    width: max-content;
-    max-width: min(260px, 80vw);
-    padding: 10px 18px;
-    border-radius: 18px;
-    background-color: var(--surface);
-    border: 2px solid var(--border);
-    box-shadow: var(--shadow);
-    font-weight: 700;
-    text-align: center;
-    opacity: 0;
-    transform: translate(-50%, 10px) scale(0.85);
-    pointer-events: none;
-    transition: opacity 0.3s, transform 0.3s cubic-bezier(0.3, 1.6, 0.5, 1);
-}
-
-/* ふきだしのしっぽ（三角） */
-.cat_bubble::after {
-    content: "";
-    position: absolute;
-    left: 50%;
-    bottom: -9px;
-    width: 14px;
-    height: 14px;
-    background-color: var(--surface);
-    border-right: 2px solid var(--border);
-    border-bottom: 2px solid var(--border);
-    transform: translateX(-50%) rotate(45deg);
-}
-
-.cat_bubble.is_show {
-    opacity: 1;
-    transform: translate(-50%, 0) scale(1);
-}
-
-/* ねこのまわりに浮かぶバッジ */
-.tech_badge {
-    position: absolute;
-    z-index: 1;
-    padding: 6px 14px;
-    border-radius: 999px;
-    background-color: var(--surface);
-    border: 1px solid var(--border);
-    box-shadow: var(--shadow);
-    font-size: 13px;
-    font-weight: 700;
-    animation: badge_float 5s ease-in-out infinite;
-}
-
-.tech_badge_1 { top: 18%; left: -4%; color: #E2602F; }
-.tech_badge_2 { top: 8%; right: 0; color: #2E7BD6; animation-delay: -1.2s; }
-.tech_badge_3 { bottom: 20%; left: -6%; color: #B8860B; animation-delay: -2.4s; }
-.tech_badge_4 { bottom: 12%; right: -4%; color: var(--sub); animation-delay: -3.6s; }
-
-body.dark .tech_badge_1 { color: #FF8A5C; }
-body.dark .tech_badge_2 { color: #6EB0FF; }
-body.dark .tech_badge_3 { color: #E8C35A; }
-
-@keyframes badge_float {
-    0%, 100% { transform: translateY(0); }
-    50%      { transform: translateY(-10px); }
-}
-
-.cat_hint {
-    margin-top: 12px;
+    list-style: none;
     color: var(--text-soft);
     font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
 }
 
-/* ---------- 学んだことカード ---------- */
+.hero_tech li + li::before {
+    content: "/";
+    margin-right: 20px;
+    opacity: 0.5;
+}
+
+/* 「SCROLL」の表示と、上下に流れる線 */
+.scroll_hint {
+    position: absolute;
+    left: var(--gutter);
+    bottom: 28px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    color: var(--text-soft);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.3em;
+}
+
+.scroll_line {
+    position: relative;
+    width: 64px;
+    height: 1px;
+    overflow: hidden;
+    background-color: var(--border);
+}
+
+.scroll_line::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-color: var(--text);
+    animation: scroll_move 2s cubic-bezier(0.6, 0, 0.2, 1) infinite;
+}
+
+@keyframes scroll_move {
+    0%   { transform: translateX(-100%); }
+    100% { transform: translateX(100%); }
+}
+
+/* ---------- 学んだこと（カード） ---------- */
+/* カード同士の間をあけず、線で区切る */
 .cards {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));   /* 入るだけ横に並べる */
-    gap: 20px;
+    grid-template-columns: repeat(4, 1fr);
+    border-top: 1px solid var(--border);
+    border-left: 1px solid var(--border);
 }
 
 .card {
     position: relative;
-    overflow: hidden;
-    padding: 28px 24px;
-    background-color: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 22px;
-    box-shadow: var(--shadow);
-    transition: transform 0.35s, box-shadow 0.35s, background-color 0.4s;
+    display: flex;
+    flex-direction: column;
+    padding: clamp(28px, 2.5vw, 44px);
+    border-right: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    transition: background-color 0.4s, color 0.4s;
 }
 
-/* カードの上に色の線が伸びる */
-.card::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 0;
-    height: 4px;
-    background-color: var(--card-color);
-    transition: width 0.45s;
-}
-
+/* マウスを乗せると白黒が反転 */
 .card:hover {
-    transform: translateY(-8px);
-    box-shadow: var(--shadow-strong);
+    background-color: var(--text);
+    color: var(--bg);
 }
 
-.card:hover::before {
-    width: 100%;
+.card_number {
+    position: absolute;
+    top: clamp(28px, 2.5vw, 44px);
+    right: clamp(28px, 2.5vw, 44px);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    opacity: 0.4;
 }
 
 .card_icon {
-    width: 54px;
-    height: 54px;
+    width: 48px;
+    height: 48px;
     display: grid;
     place-items: center;
-    border-radius: 16px;
-    background-color: var(--card-soft);
-    color: var(--card-color);
+    border: 1px solid currentColor;
+    border-radius: 50%;
     transition: transform 0.4s;
 }
 
 .card:hover .card_icon {
-    transform: rotate(-8deg) scale(1.08);
+    transform: rotate(-12deg);
 }
 
 .card_icon svg {
-    width: 28px;
-    height: 28px;
+    width: 22px;
+    height: 22px;
 }
 
 .card_label {
-    display: block;
-    margin-top: 18px;
-    color: var(--card-color);
-    font-size: 13px;
+    margin-top: 40px;
+    font-size: 12px;
     font-weight: 700;
+    letter-spacing: 0.15em;
+    opacity: 0.6;
 }
 
 .card h3 {
-    margin-top: 2px;
-    font-size: 21px;
+    margin-top: 6px;
+    font-size: clamp(20px, 1.6vw, 26px);
+    font-weight: 800;
 }
 
 .card p {
-    margin-top: 10px;
-    color: var(--text-soft);
+    margin-top: 12px;
     font-size: 14.5px;
+    opacity: 0.75;
 }
 
 .tags {
     display: flex;
     flex-wrap: wrap;
     gap: 6px;
-    margin: 16px 0 0;
-    padding: 0;
+    margin: auto 0 0;      /* 一番下に寄せる */
+    padding: 24px 0 0;
     list-style: none;
 }
 
 .tags li {
     padding: 2px 10px;
+    border: 1px solid currentColor;
     border-radius: 999px;
-    background-color: var(--bg-soft);
-    color: var(--text-soft);
     font-size: 12px;
-    font-weight: 500;
+    opacity: 0.7;
 }
 
-/* カードごとの色 */
-.card_html { --card-color: #E2602F; --card-soft: #FDE7DE; }
-.card_css  { --card-color: #2E7BD6; --card-soft: #E0EDFB; }
-.card_js   { --card-color: #B8860B; --card-soft: #FBF1D3; }
-.card_git  { --card-color: #3E9C84; --card-soft: #DDF3EB; }
-
-body.dark .card_html { --card-color: #FF8A5C; --card-soft: #3D2A24; }
-body.dark .card_css  { --card-color: #6EB0FF; --card-soft: #22304A; }
-body.dark .card_js   { --card-color: #E8C35A; --card-soft: #3A3220; }
-body.dark .card_git  { --card-color: #7FD3BB; --card-soft: #233A35; }
-
-/* ---------- 学習の道のり（タイムライン） ---------- */
-.section_soft {
-    background-color: var(--bg-soft);
-    transition: background-color 0.4s;
-}
-
-.timeline {
-    position: relative;
-    max-width: 720px;
-    margin: 0 auto;
-    padding: 0 0 0 44px;
+/* ---------- 学習の道のり（PCでは横に並べる） ---------- */
+.roadmap {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    margin: 0;
+    padding: 0;
     list-style: none;
 }
 
-/* たての線 */
-.timeline::before {
+.roadmap_item {
+    position: relative;
+    padding: 40px 24px 0 0;
+}
+
+/* 横の線 */
+.roadmap_item::before {
     content: "";
     position: absolute;
-    top: 8px;
-    bottom: 8px;
-    left: 15px;
-    width: 3px;
-    border-radius: 3px;
-    background: linear-gradient(var(--accent), var(--sub));
+    top: 7px;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background-color: var(--text);
 }
 
-.timeline_item {
-    position: relative;
-    padding: 18px 22px;
-    margin-bottom: 16px;
-    background-color: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 18px;
-    box-shadow: var(--shadow);
-    transition: transform 0.3s, background-color 0.4s;
-}
-
-.timeline_item:hover {
-    transform: translateX(6px);
-}
-
-/* 線の上の丸（肉球入り） */
-.timeline_dot {
+/* 線の上の丸 */
+.roadmap_dot {
     position: absolute;
-    top: 18px;
-    left: -44px;
-    width: 33px;
-    height: 33px;
-    display: grid;
-    place-items: center;
+    top: 0;
+    left: 0;
+    width: 15px;
+    height: 15px;
     border-radius: 50%;
-    background-color: var(--accent);
-    color: #FFFFFF;
-    box-shadow: 0 0 0 5px var(--bg-soft);
+    background-color: var(--text);
+    border: 1px solid var(--text);
 }
 
-.timeline_dot svg {
-    width: 16px;
-    height: 16px;
-}
-
-.timeline_step {
-    color: var(--accent-strong);
+.roadmap_step {
     font-size: 12px;
     font-weight: 700;
-    letter-spacing: 0.1em;
-}
-
-.timeline_item h3 {
-    font-size: 18px;
-}
-
-.timeline_item p {
-    margin-top: 4px;
+    letter-spacing: 0.15em;
     color: var(--text-soft);
-    font-size: 14.5px;
 }
 
-/* これからやること（点線・ミント色） */
-.timeline_item.is_next {
-    background-color: transparent;
-    border: 2px dashed var(--sub);
-    box-shadow: none;
+.roadmap_item h3 {
+    margin-top: 8px;
+    font-size: clamp(16px, 1.3vw, 20px);
+    font-weight: 800;
 }
 
-.timeline_item.is_next .timeline_dot {
-    background-color: var(--sub);
-    animation: pulse 2s infinite;
+.roadmap_item p {
+    margin-top: 8px;
+    color: var(--text-soft);
+    font-size: 14px;
 }
 
-.timeline_item.is_next .timeline_step {
-    color: var(--sub);
+/* これからやること（点線・中が白い丸・点滅） */
+.roadmap_item.is_next::before {
+    background: repeating-linear-gradient(90deg, var(--text) 0 6px, transparent 6px 12px);
 }
 
-@keyframes pulse {
-    0%   { box-shadow: 0 0 0 5px var(--bg-soft), 0 0 0 5px rgba(62, 156, 132, 0.5); }
-    100% { box-shadow: 0 0 0 5px var(--bg-soft), 0 0 0 18px rgba(62, 156, 132, 0); }
+.roadmap_item.is_next .roadmap_dot {
+    background-color: var(--bg);
+    animation: dot_pulse 1.6s ease-in-out infinite;
 }
 
-/* ---------- 最後のお知らせエリア ---------- */
-.cta {
-    position: relative;
-    overflow: hidden;
-    padding: 56px 24px 0;
-    border-radius: 32px;
-    background: linear-gradient(135deg, var(--accent-soft), var(--sub-soft));
-    text-align: center;
+@keyframes dot_pulse {
+    0%, 100% { transform: scale(1); }
+    50%      { transform: scale(1.35); }
 }
 
-.cta h2 {
-    font-size: clamp(24px, 4vw, 34px);
+/* ---------- 最後の帯（白黒反転） ---------- */
+.cta_band {
+    background-color: var(--text);
+    color: var(--bg);
+    padding: clamp(56px, 7vw, 112px) 0;
+    transition: background-color 0.4s, color 0.4s;
 }
 
-.cta .nowrap {
-    display: inline-block;     /* この中では改行しない（変な位置で折り返さないように） */
+.cta_inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 32px;
 }
 
-.cta p {
+.cta_band h2 {
+    font-size: clamp(28px, 4vw, 64px);
+    font-weight: 800;
+    letter-spacing: -0.01em;
+}
+
+.cta_band p {
     margin-top: 10px;
-    color: var(--text-soft);
+    opacity: 0.7;
 }
 
-.cta .btn {
-    margin-top: 24px;
+/* 反転した帯の中のボタン */
+.cta_band .btn {
+    flex-shrink: 0;
+    border-color: var(--bg);
+    background-color: var(--bg);
+    color: var(--text);
 }
 
-/* 下からのぞいているねこ */
-.cta_cat {
-    display: block;
-    width: 130px;
-    margin: 24px auto 0;
-    transform: translateY(28%);
-    animation: peek 3.5s ease-in-out infinite;
+.cta_band .btn:hover {
+    background-color: transparent;
+    color: var(--bg);
 }
 
-@keyframes peek {
-    0%, 100% { transform: translateY(28%); }
-    50%      { transform: translateY(12%); }
+/* ---------- タブレット（769px〜1100px） ---------- */
+@media (max-width: 1100px) {
+    .cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .roadmap {
+        grid-template-columns: repeat(3, 1fr);
+        row-gap: 48px;
+    }
 }
 
-/* ---------- スマホ・タブレット ---------- */
+/* ---------- スマホ（768px以下）：必要な情報だけを見やすく ---------- */
 @media (max-width: 768px) {
     .hero {
-        padding: 40px 0 64px;
+        min-height: auto;
+        padding: 48px 0 56px;
     }
 
-    .hero_inner {
-        grid-template-columns: 1fr;   /* 1列にする */
-        gap: 16px;
-        text-align: center;
+    .scroll_hint {
+        display: none;    /* スマホでは隠す */
     }
 
-    .hero_visual {
-        order: -1;                    /* ねこを上に */
+    .hero_title {
+        margin-top: 16px;
+        font-size: clamp(36px, 12vw, 56px);
     }
 
-    .hero_text {
-        margin-inline: auto;
-        font-size: 15.5px;
+    .hero_bottom {
+        grid-template-columns: 1fr;   /* 縦に並べる */
+        gap: 0;
+        margin-top: 28px;
+        padding-top: 0;
+        border-top: none;
     }
 
+    .hero_side {
+        align-items: stretch;
+    }
+
+    /* ボタンを2つ横に、同じ幅で並べる */
     .hero_buttons {
-        justify-content: center;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+        margin-top: 28px;
     }
 
-    .float_paw_2 {
-        display: none;            /* スマホでは文章に重なるので隠す */
+    .hero_tech {
+        margin-top: 28px;
+        gap: 6px 14px;
     }
 
-    .tech_badge {
-        font-size: 12px;
-        padding: 4px 10px;
+    .hero_tech li + li::before {
+        margin-right: 14px;
     }
 
-    .tech_badge_1 { left: 0; }
-    .tech_badge_3 { left: 0; }
-    .tech_badge_4 { right: 0; }
-
-    .timeline {
-        padding-left: 40px;
+    /* カード：1列にして、アイコンを左に置いたコンパクトな形 */
+    .cards {
+        grid-template-columns: 1fr;
     }
 
-    .timeline_dot {
-        left: -40px;
+    .card {
+        display: grid;
+        grid-template-columns: 40px 1fr;
+        column-gap: 16px;
+        padding: 22px 20px;
     }
 
-    .cta {
-        border-radius: 24px;
-        padding-top: 44px;
+    .card_icon {
+        grid-row: span 3;
+        width: 40px;
+        height: 40px;
     }
-}
 
-/* とても狭い画面ではボタンを横いっぱいに */
-@media (max-width: 420px) {
-    .hero_buttons .btn {
-        width: 100%;
+    .card_icon svg {
+        width: 18px;
+        height: 18px;
+    }
+
+    .card_number {
+        top: 22px;
+        right: 20px;
+    }
+
+    .card_label {
+        margin-top: 0;
+    }
+
+    .card h3 {
+        margin-top: 2px;
+        font-size: 18px;
+    }
+
+    .card p {
+        margin-top: 6px;
+        font-size: 14px;
+    }
+
+    .tags {
+        display: none;    /* スマホではタグを隠して、すっきりさせる */
+    }
+
+    /* 道のり：たて1列。説明文は隠してタイトルだけ */
+    .roadmap {
+        grid-template-columns: 1fr;
+        row-gap: 0;
+    }
+
+    .roadmap_item {
+        display: flex;
+        align-items: baseline;
+        gap: 16px;
+        padding: 0 0 24px 32px;
+    }
+
+    /* 横線 → たて線 */
+    .roadmap_item::before {
+        top: 8px;
+        bottom: -8px;
+        left: 7px;
+        right: auto;
+        width: 1px;
+        height: auto;
+    }
+
+    .roadmap_item:last-child::before {
+        display: none;
+    }
+
+    .roadmap_item.is_next::before {
+        background: none;
+    }
+
+    .roadmap_dot {
+        top: 6px;
+    }
+
+    .roadmap_step {
+        flex-shrink: 0;
+        width: 52px;
+    }
+
+    .roadmap_item h3 {
+        margin-top: 0;
+        font-size: 16px;
+    }
+
+    .roadmap_item p {
+        display: none;
+    }
+
+    /* 最後の帯：縦に並べて、ボタンを横いっぱいに */
+    .cta_inner {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 24px;
+    }
+
+    .cta_band h2 {
+        font-size: 26px;
     }
 }

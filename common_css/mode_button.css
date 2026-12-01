@@ -1,35 +1,32 @@
 /* =========================================================
-   モード切替ボタン（角の丸い四角の中にアイコン）
+   モード切替ボタン（四角の中にアイコン）
    ========================================================= */
 .mode_button {
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 44px;
-    height: 44px;
+    width: 40px;
+    height: 40px;
     flex-shrink: 0;
     padding: 0;
-    background-color: var(--surface);
+    background-color: transparent;
     color: var(--text);
     border: 1px solid var(--border);
-    border-radius: 12px;
+    border-radius: 10px;
     cursor: pointer;
-    transition: background-color 0.3s, border-color 0.3s, transform 0.2s;
+    transition: border-color 0.3s, background-color 0.3s, color 0.3s;
 }
 
+/* マウスを乗せると白黒が反転 */
 .mode_button:hover {
-    border-color: var(--accent);
-    background-color: var(--accent-soft);
-}
-
-/* 押した瞬間に少し縮む */
-.mode_button:active {
-    transform: scale(0.92);
+    border-color: var(--text);
+    background-color: var(--text);
+    color: var(--bg);
 }
 
 .mode_button svg {
-    width: 20px;
-    height: 20px;
+    width: 18px;
+    height: 18px;
 }
 
 /* 白モード：三日月を表示して、太陽は隠す */

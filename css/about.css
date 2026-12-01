@@ -1,0 +1,11 @@
+/* 画像のデザイン */
+.profile_img {
+    width: 150px;
+    height: 150px;
+    object-fit: cover;     /* 画像を枠に合わせて切り抜く（ゆがませない） */
+    border-radius: 50%;    /* 丸くする */
+}
+
+main {
+    padding: 20px;
+}

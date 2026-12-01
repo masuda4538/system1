@@ -34,7 +34,7 @@ header {
 
 .logo_cat {
     width: 30px;
-    height: 24px;
+    height: 26px;
     flex-shrink: 0;
     transition: transform 0.4s;
 }

@@ -22,7 +22,13 @@ footer {
 
 .footer_cat {
     width: 24px;
-    height: 19px;
+    height: 21px;
+}
+
+/* フッターの足あと（小さめ） */
+.footer_paws .paw {
+    width: 14px;
+    height: 14px;
 }
 
 /* スマホでは縦に並べて真ん中に */

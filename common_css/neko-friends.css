@@ -1,0 +1,190 @@
+/* =========================================================
+ * ねこフレンズ（黒猫が画面の端からひょこひょこ顔を出す部品）の見た目
+ *  neko-friends.js と組み合わせて使う。猫の色は --neko-ink で変えられる
+ *  例： :root { --neko-ink: #333; }
+ * ========================================================= */
+
+/* 猫の層：画面いっぱい。ページの操作はじゃましない（猫と毛玉の上だけマウスを受けとる） */
+.neko-stage {
+  --sp-ink: var(--neko-ink, #111);
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.neko-stage[hidden] { display: none; }
+
+/* ---- 画面の端から顔を出す黒猫 ----
+ *  .edge-friend：端に置く枠（端の向きに回転。位置・向き・動き方は neko-friends.js が毎回ランダムに決める）
+ *  .actor：枠の中で動いて、端から顔を出す（下向きが端の外側）
+ */
+.neko-stage .edge-friend {
+  position: absolute;
+  left: -200px;
+  top: -200px;
+  width: 96px;
+  height: 100px;
+  z-index: 0;
+  /* 端の外側（枠の下側）だけを隠す。前足をのばしたときなど、横や上へは、はみ出して見えてよい */
+  clip-path: inset(-300px -300px 0 -300px);
+  pointer-events: none;
+}
+.neko-stage .edge-friend.size-mid { width: 80px; height: 83px; }
+.neko-stage .edge-friend.size-small { width: 64px; height: 67px; }
+.neko-stage .edge-friend.size-boss { width: 122px; height: 127px; }   /* まんなかの猫（ほかより少し大きい） */
+.neko-stage .actor {
+  width: 100%;
+  height: 100%;
+  transform: translateY(105%);
+  transform-origin: 50% 100%;
+  will-change: transform;
+}
+
+/* 猫の絵（SVG） */
+.neko-stage .friend-svg { width: 100%; height: 100%; display: block; overflow: visible; fill: var(--cat-ink, var(--sp-ink)); stroke: none; }
+.neko-stage .friend-svg .tail { fill: none; stroke: var(--cat-ink, var(--sp-ink)); stroke-width: 7; stroke-linecap: round; }  /* くるんとしたしっぽ */
+.neko-stage .friend-svg .eye { fill: var(--cat-ink, var(--sp-ink)); stroke: #fff; stroke-width: 2.6; }                       /* 白い輪の目 */
+.neko-stage .friend-svg .happy { fill: none; stroke: #fff; stroke-width: 2.8; stroke-linecap: round; }        /* ^ ^ の目 */
+.neko-stage .friend-svg .f-happy { opacity: 0; }
+.neko-stage .friend-svg .f-sleep { opacity: 0; }
+.neko-stage .friend-svg .mouth { fill: #4a4a4a; stroke: #fff; stroke-width: 2.2; }                           /* あくびの口 */
+.neko-stage .friend-svg .f-mouth { transform: scale(0); }
+.neko-stage .friend-svg .gpaw { fill: var(--cat-ink, var(--sp-ink)); stroke: #fff; stroke-width: 2; }        /* 毛づくろいの前足 */
+.neko-stage .friend-svg .f-gpaw { opacity: 0; }
+.neko-stage .friend-svg .toes { fill: none; stroke: #fff; stroke-width: 1.8; stroke-linecap: round; }        /* 猫パンチの指 */
+.neko-stage .friend-svg .f-arm { opacity: 0; transition: opacity .12s; }  /* マウスへのばす前足（形は neko-friends.js が毎フレーム作る） */
+.neko-stage .friend-svg .arm-in { fill: none; stroke: var(--cat-ink, var(--sp-ink)); stroke-width: 15; stroke-linecap: round; stroke-linejoin: round; }
+.neko-stage .friend-svg .paw { fill: var(--cat-ink, var(--sp-ink)); }
+.neko-stage .friend-svg g { transform-box: view-box; }
+.neko-stage .friend-svg .f-head,
+.neko-stage .friend-svg .f-pet { transform-origin: 55px 100px; }   /* 体ごと、下（画面の端）を中心にかしげる */
+.neko-stage .friend-svg .f-mouth { transform-origin: 55px 70px; }
+.neko-stage .friend-svg .f-gpaw { transform-origin: 38px 100px; }
+.neko-stage .friend-svg .f-ear-l { transform-origin: 36px 40px; }
+.neko-stage .friend-svg .f-ear-r { transform-origin: 74px 40px; }
+.neko-stage .friend-svg .f-eyes { transform-origin: 55px 55px; }
+.neko-stage .friend-svg .f-tail { transform-origin: 21px 92px; }
+
+/* マウスで、なでる・クリックできるのは猫の体の上だけ（なでる手のカーソル） */
+.neko-stage .edge-friend .friend-svg .hit { pointer-events: visiblePainted; cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cpath d='M9 17V8.6a1.8 1.8 0 0 1 3.6 0V15V6.4a1.8 1.8 0 0 1 3.6 0V15V7.4a1.8 1.8 0 0 1 3.6 0V15.4V10a1.8 1.8 0 0 1 3.6 0v10c0 5-3 9-8 9c-3.6 0-5.6-1.6-7.6-4.6L4.4 19.4a1.9 1.9 0 0 1 3-2.3Z' fill='%23fff' stroke='%23111' stroke-width='1.6' stroke-linejoin='round'/%3E%3Cpath d='M3 6.5c1-1.4 2.2-2 3.6-2M26 5c1.2.5 2 1.4 2.6 2.6' fill='none' stroke='%23111' stroke-width='1.3' stroke-linecap='round'/%3E%3C/svg%3E") 15 14, pointer; }
+.neko-stage .friend-svg .f-gaze { transition: transform .15s ease-out; }
+.neko-stage .friend-svg .f-pet { transition: transform .3s cubic-bezier(.3, 1.4, .5, 1); }
+.neko-stage .edge-friend.is-petted .f-pet { transform: rotate(-7deg); }
+.neko-stage .edge-friend.is-petted .f-eyes { visibility: hidden; }
+.neko-stage .edge-friend.is-petted .f-happy { opacity: 1 !important; }
+/* なでる：耳を寝かせる・のどを鳴らして、ふるふる */
+.neko-stage .friend-svg .f-earwrap { transition: transform .25s ease-out; }
+.neko-stage .friend-svg .f-earwrap-l { transform-origin: 36px 40px; }
+.neko-stage .friend-svg .f-earwrap-r { transform-origin: 74px 40px; }
+.neko-stage .edge-friend.is-purring .friend-svg { animation: neko-purr .09s linear infinite alternate; }
+@keyframes neko-purr {
+  from { transform: translate(-.6px, 0); }
+  to { transform: translate(.6px, -.3px); }
+}
+.neko-stage .purr-text {           /* 「ゴロゴロ」の文字 */
+  position: absolute;
+  z-index: 2;
+  font-family: "Segoe UI", "Yu Gothic UI", "Meiryo", sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  color: #555;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.neko-stage .purr-text.is-z { font-style: italic; letter-spacing: .08em; }
+
+/* ---- 毛玉（はずみながら転がる。押すと、ぽーんと転がる） ---- */
+.neko-stage .yarn {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 30px;
+  height: 30px;
+  z-index: 0;
+  cursor: pointer;
+  pointer-events: auto;
+  will-change: transform;
+}
+.neko-stage .yarn-body { position: absolute; inset: 0; }
+.neko-stage .yarn-shadow {          /* 毛玉の影（高く跳ねるほど小さく、うすく） */
+  position: absolute;
+  left: 3px;
+  right: 3px;
+  bottom: -5px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, .16);
+}
+.neko-stage .yarn-svg { width: 100%; height: 100%; display: block; overflow: visible; transform-origin: 50% 100%; }
+.neko-stage .yarn-svg circle { fill: #fff; stroke: var(--sp-ink); stroke-width: 2; }
+.neko-stage .yarn-svg .yarn-line { fill: none; stroke: var(--sp-ink); stroke-width: 1.4; stroke-linecap: round; }
+.neko-stage .yarn-svg .yarn-tail { fill: none; stroke: var(--sp-ink); stroke-width: 1.6; stroke-linecap: round; }
+
+/* ---- 猫じゃらし（ページの何もない所を右クリックで切りかえ） ---- */
+.neko-stage .teaser { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 4; pointer-events: none; overflow: visible; }
+.neko-stage .teaser .ts-stick { fill: none; stroke: var(--sp-ink); stroke-width: 2.6; stroke-linecap: round; }
+.neko-stage .teaser .ts-fluff { fill: var(--sp-ink); }
+.neko-stage .teaser .ts-hair { fill: none; stroke: var(--sp-ink); stroke-width: 1.6; stroke-linecap: round; }
+html.neko-teasing,
+html.neko-teasing * { cursor: none !important; }
+
+/* ---- 夜（NekoFriends.setNight(true)）：猫はみんな寝ている。ふちをうっすら光らせる ---- */
+.neko-stage.is-night { --cat-ink: #050608; }
+.neko-stage.is-night .edge-friend .friend-svg { filter: drop-shadow(0 0 1.2px rgba(255, 255, 255, .75)) drop-shadow(0 0 6px rgba(160, 180, 255, .18)); }
+.neko-stage.is-night .friend-svg .f-eyes { visibility: hidden; }          /* 目を閉じて寝ている */
+.neko-stage.is-night .friend-svg .f-sleep { opacity: 1; }
+.neko-stage.is-night .edge-friend.is-petted .f-happy,
+.neko-stage.is-night .friend-svg .f-happy { opacity: 0 !important; }
+.neko-stage.is-night .friend-svg .f-arm { display: none; }
+.neko-stage.is-night .yarn,
+.neko-stage.is-night .teaser { display: none; }
+.neko-stage.is-night .purr-text { color: #d9dde6; }
+
+/* 夜空（三日月・またたく星・流れ星）：ページのうしろに出す。body などに背景色があると、その所では見えない */
+.neko-night-sky {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  display: none;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 50% 120%, #1a1f2b 0, #0b0e15 55%, #05070b 100%);
+}
+html.neko-night .neko-night-sky { display: block; }
+.neko-night-sky .moon {             /* 三日月（丸の影をずらして欠けた形に） */
+  position: absolute;
+  left: 230px;
+  top: 34px;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  box-shadow: 16px -8px 0 0 #f3f1e6;
+  transform: rotate(-12deg);
+  filter: drop-shadow(0 0 10px rgba(255, 250, 220, .35));
+}
+.neko-night-sky .star {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  border-radius: 50%;
+  background: #fff;
+  opacity: .7;
+  animation: neko-twinkle 3s ease-in-out infinite;
+}
+.neko-night-sky .star.big { width: 3px; height: 3px; box-shadow: 0 0 6px rgba(255, 255, 255, .8); }
+@keyframes neko-twinkle {
+  0%, 100% { opacity: .2; transform: scale(.8); }
+  50% { opacity: 1; transform: scale(1.2); }
+}
+.neko-night-sky .shooting {
+  position: absolute;
+  width: 140px;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0), #fff);
+  transform-origin: 100% 50%;
+  filter: drop-shadow(0 0 4px rgba(255, 255, 255, .8));
+}
+@media (prefers-reduced-motion: reduce) {
+  .neko-night-sky .star { animation: none; }
+}

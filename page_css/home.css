@@ -150,45 +150,21 @@
     100% { transform: translateX(100%); }
 }
 
-/* ---------- 線の向こうからのぞいている黒猫 ---------- */
-.peek_cat {
+/* ---------- 黒猫が座る場所（線の右側。猫は neko.js が座らせる） ---------- */
+.cat_perch {
     position: absolute;
-    right: 6%;
-    bottom: 100%;           /* 線のすぐ上に置く */
-    width: 120px;
-    height: 92px;
-    overflow: hidden;       /* 線より下の部分は見えない → 線の向こうから顔を出しているように見える */
+    top: 0;                  /* 線の高さ */
+    right: 4%;
+    width: 200px;
+    height: 1px;
+    pointer-events: none;
 }
 
-.peek_cat svg {
-    display: block;
-    width: 100%;
-    height: 100%;
-    transform: translateY(100%);
-    animation: peek 9s 1.2s ease-in-out infinite both;
-}
-
-/* 顔を出して → しばらく見て → 一瞬ひっこむ */
-@keyframes peek {
-    0%       { transform: translateY(100%); }
-    10%, 76% { transform: translateY(6%); }
-    82%      { transform: translateY(75%); }
-    88%, 100%{ transform: translateY(6%); }
-}
-
-/* マウスを乗せると、ぴょこっと首をかしげる */
-.peek_cat:hover svg {
-    animation-play-state: paused;
-}
-
-.peek_cat:hover .cat_whole {
-    transform: rotate(-8deg);
-}
-
-.cat_whole {
-    transform-box: fill-box;
-    transform-origin: 50% 100%;
-    transition: transform 0.3s;
+/* ---------- 猫のところまで続く足あと ---------- */
+.hero_paws {
+    position: absolute;
+    right: calc(4% + 172px);   /* 座っている猫のすぐ左で終わる */
+    bottom: calc(100% + 12px);
 }
 
 /* ---------- 学んだこと（カード） ---------- */
@@ -514,10 +490,31 @@
         padding-top: 24px;
     }
 
-    .peek_cat {
-        right: 4px;
-        width: 78px;
-        height: 60px;
+    .cat_perch {
+        right: 0;
+        width: 120px;
+    }
+
+    /* スマホでは座っている猫を少し小さく */
+    .neko-stage .edge-friend.size-boss {
+        width: 92px;
+        height: 96px;
+    }
+
+    /* スマホでは足あとを小さく、数も少なく */
+    .hero_paws {
+        right: 112px;
+        bottom: calc(100% + 8px);
+        gap: 8px;
+    }
+
+    .hero_paws .paw {
+        width: 13px;
+        height: 13px;
+    }
+
+    .hero_paws .paw:nth-child(n+6) {
+        display: none;
     }
 
     .hero_side {

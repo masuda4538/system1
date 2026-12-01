@@ -176,37 +176,29 @@ p {
     color: var(--bg);
 }
 
-/* ---------- 黒猫（白黒反転はしない。いつも黒で、黒モードのときはふちだけ白） ---------- */
-.cat_fill {
+/* ---------- 黒猫のアイコン（ロゴ・フッター・自己紹介。ねこフレンズと同じ絵） ---------- */
+.cat_icon {
     fill: #111111;
+    overflow: hidden;
 }
 
-.cat_tail_line {
+/* くるんとしたしっぽ */
+.cat_icon .tail {
     fill: none;
     stroke: #111111;
-    stroke-width: 3.6;
+    stroke-width: 7;
     stroke-linecap: round;
 }
 
-.cat_eye {
-    fill: #FFFFFF;
-}
-
-.cat_pupil {
+/* 白い輪の目 */
+.cat_icon .eye {
     fill: #111111;
-}
-
-/* 黒モード：猫のまわりに白い影を上下左右に1pxずつ付けて、白いふちに見せる
-   （しっぽと体をまとめて1つの形としてふちどりできる） */
-body.dark .cat {
-    filter: drop-shadow(1px 0 0 #FFFFFF)
-            drop-shadow(-1px 0 0 #FFFFFF)
-            drop-shadow(0 1px 0 #FFFFFF)
-            drop-shadow(0 -1px 0 #FFFFFF);
+    stroke: #FFFFFF;
+    stroke-width: 2.6;
 }
 
 /* まばたき */
-.cat_eyes {
+.cat_icon_eyes {
     transform-box: fill-box;
     transform-origin: center;
     animation: cat_blink 5s infinite;
@@ -217,9 +209,44 @@ body.dark .cat {
     96%           { transform: scaleY(0.1); }
 }
 
-/* 目玉がマウスを追いかけるとき、なめらかに（animation.js） */
-.cat_pupils {
-    transition: transform 0.2s ease-out;
+/* 黒モード：ねこフレンズの夜と同じように、ふちをうっすら白く光らせる */
+body.dark .cat_icon {
+    filter: drop-shadow(0 0 1.2px rgba(255, 255, 255, 0.75));
+}
+
+/* ---------- 肉球の足あと ---------- */
+.paw_trail {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    pointer-events: none;     /* 足あとはクリックできないように */
+}
+
+.paw {
+    width: 18px;
+    height: 18px;
+    fill: var(--text);
+    opacity: 0;
+    rotate: 90deg;            /* 指を右に向ける（右に歩いていく） */
+    animation: paw_walk 6s infinite;
+    animation-delay: calc(var(--i) * 0.35s + 1.2s);   /* 1つずつ順番に */
+}
+
+/* 左足・右足で、少し上下にずらす */
+.paw:nth-child(odd) {
+    translate: 0 -6px;
+}
+
+.paw:nth-child(even) {
+    translate: 0 6px;
+}
+
+/* ポンッと足あとがついて、しばらくして消える */
+@keyframes paw_walk {
+    0%        { opacity: 0;    scale: 0.4; }
+    6%        { opacity: 0.35; scale: 1; }
+    55%       { opacity: 0.35; scale: 1; }
+    75%, 100% { opacity: 0;    scale: 1; }
 }
 
 /* ---------- スクロールで出てくるアニメーション ---------- */

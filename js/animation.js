@@ -32,34 +32,6 @@ function setupReveal() {
   });
 }
 
-// ---------- 黒猫の目玉がマウスを追いかける ----------
-function setupCatEyes() {
-  function followPointer(event) {
-    // ページの中の猫の目玉を全部取ってくる（ヘッダーの猫は後から読み込まれるので、毎回探す）
-    const pupilsList = document.querySelectorAll('.cat_pupils');
-
-    pupilsList.forEach(function (pupils) {
-      const rect = pupils.getBoundingClientRect();
-      const centerX = rect.left + rect.width / 2;
-      const centerY = rect.top + rect.height / 2;
-
-      // 目からマウスまでの向きを計算
-      const dx = event.clientX - centerX;
-      const dy = event.clientY - centerY;
-      const distance = Math.sqrt(dx * dx + dy * dy) || 1;
-
-      // 目玉が動ける量は最大 0.5 まで（白いふちが細いので、ほんの少しだけ動かす）
-      const move = Math.min(0.5, distance / 200);
-      const x = (dx / distance) * move;
-      const y = (dy / distance) * move;
-
-      pupils.style.transform = 'translate(' + x + 'px, ' + y + 'px)';
-    });
-  }
-
-  window.addEventListener('pointermove', followPointer);
-}
-
 // ---------- スクロールに合わせて動くもの ----------
 function setupScroll() {
   const header = document.getElementById('site_header');
@@ -91,5 +63,4 @@ function setupScroll() {
 }
 
 setupReveal();
-setupCatEyes();
 setupScroll();

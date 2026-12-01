@@ -1,0 +1,9 @@
+/* 全画面共通設定 */
+body {
+    background-color: #FFF;
+    font-family: "Noto Sans JP", sans-serif;
+}
+
+button {
+    font-family: inherit;
+}

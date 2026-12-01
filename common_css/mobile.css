@@ -1,9 +1,3 @@
-/* 全画面共通設定 */
-body{
-    background-color: #FFF;
-}
-
-/* 画面の幅が600px以下のとき（スマホ）だけ効く */
 @media (max-width: 600px) {
     header {
         flex-direction: column;   /* 横並び → 縦並びにする */

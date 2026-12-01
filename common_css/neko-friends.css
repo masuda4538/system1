@@ -14,6 +14,13 @@
 }
 .neko-stage[hidden] { display: none; }
 
+/* miffy のサイト用：座っている猫の層（card の中に置く。ページといっしょにスクロールする） */
+.neko-stage.neko-stage-local {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+}
+
 /* ---- 画面の端から顔を出す黒猫 ----
  *  .edge-friend：端に置く枠（端の向きに回転。位置・向き・動き方は neko-friends.js が毎回ランダムに決める）
  *  .actor：枠の中で動いて、端から顔を出す（下向きが端の外側）

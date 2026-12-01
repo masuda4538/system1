@@ -10,6 +10,7 @@
  *  start(オプション)
  *    card      : 猫がふちから顔を出す・上に座る要素（CSS セレクターか要素）。無ければ画面の端からだけ出る
  *    avoid     : 猫や毛玉が重ならないようにする要素（CSS セレクター。例 '.header, .menu'）
+ *    （miffy のサイト用の変更：card の上に座る猫は card の中に置き、ページといっしょにスクロールさせる）
  *    yarnAvoid : 毛玉だけがよける要素（CSS セレクター。例 'h1, p'）。猫はここにも顔を出せる
  *                （miffy のサイト用に追加。文字の上を毛玉が転がらないようにするため）
  *    count     : 端から顔を出す猫の数（はじめは 8）
@@ -366,6 +367,7 @@ const NekoFriends = (() => {
   const EDGES = ['bottom', 'bottom', 'bottom', 'top', 'top', 'left', 'right', 'cardTop', 'cardTop', 'cardLeft', 'cardRight'];
   let root = null;
   let card = null;
+  let localStage = null;   // miffy のサイト用：座っている猫を置く、card の中の層（ページといっしょにスクロールする）
   let opts = {};
   // card が無いときは、カードのふちを使わない
   const usable = (list) => (card ? list : list.filter((e) => !e.startsWith('card')));
@@ -1145,6 +1147,18 @@ const NekoFriends = (() => {
   }
   function placeBoss(a) {
     if (!card) return;
+    // miffy のサイト用：card の中の層にいるときは、card を基準に置く（スクロールしても JavaScript で動かさなくてよい）
+    if (localStage && a.el.parentNode === localStage) {
+      const w = a.el.offsetWidth;
+      const h = a.el.offsetHeight;
+      a.el.style.left = `${card.clientWidth / 2 - w / 2}px`;
+      a.el.style.top = `${3 - h}px`;
+      a.el.style.transform = 'rotate(0deg)';
+      a.el.dataset.edge = 'cardTop';
+      a.el.dataset.pos = String(card.getBoundingClientRect().left + card.clientWidth / 2);
+      a.rot = 0;
+      return;
+    }
     const c = card.getBoundingClientRect();
     place(a, 'cardTop', c.left + c.width / 2);
   }
@@ -1207,9 +1221,16 @@ const NekoFriends = (() => {
       bossEl.className = 'edge-friend size-boss is-boss';
       bossEl.dataset.friend = 'cat';
       build(bossEl);
-      root.appendChild(bossEl);
+      // miffy のサイト用：画面に固定された層ではなく、card の中の層に置く
+      //  （スマホでスクロールしたとき、猫が遅れてついてきて、かくかく・残像になるのを防ぐ）
+      localStage = document.createElement('div');
+      localStage.className = 'neko-stage neko-stage-local';
+      localStage.setAttribute('aria-hidden', 'true');
+      localStage.style.zIndex = String(z);
+      card.appendChild(localStage);
+      localStage.appendChild(bossEl);
     }
-    all = [...root.querySelectorAll('.edge-friend')].map(parts);
+    all = [...root.querySelectorAll('.edge-friend'), ...(bossEl ? [bossEl] : [])].map(parts);
     const boss = bossEl ? all.find((a) => a.el === bossEl) : null;
     if (boss) {
       boss.fixed = true;
@@ -1218,10 +1239,17 @@ const NekoFriends = (() => {
       // カードの大きさや画面の大きさが変わったら、まんなかの猫も付いていく
       window.addEventListener('resize', () => placeBoss(boss));
       if (typeof ResizeObserver === 'function') new ResizeObserver(() => placeBoss(boss)).observe(card);
-      window.addEventListener('scroll', () => placeBoss(boss), { passive: true });
+      // （miffy のサイト用：card の中にいるので、スクロールのたびに置き直す必要はない）
     }
     started = true;
     bindTheme();
+    // miffy のサイト用：画面の大きさが変わったら（スマホのアドレスバーが出たり消えたりしたときも）、
+    //  端から顔を出している猫を、新しい端にくっつけ直す
+    window.addEventListener('resize', () => {
+      all.forEach((a) => {
+        if (!a.fixed && !a.pouncing && a.el.dataset.edge) place(a, a.el.dataset.edge, Number(a.el.dataset.pos));
+      });
+    });
 
     reduce = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)
       || typeof Element.prototype.animate !== 'function';
@@ -1240,11 +1268,13 @@ const NekoFriends = (() => {
   function pause() {
     if (!root) return;
     root.hidden = true;
+    if (localStage) localStage.hidden = true;
     if (tease.on) setTeasing(false);
   }
   function resume() {
     if (!root) return;
     root.hidden = false;
+    if (localStage) localStage.hidden = false;
     wake();
   }
 
@@ -1332,6 +1362,7 @@ const NekoFriends = (() => {
     if (on === night) return;
     night = on;
     root.classList.toggle('is-night', on);
+    if (localStage) localStage.classList.toggle('is-night', on);
     document.documentElement.classList.toggle('neko-night', on);
     document.querySelectorAll('[data-neko-theme]').forEach((b) => {
       const sel = (b.dataset.nekoTheme === 'dark') === on;

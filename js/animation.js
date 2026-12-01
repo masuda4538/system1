@@ -48,8 +48,8 @@ function setupCatEyes() {
       const dy = event.clientY - centerY;
       const distance = Math.sqrt(dx * dx + dy * dy) || 1;
 
-      // 目玉が動ける量は最大 1 まで（白いふちが細いので、少しだけ動かす）
-      const move = Math.min(1, distance / 100);
+      // 目玉が動ける量は最大 0.5 まで（白いふちが細いので、ほんの少しだけ動かす）
+      const move = Math.min(0.5, distance / 200);
       const x = (dx / distance) * move;
       const y = (dy / distance) * move;
 

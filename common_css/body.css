@@ -176,29 +176,33 @@ p {
     color: var(--bg);
 }
 
-/* ---------- 黒猫（白モードでは黒、黒モードでは白に反転） ---------- */
+/* ---------- 黒猫（白黒反転はしない。いつも黒で、黒モードのときはふちだけ白） ---------- */
 .cat_fill {
-    fill: var(--text);
-    transition: fill 0.4s;
+    fill: #111111;
 }
 
-/* しっぽ（線で描く） */
 .cat_tail_line {
     fill: none;
-    stroke: var(--text);
-    stroke-width: 4.5;
+    stroke: #111111;
+    stroke-width: 3.6;
     stroke-linecap: round;
-    transition: stroke 0.4s;
 }
 
 .cat_eye {
-    fill: var(--bg);
-    transition: fill 0.4s;
+    fill: #FFFFFF;
 }
 
 .cat_pupil {
-    fill: var(--text);
-    transition: fill 0.4s;
+    fill: #111111;
+}
+
+/* 黒モード：猫のまわりに白い影を上下左右に1pxずつ付けて、白いふちに見せる
+   （しっぽと体をまとめて1つの形としてふちどりできる） */
+body.dark .cat {
+    filter: drop-shadow(1px 0 0 #FFFFFF)
+            drop-shadow(-1px 0 0 #FFFFFF)
+            drop-shadow(0 1px 0 #FFFFFF)
+            drop-shadow(0 -1px 0 #FFFFFF);
 }
 
 /* まばたき */

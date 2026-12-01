@@ -3,66 +3,53 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>webサイト</title>
-    <!-- 文字フォント -->
-     <!-- Googleフォントの読み込み -->
+    <title>自己紹介 | サイト名</title>
+    <!-- Googleフォントの読み込み -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
-    <!-- cssのリンク -->
+    <!-- 共通のCSS -->
     <link rel="stylesheet" href="./common_css/body.css">
-
     <link rel="stylesheet" href="./common_css/header.css">
     <link rel="stylesheet" href="./common_css/footer.css">
     <link rel="stylesheet" href="./common_css/mobile.css">
-
     <link rel="stylesheet" href="./common_css/mode_button.css">
-
-    <link rel="stylesheet" href="./perth_css/about.css">
+    <!-- このページ専用のCSS -->
+    <link rel="stylesheet" href="./page_css/about.css">
 </head>
 <body>
-    <!-- header_perth -->
-    <header>
-        <h1>サイト名</h1>
-        <nav>            
-            <a href="index.html">ホーム</a>
-            <a href="about.html">自己紹介</a>
-        </nav>
-        <!-- モード変更ボタン -->
-        <button id="mode_button" class="mode_button">背景を黒にする</button>
+    <!-- ヘッダー（中身は parts/header.html から読み込む） -->
+    <header id="site_header"></header>
 
-    </header>
-    
-    <!-- main_perth -->
+    <!-- メイン -->
     <main>
         <section>
             <h2>自己紹介</h2>
-            <img src="images/progile.jpg" alt="プロフィール画像" class="progile_img">
+            <img src="images/profile.jpg" alt="プロフィール画像" class="profile_img">
             <p>プログラミングを勉強中です。webサイトやアプリを作れるようになりたいです。</p>
         </section>
 
-        <search>
+        <section>
             <h2>好きなもの</h2>
             <ul>
                 <li>好きなもの</li>
                 <li>好きなもの</li>
                 <li>好きなもの</li>
             </ul>
-        </search>
+        </section>
 
         <section>
             <h2>リンク</h2>
-            <a href="https://github.com/masuda4538" target="_blank" rel="noopener">GitHub</a> 
+            <a href="https://github.com/masuda4538" target="_blank" rel="noopener">GitHub</a>
         </section>
     </main>
 
-    <!-- footer_parth -->
-    <footer>
-        <p>&copy; 2026 name</p>
-    </footer>
+    <!-- フッター（中身は parts/footer.html から読み込む） -->
+    <footer id="site_footer"></footer>
 
-    <!-- javascriptリンク -->
-    <script src="js/home.js"></script>
+    <!-- JavaScript（include.js は必ず最後） -->
     <script src="js/mode_button.js"></script>
+    <script src="js/menu.js"></script>
+    <script src="js/include.js"></script>
 </body>
 </html>

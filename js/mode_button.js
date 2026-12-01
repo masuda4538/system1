@@ -1,38 +1,42 @@
-// ボタンを取ってくる
-const button = document.getElementById('mode_button');
+// 背景の白黒切り替えの準備をする処理
+// ヘッダーが読み込まれたあとに include.js から呼ばれる
+function setupModeButton() {
+  // ボタンを取ってくる
+  const button = document.getElementById('mode_button');
 
-// 今が黒モードかどうか
-let isDark = false;
+  // 今が黒モードかどうか
+  let isDark = false;
 
-// 黒モードにする処理
-function setDark() {
-  document.body.classList.add('dark');
-  button.textContent = '背景を白にする';
-  isDark = true;
-  localStorage.setItem('mode', 'dark');    // 「黒」とメモしておく
-}
-
-// 白モードにする処理
-function setLight() {
-  document.body.classList.remove('dark');
-  button.textContent = '背景を黒にする';
-  isDark = false;
-  localStorage.setItem('mode', 'light');   // 「白」とメモしておく
-}
-
-// ボタンを押したときに動く処理
-function changeMode() {
-  if (isDark === false) {
-    setDark();
-  } else {
-    setLight();
+  // 黒モードにする処理
+  function setDark() {
+    document.body.classList.add('dark');
+    button.textContent = '背景を白にする';
+    isDark = true;
+    localStorage.setItem('mode', 'dark');    // 「黒」とメモしておく
   }
-}
 
-// ボタンがクリックされたら changeMode を動かす
-button.addEventListener('click', changeMode);
+  // 白モードにする処理
+  function setLight() {
+    document.body.classList.remove('dark');
+    button.textContent = '背景を黒にする';
+    isDark = false;
+    localStorage.setItem('mode', 'light');   // 「白」とメモしておく
+  }
 
-// ページを開いたときに、前回のメモを見る
-if (localStorage.getItem('mode') === 'dark') {
-  setDark();
+  // ボタンを押したときに動く処理
+  function changeMode() {
+    if (isDark === false) {
+      setDark();
+    } else {
+      setLight();
+    }
+  }
+
+  // ボタンがクリックされたら changeMode を動かす
+  button.addEventListener('click', changeMode);
+
+  // ページを開いたときに、前回のメモを見る
+  if (localStorage.getItem('mode') === 'dark') {
+    setDark();
+  }
 }

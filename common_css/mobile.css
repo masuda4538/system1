@@ -1,10 +1,40 @@
+/* 画面の幅が600px以下のとき（スマホ）だけ効く */
 @media (max-width: 600px) {
     header {
-        flex-direction: column;   /* 横並び → 縦並びにする */
-        gap: 10px;                /* 縦に並んだもの同士の間隔 */
+        gap: 10px;
     }
 
     header h1 {
-        font-size: 20px;          /* サイト名を少し小さく */
+        font-size: 20px;
+        flex: 1;               /* サイト名が残りの幅を使う → ボタンが右端に寄る */
+    }
+
+    /* ☰ボタンを表示する */
+    .menu_button {
+        display: block;
+    }
+
+    /* メニューはふだん隠しておく */
+    nav {
+        display: none;
+        position: absolute;    /* ヘッダーの上に重ねて表示する */
+        top: 100%;             /* ヘッダーのすぐ下 */
+        left: 0;
+        width: 100%;
+        box-sizing: border-box; /* padding を含めて横幅100%に収める */
+        flex-direction: column;
+        padding: 10px 20px;
+        background-color: #FFF;
+        border-bottom: 1px solid #ccc;
+    }
+
+    /* openクラスが付いたら表示する */
+    nav.open {
+        display: flex;
+    }
+
+    /* 黒モードのときはメニューの背景も黒に */
+    body.dark nav {
+        background-color: #000;
     }
 }

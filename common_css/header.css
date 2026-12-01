@@ -5,6 +5,7 @@ header {
     align-items: center;             /* 縦方向の真ん中にそろえる */
     padding: 10px 20px;              /* 内側の余白 */
     border-bottom: 1px solid #ccc;   /* 下に線を引く */
+    position: relative;              /* スマホでメニューをヘッダーの真下に出すための基準 */
 }
 
 /* サイト名 */
@@ -22,4 +23,14 @@ nav {
 nav a {
     color: inherit;         /* 文字色を周りに合わせる（黒モード対策） */
     text-decoration: none;  /* 下線を消す */
+}
+
+/* ハンバーガーボタン（パソコンでは隠す。スマホ用の表示は mobile.css） */
+.menu_button {
+    display: none;
+    background: none;
+    border: none;
+    font-size: 28px;
+    color: inherit;
+    cursor: pointer;
 }

@@ -1,6 +1,58 @@
-/* フッター */
+/* =========================================================
+   フッター
+   ========================================================= */
 footer {
+    margin-top: 40px;
+    padding: 48px 20px 36px;
     text-align: center;
-    padding: 20px;
-    border-top: 1px solid #ccc;
+    background-color: var(--bg-soft);
+    border-top: 1px solid var(--border);
+    color: var(--text-soft);
+    font-size: 14px;
+    transition: background-color 0.4s;
+}
+
+/* ねこの足あとが、左から順番についていくアニメーション */
+.paw_trail {
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+    margin-bottom: 20px;
+    color: var(--accent);
+}
+
+.paw_trail svg {
+    width: 18px;
+    height: 18px;
+    opacity: 0;
+    animation: paw_step 4.2s infinite;
+    animation-delay: calc(var(--i) * 0.35s);   /* --i は HTML 側で 0,1,2... と指定 */
+}
+
+/* 左足・右足で、少し角度と高さを変える */
+.paw_trail svg:nth-child(odd) {
+    rotate: -15deg;
+    translate: 0 4px;
+}
+
+.paw_trail svg:nth-child(even) {
+    rotate: 15deg;
+    translate: 0 -4px;
+}
+
+@keyframes paw_step {
+    0%   { opacity: 0; scale: 0.5; }
+    8%   { opacity: 0.9; scale: 1; }
+    60%  { opacity: 0.9; }
+    80%, 100% { opacity: 0; }
+}
+
+.footer_copy {
+    font-weight: 700;
+    color: var(--text);
+}
+
+.footer_note {
+    margin-top: 4px;
+    font-size: 12px;
 }

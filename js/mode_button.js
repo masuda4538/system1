@@ -8,7 +8,7 @@ function setupModeButton() {
   let isDark = false;
 
   // 黒モードにする処理
-  // （アイコンの切り替えは CSS の body.dark がやってくれる）
+  // （色やアイコンの切り替えは、CSS の body.dark がやってくれる）
   function setDark() {
     document.body.classList.add('dark');
     button.setAttribute('aria-label', '背景を白にする');   // 読み上げ用の説明を変える

@@ -1,8 +1,31 @@
 <!-- ハンバーガーメニューボタン（スマホだけ表示） -->
-<button id="menu_button" class="menu_button" aria-label="メニュー">☰</button>
+<button id="menu_button" class="menu_button" aria-label="メニューを開く" aria-expanded="false" aria-controls="nav_menu">
+    <span></span>
+    <span></span>
+    <span></span>
+</button>
 
-<h1>サイト名</h1>
+<!-- ロゴ（ねこの顔＋サイト名） -->
+<a href="index.html" class="logo">
+    <svg class="logo_cat" viewBox="0 0 48 48" aria-hidden="true">
+        <path class="c_fur s_fur_join" d="M9 20 L12 5 L22 13 Z" style="stroke-width: 4"></path>
+        <path class="c_fur s_fur_join" d="M39 20 L36 5 L26 13 Z" style="stroke-width: 4"></path>
+        <path class="c_pink" d="M12 16 L13.5 9 L19 13.5 Z"></path>
+        <path class="c_pink" d="M36 16 L34.5 9 L29 13.5 Z"></path>
+        <ellipse class="c_fur" cx="24" cy="27" rx="17" ry="15"></ellipse>
+        <path class="s_dark" d="M24 13 v5" style="stroke-width: 2.2"></path>
+        <ellipse class="c_light" cx="21" cy="32" rx="5" ry="4"></ellipse>
+        <ellipse class="c_light" cx="27" cy="32" rx="5" ry="4"></ellipse>
+        <ellipse class="c_eye" cx="18" cy="25" rx="2.6" ry="3.2"></ellipse>
+        <ellipse class="c_eye" cx="30" cy="25" rx="2.6" ry="3.2"></ellipse>
+        <circle class="c_white" cx="19" cy="23.8" r="1"></circle>
+        <circle class="c_white" cx="31" cy="23.8" r="1"></circle>
+        <path class="c_pink" d="M22.3 29.2 h3.4 l-1.7 1.8 z"></path>
+    </svg>
+    <span>ねこのWeb学習帳</span>
+</a>
 
+<!-- メニュー -->
 <nav id="nav_menu">
     <a href="index.html">ホーム</a>
     <a href="about.html">自己紹介</a>

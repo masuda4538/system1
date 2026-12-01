@@ -1,9 +1,295 @@
-/* 全画面共通設定 */
+/* =========================================================
+   全ページ共通の設定
+   ・色はすべて「CSS変数（--名前）」で管理しています
+   ・黒モードのときは body.dark の変数で上書きされます
+   ========================================================= */
+
+/* ---------- 色の変数（白モード） ---------- */
+:root {
+    --bg: #FFF9F1;            /* ページの背景 */
+    --bg-soft: #FFF1DE;       /* 少し濃い背景 */
+    --surface: #FFFFFF;       /* カードなどの背景 */
+    --text: #3A2E27;          /* 文字 */
+    --text-soft: #7A6A5F;     /* うすい文字 */
+    --accent: #F28C38;        /* メインの色（オレンジ） */
+    --accent-strong: #C9661A; /* 濃いオレンジ（文字用） */
+    --accent-soft: #FFE6CC;   /* うすいオレンジ */
+    --sub: #3E9C84;           /* サブの色（ミント） */
+    --sub-soft: #DDF3EB;      /* うすいミント */
+    --border: #F0E1CF;        /* 線 */
+    --header-bg: rgba(255, 249, 241, 0.82);
+    --shadow: 0 10px 30px rgba(186, 120, 60, 0.12);
+    --shadow-strong: 0 18px 40px rgba(186, 120, 60, 0.2);
+
+    /* ねこの色 */
+    --cat-fur: #F4B76A;
+    --cat-fur-dark: #DE9447;
+    --cat-light: #FFF5E8;
+    --cat-pink: #F7A1A6;
+    --cat-eye: #3B2F2A;
+    --cat-whisker: #C98A55;
+}
+
+/* ---------- 色の変数（黒モード） ---------- */
+body.dark {
+    --bg: #1D1A24;
+    --bg-soft: #262230;
+    --surface: #2B2736;
+    --text: #F4ECE4;
+    --text-soft: #B9AEA6;
+    --accent: #FFA552;
+    --accent-strong: #FFB874;
+    --accent-soft: #3E3029;
+    --sub: #7FD3BB;
+    --sub-soft: #233A35;
+    --border: #3A3546;
+    --header-bg: rgba(29, 26, 36, 0.82);
+    --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    --shadow-strong: 0 18px 40px rgba(0, 0, 0, 0.5);
+
+    --cat-whisker: #E8C49F;
+}
+
+/* ---------- 基本 ---------- */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;   /* 幅に余白と枠線を含める（レイアウト崩れ防止） */
+}
+
+html {
+    scroll-behavior: smooth;  /* ページ内リンクでなめらかにスクロール */
+}
+
 body {
-    background-color: #FFF;
+    margin: 0;
+    background-color: var(--bg);
+    color: var(--text);
     font-family: "Noto Sans JP", sans-serif;
+    line-height: 1.8;
+    overflow-x: hidden;       /* 横にはみ出したものでスクロールしないように */
+    transition: background-color 0.4s, color 0.4s;
 }
 
 button {
     font-family: inherit;
+}
+
+img,
+svg {
+    max-width: 100%;
+}
+
+a {
+    color: var(--accent-strong);
+}
+
+h1,
+h2,
+h3 {
+    font-family: "M PLUS Rounded 1c", "Noto Sans JP", sans-serif;
+    line-height: 1.4;
+    margin: 0;
+}
+
+p {
+    margin: 0;
+}
+
+/* 中身の横幅をそろえる箱（最大1100px、左右に20pxのすき間） */
+.container {
+    width: min(1100px, 100% - 40px);
+    margin-inline: auto;
+}
+
+/* ---------- セクション共通 ---------- */
+.section {
+    padding: 96px 0;
+}
+
+.section_head {
+    text-align: center;
+    margin-bottom: 48px;
+}
+
+.section_head h2 {
+    font-size: clamp(26px, 4vw, 36px);   /* 画面幅に合わせて文字の大きさが変わる */
+    margin-top: 12px;
+}
+
+.section_head p {
+    color: var(--text-soft);
+    margin-top: 10px;
+}
+
+/* 小さいラベル（肉球つき） */
+.eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 14px;
+    border-radius: 999px;
+    background-color: var(--accent-soft);
+    color: var(--accent-strong);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+}
+
+.eyebrow svg {
+    width: 14px;
+    height: 14px;
+}
+
+/* ---------- ボタン ---------- */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 14px 28px;
+    border-radius: 999px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: transform 0.25s, box-shadow 0.25s, background-color 0.25s;
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+}
+
+.btn_primary {
+    background-color: var(--accent);
+    color: #FFFFFF;
+    box-shadow: 0 8px 20px rgba(242, 140, 56, 0.35);
+}
+
+.btn_primary:hover {
+    box-shadow: 0 12px 28px rgba(242, 140, 56, 0.45);
+}
+
+.btn_ghost {
+    background-color: var(--surface);
+    color: var(--text);
+    border: 2px solid var(--border);
+}
+
+.btn_ghost:hover {
+    border-color: var(--accent);
+}
+
+/* ---------- ねこのSVGの色（全ページで使う） ---------- */
+.c_fur { fill: var(--cat-fur); }
+.c_dark { fill: var(--cat-fur-dark); }
+.c_light { fill: var(--cat-light); }
+.c_pink { fill: var(--cat-pink); }
+.c_eye { fill: var(--cat-eye); }
+.c_white { fill: #FFFFFF; }
+
+.s_fur_join {
+    stroke: var(--cat-fur);
+    stroke-width: 10;
+    stroke-linejoin: round;   /* 耳の角を丸くする */
+}
+
+.s_dark {
+    fill: none;
+    stroke: var(--cat-fur-dark);
+    stroke-width: 5;
+    stroke-linecap: round;
+}
+
+.s_pink_join {
+    stroke: var(--cat-pink);
+    stroke-width: 3;
+    stroke-linejoin: round;
+}
+
+.s_mouth {
+    fill: none;
+    stroke: var(--cat-eye);
+    stroke-width: 2.5;
+    stroke-linecap: round;
+}
+
+.s_whisker {
+    fill: none;
+    stroke: var(--cat-whisker);
+    stroke-width: 2;
+    stroke-linecap: round;
+}
+
+/* ---------- スクロールで出てくるアニメーション ---------- */
+/* .js は JavaScript が動いているときだけ付く（JSが動かなくても中身が消えないように） */
+.js .reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.8s cubic-bezier(0.2, 0.7, 0.2, 1),
+                transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+    transition-delay: var(--delay, 0s);   /* 少しずつずらして出すための待ち時間 */
+}
+
+.js .reveal.is_visible {
+    opacity: 1;
+    transform: none;
+}
+
+/* ---------- 上に戻るボタン ---------- */
+.to_top {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    z-index: 90;
+    width: 52px;
+    height: 52px;
+    display: grid;
+    place-items: center;
+    border: none;
+    border-radius: 50%;
+    background-color: var(--accent);
+    color: #FFFFFF;
+    box-shadow: var(--shadow-strong);
+    cursor: pointer;
+    opacity: 0;
+    transform: translateY(20px) scale(0.8);
+    pointer-events: none;     /* 見えていないときは押せないように */
+    transition: opacity 0.3s, transform 0.3s;
+}
+
+.to_top.is_show {
+    opacity: 1;
+    transform: none;
+    pointer-events: auto;
+}
+
+.to_top:hover {
+    transform: translateY(-4px);
+}
+
+.to_top svg {
+    width: 24px;
+    height: 24px;
+}
+
+/* ---------- スマホ ---------- */
+@media (max-width: 768px) {
+    .section {
+        padding: 64px 0;
+    }
+
+    .section_head {
+        margin-bottom: 32px;
+    }
+}
+
+/* ---------- 動きを減らす設定の人には、アニメーションを止める ---------- */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
 }

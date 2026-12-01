@@ -1,36 +1,115 @@
-/* ヘッダー全体 */
+/* =========================================================
+   ヘッダー
+   ========================================================= */
 header {
-    display: flex;                   /* 中身を横に並べる */
-    justify-content: space-between;  /* 両端に広げて、間を均等にあける */
-    align-items: center;             /* 縦方向の真ん中にそろえる */
-    padding: 10px 20px;              /* 内側の余白 */
-    border-bottom: 1px solid #ccc;   /* 下に線を引く */
-    position: relative;              /* スマホでメニューをヘッダーの真下に出すための基準 */
+    position: sticky;              /* スクロールしても上にくっついてくる */
+    top: 0;
+    z-index: 100;
+    min-height: 72px;              /* 中身を読み込む前から高さを確保（ガタつき防止） */
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px max(20px, calc((100% - 1100px) / 2));   /* 中身の幅を .container とそろえる */
+    background-color: var(--header-bg);
+    backdrop-filter: blur(12px);   /* 後ろをすりガラスのようにぼかす */
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    transition: box-shadow 0.3s, background-color 0.4s;
 }
 
-/* サイト名 */
-header h1 {
-    margin: 0;          /* h1にもともと付いている余白を消す */
-    font-size: 24px;
+/* 少しスクロールしたら影を付ける（animation.js が is_scrolled を付ける） */
+header.is_scrolled {
+    box-shadow: var(--shadow);
 }
 
-/* メニュー */
+/* ---------- ロゴ ---------- */
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--text);
+    text-decoration: none;
+    font-family: "M PLUS Rounded 1c", sans-serif;
+    font-size: 20px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.logo_cat {
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+    transition: transform 0.4s;
+}
+
+/* ロゴにマウスを乗せると、ねこが首をかしげる */
+.logo:hover .logo_cat {
+    transform: rotate(-12deg) scale(1.08);
+}
+
+/* ---------- メニュー ---------- */
 nav {
-    display: flex;      /* メニューのリンクも横に並べる */
-    gap: 16px;          /* リンク同士の間隔 */
+    display: flex;
+    gap: 6px;
+    margin-left: auto;             /* 右側に寄せる */
 }
 
 nav a {
-    color: inherit;         /* 文字色を周りに合わせる（黒モード対策） */
-    text-decoration: none;  /* 下線を消す */
+    padding: 8px 18px;
+    border-radius: 999px;
+    color: var(--text-soft);
+    font-weight: 700;
+    text-decoration: none;
+    transition: color 0.25s, background-color 0.25s;
 }
 
-/* ハンバーガーボタン（パソコンでは隠す。スマホ用の表示は mobile.css） */
+nav a:hover {
+    color: var(--accent-strong);
+    background-color: var(--accent-soft);
+}
+
+/* 今いるページのリンク（menu.js が is_current を付ける） */
+nav a.is_current {
+    color: var(--accent-strong);
+    background-color: var(--accent-soft);
+}
+
+/* ---------- ハンバーガーボタン（パソコンでは隠す。スマホ用は mobile.css） ---------- */
 .menu_button {
     display: none;
-    background: none;
-    border: none;
-    font-size: 28px;
-    color: inherit;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+    padding: 0;
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
     cursor: pointer;
+}
+
+/* 3本線 */
+.menu_button span {
+    display: block;
+    width: 20px;
+    height: 2px;
+    border-radius: 2px;
+    background-color: var(--text);
+    transition: transform 0.3s, opacity 0.3s;
+}
+
+/* 開いているときは「✕」の形に変身 */
+.menu_button.is_open span:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+}
+
+.menu_button.is_open span:nth-child(2) {
+    opacity: 0;
+}
+
+.menu_button.is_open span:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
 }

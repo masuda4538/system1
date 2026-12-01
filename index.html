@@ -3,33 +3,336 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ホーム | サイト名</title>
+    <title>ホーム | ねこのWeb学習帳</title>
+    <meta name="description" content="HTML・CSS・JavaScript・Gitを、ねこと一緒にひとつずつ学んでいる学習ノートサイトです。">
+
+    <!-- JavaScript が動いていることを CSS に知らせる（アニメーション用） -->
+    <script>document.documentElement.classList.add('js');</script>
+
     <!-- Googleフォントの読み込み -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+
     <!-- 共通のCSS -->
     <link rel="stylesheet" href="./common_css/body.css">
     <link rel="stylesheet" href="./common_css/header.css">
     <link rel="stylesheet" href="./common_css/footer.css">
     <link rel="stylesheet" href="./common_css/mobile.css">
     <link rel="stylesheet" href="./common_css/mode_button.css">
+    <!-- このページ専用のCSS -->
+    <link rel="stylesheet" href="./page_css/home.css">
 </head>
 <body>
+    <!-- 黒モードを、表示される前に反映する（白く一瞬光るのを防ぐ） -->
+    <script>
+        if (localStorage.getItem('mode') === 'dark') {
+            document.body.classList.add('dark');
+        }
+    </script>
+
     <!-- ヘッダー（中身は parts/header.html から読み込む） -->
     <header id="site_header"></header>
 
-    <!-- メイン -->
     <main>
-        <p>ホームを表示するページです</p>
+        <!-- ===== ヒーロー ===== -->
+        <section class="hero">
+            <!-- 背景の飾り -->
+            <div class="hero_blob hero_blob_1" aria-hidden="true"></div>
+            <div class="hero_blob hero_blob_2" aria-hidden="true"></div>
+            <span class="star star_1" aria-hidden="true"></span>
+            <span class="star star_2" aria-hidden="true"></span>
+            <span class="star star_3" aria-hidden="true"></span>
+            <span class="star star_4" aria-hidden="true"></span>
+            <span class="star star_5" aria-hidden="true"></span>
+            <svg class="float_paw float_paw_1" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><ellipse cx="12" cy="16" rx="5" ry="4.2"/><circle cx="5.5" cy="10" r="2.3"/><circle cx="9.5" cy="6" r="2.3"/><circle cx="14.5" cy="6" r="2.3"/><circle cx="18.5" cy="10" r="2.3"/></svg>
+            <svg class="float_paw float_paw_2" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><ellipse cx="12" cy="16" rx="5" ry="4.2"/><circle cx="5.5" cy="10" r="2.3"/><circle cx="9.5" cy="6" r="2.3"/><circle cx="14.5" cy="6" r="2.3"/><circle cx="18.5" cy="10" r="2.3"/></svg>
+            <svg class="float_paw float_paw_3" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><ellipse cx="12" cy="16" rx="5" ry="4.2"/><circle cx="5.5" cy="10" r="2.3"/><circle cx="9.5" cy="6" r="2.3"/><circle cx="14.5" cy="6" r="2.3"/><circle cx="18.5" cy="10" r="2.3"/></svg>
+
+            <div class="container hero_inner">
+                <!-- 左：文章 -->
+                <div class="hero_content">
+                    <span class="eyebrow hero_anim" style="--delay: 0.1s">
+                        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><ellipse cx="12" cy="16" rx="5" ry="4.2"/><circle cx="5.5" cy="10" r="2.3"/><circle cx="9.5" cy="6" r="2.3"/><circle cx="14.5" cy="6" r="2.3"/><circle cx="18.5" cy="10" r="2.3"/></svg>
+                        WEB 学習ノート
+                    </span>
+                    <h1 class="hero_title hero_anim" style="--delay: 0.25s">
+                        ねこと一緒に、<br><span class="marker">Webをまなぶ。</span>
+                    </h1>
+                    <p class="hero_text hero_anim" style="--delay: 0.4s">
+                        HTML・CSS・JavaScript・Git。<br>
+                        ひとつずつ覚えたことを、ねこと一緒に記録していく学習ノートサイトです。
+                    </p>
+                    <div class="hero_buttons hero_anim" style="--delay: 0.55s">
+                        <a href="#learned" class="btn btn_primary">学んだことを見る</a>
+                        <a href="about.html" class="btn btn_ghost">自己紹介</a>
+                    </div>
+                </div>
+
+                <!-- 右：ねこ -->
+                <div class="hero_visual hero_anim" style="--delay: 0.3s">
+                    <div class="cat_stage">
+                        <span class="tech_badge tech_badge_1">HTML</span>
+                        <span class="tech_badge tech_badge_2">CSS</span>
+                        <span class="tech_badge tech_badge_3">JavaScript</span>
+                        <span class="tech_badge tech_badge_4">Git</span>
+
+                        <!-- ねこのふきだし（animation.js が文字を入れる） -->
+                        <p id="cat_bubble" class="cat_bubble" aria-live="polite"></p>
+
+                        <!-- ねこ本体（ボタンなので、クリック・タップ・キーボードで反応する） -->
+                        <button id="cat_button" class="cat_button" aria-label="ねこをなでる">
+                            <svg class="cat_svg" viewBox="0 0 240 250" aria-hidden="true">
+                                <!-- しっぽ -->
+                                <g class="cat_tail">
+                                    <path d="M168 205 C 214 204 226 168 208 140" fill="none" style="stroke: var(--cat-fur); stroke-width: 18; stroke-linecap: round;"></path>
+                                    <path d="M213 155 C 212 149 210 144 208 140" fill="none" style="stroke: var(--cat-fur-dark); stroke-width: 18; stroke-linecap: round;"></path>
+                                </g>
+
+                                <!-- からだ -->
+                                <ellipse class="c_fur" cx="120" cy="178" rx="60" ry="56"></ellipse>
+                                <ellipse class="c_light" cx="120" cy="188" rx="34" ry="40"></ellipse>
+                                <path class="s_dark" d="M66 168 q12 4 20 0"></path>
+                                <path class="s_dark" d="M64 184 q12 4 20 0"></path>
+                                <path class="s_dark" d="M174 168 q-12 4 -20 0"></path>
+                                <path class="s_dark" d="M176 184 q-12 4 -20 0"></path>
+
+                                <!-- 前足 -->
+                                <ellipse class="c_light" cx="100" cy="228" rx="17" ry="11"></ellipse>
+                                <ellipse class="c_light" cx="140" cy="228" rx="17" ry="11"></ellipse>
+                                <path class="s_dark" d="M96 225 v6 M104 225 v6 M136 225 v6 M144 225 v6" style="stroke-width: 2"></path>
+
+                                <!-- 頭 -->
+                                <g class="cat_head">
+                                    <!-- 耳 -->
+                                    <g class="cat_ear cat_ear_left">
+                                        <path class="c_fur s_fur_join" d="M60 70 L72 14 L114 46 Z"></path>
+                                        <path class="c_pink" d="M72 58 L78 28 L102 46 Z"></path>
+                                    </g>
+                                    <g class="cat_ear cat_ear_right">
+                                        <path class="c_fur s_fur_join" d="M180 70 L168 14 L126 46 Z"></path>
+                                        <path class="c_pink" d="M168 58 L162 28 L138 46 Z"></path>
+                                    </g>
+
+                                    <!-- 顔の形 -->
+                                    <ellipse class="c_fur" cx="120" cy="92" rx="66" ry="56"></ellipse>
+
+                                    <!-- おでこのしましま -->
+                                    <path class="s_dark" d="M106 42 q5 9 1 18"></path>
+                                    <path class="s_dark" d="M120 38 v20"></path>
+                                    <path class="s_dark" d="M134 42 q-5 9 -1 18"></path>
+                                    <path class="s_dark" d="M57 86 l12 2 M58 97 l11 0" style="stroke-width: 4"></path>
+                                    <path class="s_dark" d="M183 86 l-12 2 M182 97 l-11 0" style="stroke-width: 4"></path>
+
+                                    <!-- 口のまわり -->
+                                    <ellipse class="c_light" cx="108" cy="113" rx="17" ry="13"></ellipse>
+                                    <ellipse class="c_light" cx="132" cy="113" rx="17" ry="13"></ellipse>
+
+                                    <!-- 目（外側の g が動き、内側の g がまばたき） -->
+                                    <g class="cat_eye_move">
+                                        <g class="cat_eye_blink">
+                                            <ellipse class="c_eye" cx="94" cy="88" rx="10" ry="12.5"></ellipse>
+                                            <circle class="c_white" cx="97.5" cy="83" r="3.6"></circle>
+                                            <circle class="c_white" cx="91" cy="93" r="1.6"></circle>
+                                        </g>
+                                    </g>
+                                    <g class="cat_eye_move">
+                                        <g class="cat_eye_blink">
+                                            <ellipse class="c_eye" cx="146" cy="88" rx="10" ry="12.5"></ellipse>
+                                            <circle class="c_white" cx="149.5" cy="83" r="3.6"></circle>
+                                            <circle class="c_white" cx="143" cy="93" r="1.6"></circle>
+                                        </g>
+                                    </g>
+
+                                    <!-- ほっぺ -->
+                                    <ellipse class="c_pink cat_blush" cx="74" cy="110" rx="10" ry="6"></ellipse>
+                                    <ellipse class="c_pink cat_blush" cx="166" cy="110" rx="10" ry="6"></ellipse>
+
+                                    <!-- 鼻と口 -->
+                                    <path class="c_pink s_pink_join" d="M113 103 h14 l-7 7 z"></path>
+                                    <path class="s_mouth" d="M120 110 q-4 8 -11 4 M120 110 q4 8 11 4"></path>
+
+                                    <!-- ひげ -->
+                                    <g class="s_whisker">
+                                        <path d="M62 108 L30 101"></path>
+                                        <path d="M62 117 L30 121"></path>
+                                        <path d="M178 108 L210 101"></path>
+                                        <path d="M178 117 L210 121"></path>
+                                    </g>
+                                </g>
+                            </svg>
+                        </button>
+                    </div>
+                    <p class="cat_hint">ねこをクリック（タップ）してみてね</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== 学んだこと ===== -->
+        <section id="learned" class="section">
+            <div class="container">
+                <div class="section_head reveal">
+                    <span class="eyebrow">LEARNED</span>
+                    <h2>これまでに学んだこと</h2>
+                    <p>4つの道具を、少しずつ使えるようになってきました。</p>
+                </div>
+
+                <div class="cards">
+                    <!-- HTML -->
+                    <article class="card card_html reveal" style="--delay: 0s">
+                        <div class="card_icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+                        </div>
+                        <span class="card_label">HTML</span>
+                        <h3>ページの骨組み</h3>
+                        <p>header・main・footer などのタグで、意味が伝わるようにページを組み立てる。</p>
+                        <ul class="tags">
+                            <li>&lt;header&gt;</li>
+                            <li>&lt;nav&gt;</li>
+                            <li>&lt;section&gt;</li>
+                            <li>&lt;img&gt;</li>
+                        </ul>
+                    </article>
+
+                    <!-- CSS -->
+                    <article class="card card_css reveal" style="--delay: 0.1s">
+                        <div class="card_icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="13.5" cy="6.5" r="1.5"></circle><circle cx="17.5" cy="10.5" r="1.5"></circle><circle cx="8.5" cy="7.5" r="1.5"></circle><circle cx="6.5" cy="12.5" r="1.5"></circle><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.9 0 1.7-.8 1.7-1.7 0-.4-.2-.8-.4-1.1-.3-.3-.4-.7-.4-1.1 0-.9.8-1.7 1.7-1.7H16c3.1 0 5.6-2.5 5.6-5.6C21.6 6 17.3 2 12 2z"></path></svg>
+                        </div>
+                        <span class="card_label">CSS</span>
+                        <h3>見た目とレイアウト</h3>
+                        <p>Flexbox で横に並べて、メディアクエリでスマホでも見やすくする。</p>
+                        <ul class="tags">
+                            <li>Flexbox</li>
+                            <li>@media</li>
+                            <li>transition</li>
+                        </ul>
+                    </article>
+
+                    <!-- JavaScript -->
+                    <article class="card card_js reveal" style="--delay: 0.2s">
+                        <div class="card_icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+                        </div>
+                        <span class="card_label">JavaScript</span>
+                        <h3>動きをつける</h3>
+                        <p>クリックで白黒を切り替えて、localStorage で設定を覚えておく。</p>
+                        <ul class="tags">
+                            <li>const / let</li>
+                            <li>addEventListener</li>
+                            <li>classList</li>
+                            <li>localStorage</li>
+                        </ul>
+                    </article>
+
+                    <!-- Git -->
+                    <article class="card card_git reveal" style="--delay: 0.3s">
+                        <div class="card_icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="3"></circle><circle cx="6" cy="18" r="3"></circle><circle cx="18" cy="9" r="3"></circle><path d="M6 9v6"></path><path d="M18 12c0 3-3 4-9 5"></path></svg>
+                        </div>
+                        <span class="card_label">Git / GitHub</span>
+                        <h3>セーブと公開</h3>
+                        <p>コミットでセーブして、ブランチで安全に試す。GitHub Pages で世界に公開。</p>
+                        <ul class="tags">
+                            <li>commit</li>
+                            <li>branch</li>
+                            <li>merge</li>
+                            <li>Pages</li>
+                        </ul>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== 学習の道のり ===== -->
+        <section class="section section_soft">
+            <div class="container">
+                <div class="section_head reveal">
+                    <span class="eyebrow">ROADMAP</span>
+                    <h2>学習の道のり</h2>
+                    <p>ここまでの歩みと、次のチャレンジ。</p>
+                </div>
+
+                <ol class="timeline">
+                    <li class="timeline_item reveal">
+                        <span class="timeline_dot" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><ellipse cx="12" cy="16" rx="5" ry="4.2"/><circle cx="5.5" cy="10" r="2.3"/><circle cx="9.5" cy="6" r="2.3"/><circle cx="14.5" cy="6" r="2.3"/><circle cx="18.5" cy="10" r="2.3"/></svg></span>
+                        <span class="timeline_step">STEP 1</span>
+                        <h3>VS Code と はじめての HTML</h3>
+                        <p>エディタを準備して、最初のページをブラウザに表示。</p>
+                    </li>
+                    <li class="timeline_item reveal">
+                        <span class="timeline_dot" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><ellipse cx="12" cy="16" rx="5" ry="4.2"/><circle cx="5.5" cy="10" r="2.3"/><circle cx="9.5" cy="6" r="2.3"/><circle cx="14.5" cy="6" r="2.3"/><circle cx="18.5" cy="10" r="2.3"/></svg></span>
+                        <span class="timeline_step">STEP 2</span>
+                        <h3>Git と GitHub</h3>
+                        <p>コミットとプッシュで履歴を管理。アカウントのトラブルも自力で解決。</p>
+                    </li>
+                    <li class="timeline_item reveal">
+                        <span class="timeline_dot" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><ellipse cx="12" cy="16" rx="5" ry="4.2"/><circle cx="5.5" cy="10" r="2.3"/><circle cx="9.5" cy="6" r="2.3"/><circle cx="14.5" cy="6" r="2.3"/><circle cx="18.5" cy="10" r="2.3"/></svg></span>
+                        <span class="timeline_step">STEP 3</span>
+                        <h3>CSS と Flexbox</h3>
+                        <p>ヘッダーを横に並べて、ボタンをデザイン。</p>
+                    </li>
+                    <li class="timeline_item reveal">
+                        <span class="timeline_dot" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><ellipse cx="12" cy="16" rx="5" ry="4.2"/><circle cx="5.5" cy="10" r="2.3"/><circle cx="9.5" cy="6" r="2.3"/><circle cx="14.5" cy="6" r="2.3"/><circle cx="18.5" cy="10" r="2.3"/></svg></span>
+                        <span class="timeline_step">STEP 4</span>
+                        <h3>JavaScript</h3>
+                        <p>背景の白黒切り替えと、localStorage での保存。</p>
+                    </li>
+                    <li class="timeline_item reveal">
+                        <span class="timeline_dot" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><ellipse cx="12" cy="16" rx="5" ry="4.2"/><circle cx="5.5" cy="10" r="2.3"/><circle cx="9.5" cy="6" r="2.3"/><circle cx="14.5" cy="6" r="2.3"/><circle cx="18.5" cy="10" r="2.3"/></svg></span>
+                        <span class="timeline_step">STEP 5</span>
+                        <h3>スマホ対応と公開</h3>
+                        <p>メディアクエリ、ハンバーガーメニュー、GitHub Pages で公開。</p>
+                    </li>
+                    <li class="timeline_item is_next reveal">
+                        <span class="timeline_dot" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><ellipse cx="12" cy="16" rx="5" ry="4.2"/><circle cx="5.5" cy="10" r="2.3"/><circle cx="9.5" cy="6" r="2.3"/><circle cx="14.5" cy="6" r="2.3"/><circle cx="18.5" cy="10" r="2.3"/></svg></span>
+                        <span class="timeline_step">NEXT</span>
+                        <h3>ToDo アプリ</h3>
+                        <p>配列と要素の追加を学んで、はじめての Web アプリへ。</p>
+                    </li>
+                </ol>
+            </div>
+        </section>
+
+        <!-- ===== 最後のお知らせ ===== -->
+        <section class="section">
+            <div class="container">
+                <div class="cta reveal">
+                    <h2><span class="nowrap">次は ToDo アプリに</span><span class="nowrap">挑戦！</span></h2>
+                    <p>ねこも応援してるにゃ。</p>
+                    <a href="https://github.com/masuda4538/system1" class="btn btn_primary" target="_blank" rel="noopener">GitHub でコードを見る</a>
+
+                    <!-- 下からのぞいているねこ -->
+                    <svg class="cta_cat" viewBox="0 0 120 80" aria-hidden="true">
+                        <path class="c_fur s_fur_join" d="M18 46 L24 10 L48 28 Z" style="stroke-width: 6"></path>
+                        <path class="c_fur s_fur_join" d="M102 46 L96 10 L72 28 Z" style="stroke-width: 6"></path>
+                        <path class="c_pink" d="M25 38 L28 20 L41 30 Z"></path>
+                        <path class="c_pink" d="M95 38 L92 20 L79 30 Z"></path>
+                        <ellipse class="c_fur" cx="60" cy="62" rx="44" ry="36"></ellipse>
+                        <path class="s_dark" d="M52 30 q3 6 1 12 M60 28 v13 M68 30 q-3 6 -1 12" style="stroke-width: 3.5"></path>
+                        <ellipse class="c_eye" cx="44" cy="58" rx="6.5" ry="8"></ellipse>
+                        <ellipse class="c_eye" cx="76" cy="58" rx="6.5" ry="8"></ellipse>
+                        <circle class="c_white" cx="46.5" cy="55" r="2.4"></circle>
+                        <circle class="c_white" cx="78.5" cy="55" r="2.4"></circle>
+                        <path class="c_pink s_pink_join" d="M55.5 68 h9 l-4.5 4.5 z" style="stroke-width: 2"></path>
+                    </svg>
+                </div>
+            </div>
+        </section>
     </main>
 
     <!-- フッター（中身は parts/footer.html から読み込む） -->
     <footer id="site_footer"></footer>
 
+    <!-- 上に戻るボタン -->
+    <button id="to_top" class="to_top" aria-label="ページの上に戻る">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="18 15 12 9 6 15"></polyline></svg>
+    </button>
+
     <!-- JavaScript（include.js は必ず最後） -->
     <script src="js/mode_button.js"></script>
     <script src="js/menu.js"></script>
+    <script src="js/animation.js"></script>
     <script src="js/include.js"></script>
 </body>
 </html>

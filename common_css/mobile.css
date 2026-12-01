@@ -1,40 +1,82 @@
-/* 画面の幅が600px以下のとき（スマホ）だけ効く */
-@media (max-width: 600px) {
+/* =========================================================
+   スマホ・タブレット用のヘッダー（幅768px以下）
+   メニューを☰ボタンの中にしまう
+   ========================================================= */
+@media (max-width: 768px) {
     header {
-        gap: 10px;
+        min-height: 64px;
+        padding: 10px 16px;
     }
 
-    header h1 {
-        font-size: 20px;
-        flex: 1;               /* サイト名が残りの幅を使う → ボタンが右端に寄る */
+    .logo {
+        font-size: 17px;
+        gap: 8px;
     }
 
-    /* ☰ボタンを表示する */
+    .logo_cat {
+        width: 34px;
+        height: 34px;
+    }
+
+    /* ☰ボタンを表示 */
     .menu_button {
-        display: block;
-    }
-
-    /* メニューはふだん隠しておく */
-    nav {
-        display: none;
-        position: absolute;    /* ヘッダーの上に重ねて表示する */
-        top: 100%;             /* ヘッダーのすぐ下 */
-        left: 0;
-        width: 100%;
-        box-sizing: border-box; /* padding を含めて横幅100%に収める */
-        flex-direction: column;
-        padding: 10px 20px;
-        background-color: #FFF;
-        border-bottom: 1px solid #ccc;
-    }
-
-    /* openクラスが付いたら表示する */
-    nav.open {
         display: flex;
     }
 
-    /* 黒モードのときはメニューの背景も黒に */
-    body.dark nav {
-        background-color: #000;
+    /* モード切替ボタンを右端に */
+    .mode_button {
+        margin-left: auto;
+    }
+
+    /* メニューはヘッダーの下に重ねて出す。ふだんは隠しておく */
+    nav {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        gap: 4px;
+        margin: 0;
+        padding: 12px 16px 20px;
+        background-color: var(--surface);
+        border-bottom: 1px solid var(--border);
+        box-shadow: var(--shadow-strong);
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(-12px);
+        transition: opacity 0.3s, transform 0.3s, visibility 0.3s;
+    }
+
+    /* open が付いたら、ふわっと表示 */
+    nav.open {
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+    }
+
+    nav a {
+        padding: 14px 16px;
+        border-radius: 14px;
+        font-size: 16px;
+        opacity: 0;
+        transform: translateX(-12px);
+        transition: opacity 0.3s, transform 0.3s, background-color 0.25s, color 0.25s;
+    }
+
+    /* リンクが1つずつ順番に出てくる */
+    nav.open a {
+        opacity: 1;
+        transform: none;
+    }
+
+    nav.open a:nth-child(1) { transition-delay: 0.05s; }
+    nav.open a:nth-child(2) { transition-delay: 0.1s; }
+    nav.open a:nth-child(3) { transition-delay: 0.15s; }
+}
+
+/* とても狭い画面（iPhone SE など）ではロゴの文字を少し小さく */
+@media (max-width: 360px) {
+    .logo {
+        font-size: 15px;
     }
 }

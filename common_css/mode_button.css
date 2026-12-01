@@ -1,25 +1,32 @@
-/* モード切替ボタン（角の丸い四角の中にアイコン） */
+/* =========================================================
+   モード切替ボタン（角の丸い四角の中にアイコン）
+   ========================================================= */
 .mode_button {
-    display: flex;                   /* アイコンを真ん中に置くため */
+    display: flex;
     align-items: center;
     justify-content: center;
-    width: 40px;                     /* 正方形にする */
-    height: 40px;
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
     padding: 0;
-    background-color: transparent;   /* 背景は透明 */
-    color: inherit;                  /* アイコンの色を文字色に合わせる */
-    border: 1px solid #ccc;          /* 枠線で囲う */
-    border-radius: 10px;             /* 角を丸くする */
-    cursor: pointer;                 /* マウスを乗せると指マークになる */
-    transition: background-color 0.3s;
+    background-color: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    cursor: pointer;
+    transition: background-color 0.3s, border-color 0.3s, transform 0.2s;
 }
 
-/* マウスを乗せたとき、うっすら色を付ける */
 .mode_button:hover {
-    background-color: rgba(0, 0, 0, 0.08);
+    border-color: var(--accent);
+    background-color: var(--accent-soft);
 }
 
-/* アイコンの大きさ */
+/* 押した瞬間に少し縮む */
+.mode_button:active {
+    transform: scale(0.92);
+}
+
 .mode_button svg {
     width: 20px;
     height: 20px;
@@ -28,12 +35,6 @@
 /* 白モード：三日月を表示して、太陽は隠す */
 .icon_sun {
     display: none;
-}
-
-/* 背景色の色切り替え値 */
-body.dark {
-    background-color: #000000;
-    color: #FFFFFF;
 }
 
 /* 黒モード：太陽を表示して、三日月は隠す */
@@ -45,11 +46,19 @@ body.dark .icon_sun {
     display: block;
 }
 
-/* 黒モードのときの枠線とマウスを乗せたときの色 */
-body.dark .mode_button {
-    border-color: #555;
+/* アイコンが切り替わるとき、くるっと回って出てくる */
+.icon_moon,
+.icon_sun {
+    animation: icon_spin_in 0.5s ease;
 }
 
-body.dark .mode_button:hover {
-    background-color: rgba(255, 255, 255, 0.15);
+@keyframes icon_spin_in {
+    from {
+        opacity: 0;
+        transform: rotate(-90deg) scale(0.5);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
 }

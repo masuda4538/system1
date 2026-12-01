@@ -249,6 +249,51 @@ body.dark .cat_icon {
     75%, 100% { opacity: 0;    scale: 1; }
 }
 
+/* ---------- 背景の足あと（animation.js が作る） ---------- */
+.bg_paws {
+    position: fixed;
+    inset: 0;
+    z-index: -1;              /* 文字やカードのうしろ */
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.bg_paw {
+    position: absolute;
+    width: 22px;
+    height: 22px;
+    margin: -11px 0 0 -11px;  /* 足あとの真ん中を、その位置に合わせる */
+    opacity: 0;
+    animation: bg_paw_step 5s ease forwards;
+}
+
+.bg_paw svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    fill: var(--text);
+}
+
+/* ポンッとついて、ゆっくり消える（とてもうすく） */
+@keyframes bg_paw_step {
+    0%   { opacity: 0;    scale: 0.6; }
+    6%   { opacity: 0.07; scale: 1; }
+    60%  { opacity: 0.07; }
+    100% { opacity: 0; }
+}
+
+/* 黒モードでは少しだけ濃く（暗い背景だと見えにくいので） */
+body.dark .bg_paw {
+    animation-name: bg_paw_step_dark;
+}
+
+@keyframes bg_paw_step_dark {
+    0%   { opacity: 0;    scale: 0.6; }
+    6%   { opacity: 0.12; scale: 1; }
+    60%  { opacity: 0.12; }
+    100% { opacity: 0; }
+}
+
 /* ---------- スクロールで出てくるアニメーション ---------- */
 /* .js は JavaScript が動いているときだけ付く（JSが動かなくても中身が消えないように） */
 .js .reveal {

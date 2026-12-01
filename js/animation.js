@@ -32,6 +32,69 @@ function setupReveal() {
   });
 }
 
+// ---------- 背景に、うっすら猫の足あとが歩いていく ----------
+function setupBackgroundPaws() {
+  // 動きを減らす設定の人には出さない
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    return;
+  }
+
+  // 足あとを置く層（画面いっぱい・文字のうしろ）
+  const layer = document.createElement('div');
+  layer.className = 'bg_paws';
+  layer.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(layer);
+
+  const PAW = '<svg viewBox="0 0 24 24"><ellipse cx="12" cy="15.5" rx="5" ry="4.3"/><ellipse cx="5.6" cy="9.6" rx="2.1" ry="2.6"/><ellipse cx="9.6" cy="5.6" rx="2.1" ry="2.6"/><ellipse cx="14.4" cy="5.6" rx="2.1" ry="2.6"/><ellipse cx="18.4" cy="9.6" rx="2.1" ry="2.6"/></svg>';
+  const STEPS = 12;        // 1本の足あとの数
+  const STEP_GAP = 0.45;   // 1歩ごとの間（秒）
+  const LIFE = 5;          // 1つの足あとが見えている時間（秒）
+
+  // 1本の足あとの列を作る
+  function makeTrail() {
+    const W = window.innerWidth;
+    const H = window.innerHeight;
+
+    // 歩きはじめる場所と向きをランダムに決める
+    const startX = Math.random() * W;
+    const startY = Math.random() * H;
+    const angle = Math.random() * Math.PI * 2;
+    const dx = Math.cos(angle);
+    const dy = Math.sin(angle);
+
+    const trail = document.createElement('div');
+    for (let i = 0; i < STEPS; i++) {
+      // 左足・右足で、進む向きに対して少し左右にずらす
+      const side = (i % 2 === 0) ? 1 : -1;
+      const x = startX + dx * i * 34 - dy * side * 9;
+      const y = startY + dy * i * 34 + dx * side * 9;
+
+      const paw = document.createElement('span');
+      paw.className = 'bg_paw';
+      paw.innerHTML = PAW;
+      paw.style.left = x + 'px';
+      paw.style.top = y + 'px';
+      paw.style.transform = 'rotate(' + (angle * 180 / Math.PI + 90) + 'deg)';   // 指を進む向きへ
+      paw.style.animationDelay = (i * STEP_GAP) + 's';
+      trail.appendChild(paw);
+    }
+    layer.appendChild(trail);
+
+    // 全部消えたら、この列を消して、別の場所に新しい列を作る
+    const total = (STEPS * STEP_GAP + LIFE) * 1000;
+    setTimeout(function () {
+      trail.remove();
+      makeTrail();
+    }, total);
+  }
+
+  // 同時に歩いている列の数（スマホは少なめ）。少しずつずらして始める
+  const count = window.matchMedia('(max-width: 768px)').matches ? 2 : 3;
+  for (let n = 0; n < count; n++) {
+    setTimeout(makeTrail, n * 2500);
+  }
+}
+
 // ---------- スクロールに合わせて動くもの ----------
 function setupScroll() {
   const header = document.getElementById('site_header');
@@ -63,4 +126,5 @@ function setupScroll() {
 }
 
 setupReveal();
+setupBackgroundPaws();
 setupScroll();

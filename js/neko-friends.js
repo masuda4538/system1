@@ -10,6 +10,8 @@
  *  start(オプション)
  *    card      : 猫がふちから顔を出す・上に座る要素（CSS セレクターか要素）。無ければ画面の端からだけ出る
  *    avoid     : 猫や毛玉が重ならないようにする要素（CSS セレクター。例 '.header, .menu'）
+ *    yarnAvoid : 毛玉だけがよける要素（CSS セレクター。例 'h1, p'）。猫はここにも顔を出せる
+ *                （miffy のサイト用に追加。文字の上を毛玉が転がらないようにするため）
  *    count     : 端から顔を出す猫の数（はじめは 8）
  *    boss      : card の上のまんなかに、いつも座っている大きめの猫（はじめは true。card があるときだけ）
  *    yarn      : 画面の中をはずんで転がる毛玉（はじめは true）
@@ -786,7 +788,15 @@ const NekoFriends = (() => {
   const balls = [];
   // 毛玉がよけるもの（カード・システム情報・時計）
   function obstacles() {
-    return [...(card ? [card.getBoundingClientRect()] : []), ...panels()];
+    return [...(card ? [card.getBoundingClientRect()] : []), ...panels(), ...yarnPanels()];
+  }
+  // 毛玉だけがよける要素（yarnAvoid）。画面に見えているものだけを調べる（軽くするため）
+  function yarnPanels() {
+    if (!opts.yarnAvoid) return [];
+    const H = window.innerHeight;
+    return [...document.querySelectorAll(opts.yarnAvoid)]
+      .map((el) => el.getBoundingClientRect())
+      .filter((r) => r.width > 0 && r.height > 0 && r.bottom > 0 && r.top < H);
   }
   function kickBall(b, dx, dy, speed, now) {
     const spread = (Math.random() - 0.5) * 0.5;
@@ -859,13 +869,16 @@ const NekoFriends = (() => {
         const rr = o.right + b.r;
         const t = o.top - b.r;
         const bt = o.bottom + b.r;
-        if (b.gx <= l || b.gx >= rr || b.gy <= t || b.gy >= bt) return;
-        const pen = [b.gx - l, rr - b.gx, b.gy - t, bt - b.gy];
+        // 跳ねている高さ（z）もふくめた、見えている位置で当たりを調べる
+        //  （miffy のサイト用に変更。跳ねた毛玉が文字にかぶらないように）
+        const y = b.gy - b.z;
+        if (b.gx <= l || b.gx >= rr || y <= t || y >= bt) return;
+        const pen = [b.gx - l, rr - b.gx, y - t, bt - y];
         const m = pen.indexOf(Math.min(...pen));
         if (m === 0) { b.gx = l; b.vx = -Math.abs(b.vx); }
         if (m === 1) { b.gx = rr; b.vx = Math.abs(b.vx); }
-        if (m === 2) { b.gy = t; b.vy = -Math.abs(b.vy); }
-        if (m === 3) { b.gy = bt; b.vy = Math.abs(b.vy); }
+        if (m === 2) { b.gy += t - y; b.vy = -Math.abs(b.vy); }
+        if (m === 3) { b.gy += bt - y; b.vy = Math.abs(b.vy); }
       });
       b.rot += (b.vx * dt * 180) / (Math.PI * b.r); // 転がった分だけ回る
       // 見えている位置（猫がねらうのはここ）

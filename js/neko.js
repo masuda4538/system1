@@ -18,7 +18,9 @@ function setupNeko() {
     card: perch,                     // ここの上のまんなかに大きい猫が座る
     avoid: 'header, .to_top',        // ヘッダーと「上に戻る」ボタンには猫を出さない
     count: isPhone ? 3 : 6,          // 端から顔を出す猫の数（スマホは少なめ）
-    yarn: !isPhone                   // はずむ毛玉（スマホでは文字が読みにくくなるので出さない）
+    yarn: !isPhone,                  // はずむ毛玉（スマホでは文字が読みにくくなるので出さない）
+    // 毛玉がよける所：見出し・文章・リスト・ボタン・リンク・カードなど、文字のある所
+    yarnAvoid: 'main h1, main h2, main h3, main p, main li, main .btn, main .eyebrow, main .section_number, main .card, footer > *'
     // sky（夜空）は false にしない：false にすると黒モードで流れ星の所がエラーになるため。
     // 夜空はページの背景のうしろに出るので、このサイトでは見えない
   });

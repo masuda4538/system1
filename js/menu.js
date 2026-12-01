@@ -14,6 +14,7 @@ function setupMenu() {
     menuButton.classList.add('is_open');       // ☰ を ✕ の形にする（CSSで変形）
     menuButton.setAttribute('aria-expanded', 'true');
     menuButton.setAttribute('aria-label', 'メニューを閉じる');
+    document.documentElement.classList.add('menu_open');   // うしろのページをスクロールさせない
     isOpen = true;
   }
 
@@ -23,6 +24,7 @@ function setupMenu() {
     menuButton.classList.remove('is_open');
     menuButton.setAttribute('aria-expanded', 'false');
     menuButton.setAttribute('aria-label', 'メニューを開く');
+    document.documentElement.classList.remove('menu_open');
     isOpen = false;
   }
 
@@ -36,6 +38,18 @@ function setupMenu() {
   }
 
   menuButton.addEventListener('click', toggleMenu);
+
+  // メニューの外（暗くなった所）を押したら閉じる
+  document.addEventListener('click', function (event) {
+    if (isOpen === false) {
+      return;
+    }
+    // 暗くなった所（メニューより右側）を押したら閉じる
+    const navRight = navMenu.getBoundingClientRect().right;
+    if (event.clientX > navRight && !menuButton.contains(event.target)) {
+      closeMenu();
+    }
+  });
 
   // メニューの中のリンクを押したら閉じる
   const links = navMenu.querySelectorAll('a');   // メニューの中の <a> を全部取ってくる

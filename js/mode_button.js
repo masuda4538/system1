@@ -1,21 +1,38 @@
 // ボタンを取ってくる
 const button = document.getElementById('mode_button');
 
-// 今が黒モードかどうか（最初は白なので false）
+// 今が黒モードかどうか
 let isDark = false;
+
+// 黒モードにする処理
+function setDark() {
+  document.body.classList.add('dark');
+  button.textContent = '背景を白にする';
+  isDark = true;
+  localStorage.setItem('mode', 'dark');    // 「黒」とメモしておく
+}
+
+// 白モードにする処理
+function setLight() {
+  document.body.classList.remove('dark');
+  button.textContent = '背景を黒にする';
+  isDark = false;
+  localStorage.setItem('mode', 'light');   // 「白」とメモしておく
+}
 
 // ボタンを押したときに動く処理
 function changeMode() {
   if (isDark === false) {
-    document.body.classList.add('dark');      // darkクラスを付ける
-    button.textContent = '背景を白にする';
-    isDark = true;
+    setDark();
   } else {
-    document.body.classList.remove('dark');   // darkクラスを外す
-    button.textContent = '背景を黒にする';
-    isDark = false;
+    setLight();
   }
 }
 
 // ボタンがクリックされたら changeMode を動かす
 button.addEventListener('click', changeMode);
+
+// ページを開いたときに、前回のメモを見る
+if (localStorage.getItem('mode') === 'dark') {
+  setDark();
+}

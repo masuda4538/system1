@@ -7,15 +7,11 @@ let isDark = false;
 // ボタンを押したときに動く処理
 function changeMode() {
   if (isDark === false) {
-    // 今は白 → 黒にする
-    document.body.style.backgroundColor = 'black';
-    document.body.style.color = 'white';
+    document.body.classList.add('dark');      // darkクラスを付ける
     button.textContent = '背景を白にする';
     isDark = true;
   } else {
-    // 今は黒 → 白にする
-    document.body.style.backgroundColor = 'white';
-    document.body.style.color = 'black';
+    document.body.classList.remove('dark');   // darkクラスを外す
     button.textContent = '背景を黒にする';
     isDark = false;
   }

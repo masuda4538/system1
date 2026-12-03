@@ -870,6 +870,28 @@ body.dark .ws_tail_glow {
     color: var(--bg);
 }
 
+/* ---------- PC（1101px以上）：画面が広いほど、イラストと実行結果も大きくする ---------- */
+@media (min-width: 1101px) {
+    .hero_stage {
+        container-type: inline-size;    /* この箱の幅（cqw）を基準にする */
+        gap: 48px;
+    }
+
+    .work_scene {
+        max-width: none;                /* 幅の上限をなくす */
+    }
+
+    .terminal {
+        flex-basis: clamp(340px, 24cqw, 560px);
+        /* モニターの上のはしにそろえる（イラストの幅 × 0.0636） */
+        margin-top: calc((100cqw - clamp(340px, 24cqw, 560px) - 48px) * 0.0636);
+    }
+
+    .terminal_body {
+        font-size: clamp(15px, 0.85cqw, 19px);
+    }
+}
+
 /* ---------- タブレット（769px〜1100px） ---------- */
 @media (max-width: 1100px) {
     .terminal {

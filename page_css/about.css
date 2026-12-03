@@ -25,22 +25,123 @@
     padding: clamp(48px, 8vw, 120px) 0 clamp(40px, 5vw, 72px);
 }
 
+/* 看板を持った猫（左）と、ひとこと（右下） */
+.sign_stage {
+    display: grid;
+    grid-template-columns: minmax(0, 720px) minmax(300px, 1fr);
+    align-items: end;
+    gap: clamp(24px, 4vw, 64px);
+    margin-top: clamp(16px, 2vw, 32px);
+}
+
+.sign_svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+}
+
 .page_head p {
-    margin-top: 20px;
+    padding-bottom: 12px;
+    font-feature-settings: "palt";
     color: var(--text-soft);
-    font-size: clamp(15px, 1.2vw, 18px);
+    font-size: clamp(15px, 1.3vw, 20px);
+    line-height: 1.9;
+}
+
+/* 看板の文字 */
+.sign_small {
+    fill: var(--text-soft);
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.3em;
+}
+
+.sign_name {
+    fill: var(--text);
+    font-size: 54px;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+}
+
+/* 看板を左右にゆらゆら（猫のおなかのあたりを軸にする） */
+.sign_hold {
+    transform-box: view-box;
+    transform-origin: 300px 250px;
+    animation: sign_sway 3.2s ease-in-out infinite;
+}
+
+@keyframes sign_sway {
+    0%, 100% { transform: rotate(-2.5deg); }
+    50%      { transform: rotate(2.5deg); }
+}
+
+/* しっぽをふりふり */
+.sign_tail {
+    transform-box: fill-box;
+    transform-origin: right bottom;
+    animation: sign_tail 1.6s ease-in-out infinite;
+}
+
+@keyframes sign_tail {
+    0%, 100% { transform: rotate(0deg); }
+    50%      { transform: rotate(14deg); }
+}
+
+/* キラキラ */
+.sign_star {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: sign_star 2.4s ease-in-out infinite;
+}
+
+.sign_star_2 {
+    animation-delay: 0.8s;
+}
+
+.sign_star_3 {
+    animation-delay: 1.6s;
+}
+
+@keyframes sign_star {
+    0%, 100% { transform: scale(0.4) rotate(0deg); opacity: 0.2; }
+    50%      { transform: scale(1) rotate(45deg); opacity: 1; }
+}
+
+/* 影も看板に合わせて少しゆれる */
+.sign_shadow {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: sign_shadow 3.2s ease-in-out infinite;
+}
+
+@keyframes sign_shadow {
+    0%, 100% { transform: translateX(-4px); }
+    50%      { transform: translateX(4px); }
 }
 
 /* ---------- 好きなことをしている4匹の黒猫 ---------- */
 /* 4つを横に並べ、線で区切る（スマホでは 2×2） */
+/* 好きなことの欄の幅を @container で調べられるようにする */
+.likes_block {
+    container-type: inline-size;
+}
+
 .cat_scenes {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    margin: clamp(28px, 4vw, 48px) 0 0;
+    margin: 32px 0 0;
     padding: 0;
     list-style: none;
     border-top: 1px solid var(--border);
     border-left: 1px solid var(--border);
+}
+
+/* 欄がせまいときは 2×2 */
+@container (max-width: 760px) {
+    .cat_scenes {
+        grid-template-columns: repeat(2, 1fr);
+    }
 }
 
 .cat_scene {
@@ -380,9 +481,10 @@ body.dark .ac_arm {
 
 
 /* ---------- PC：左にプロフィール、右に中身 ---------- */
+/* PC：左に中身、右にプロフィール */
 .about_layout {
     display: grid;
-    grid-template-columns: minmax(280px, 1fr) 2fr;
+    grid-template-columns: 2fr minmax(280px, 1fr);
     gap: clamp(40px, 6vw, 120px);
     padding: clamp(48px, 6vw, 96px) 0 clamp(64px, 8vw, 128px);
     border-top: 1px solid var(--border);
@@ -390,9 +492,16 @@ body.dark .ac_arm {
 
 /* プロフィール（PCではスクロールしても左側にくっついてくる） */
 .profile {
+    grid-column: 2;            /* HTMLでは先に書いてあるが、右の列に置く */
+    grid-row: 1;
     position: sticky;
     top: calc(var(--header-height) + 40px);
     align-self: start;
+}
+
+.about_content {
+    grid-column: 1;
+    grid-row: 1;
 }
 
 .profile_avatar {
@@ -540,9 +649,18 @@ body.dark .ac_arm {
         padding: 32px 0 28px;
     }
 
-    /* 猫は 2×2 で並べる */
+    /* 看板の猫の下に、ひとこと */
+    .sign_stage {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .page_head p {
+        padding-bottom: 0;
+    }
+
+    /* 猫は 2×2 で並べる（@container でそうなる） */
     .cat_scenes {
-        grid-template-columns: repeat(2, 1fr);
         margin-top: 24px;
     }
 
@@ -568,6 +686,13 @@ body.dark .ac_arm {
         grid-template-columns: 1fr;
         gap: 48px;
         padding: 32px 0 56px;
+    }
+
+    /* スマホではプロフィールを先（上）に */
+    .profile,
+    .about_content {
+        grid-column: auto;
+        grid-row: auto;
     }
 
     /* プロフィールは固定しない。アイコンと名前を横に並べてコンパクトに */

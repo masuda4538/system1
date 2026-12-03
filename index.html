@@ -37,6 +37,7 @@
     <link rel="stylesheet" href="./common_css/mode_button.css">
     <!-- 画面の端から顔を出す黒猫（ねこフレンズ） -->
     <link rel="stylesheet" href="./common_css/neko-friends.css">
+    <link rel="stylesheet" href="./common_css/toc.css">
     <!-- このページ専用のCSS -->
     <link rel="stylesheet" href="./page_css/home.css">
 </head>
@@ -212,167 +213,197 @@
             </div>
         </section>
 
-        <!-- ===== 最近の学習の道のり ===== -->
-        <section class="section">
-            <div class="container">
-                <div class="section_head reveal">
-                    <span class="section_number">01 — ROADMAP</span>
-                    <div>
-                        <h2>最近の学習の道のり</h2>
-                        <p>これまでに取り組んできた開発と、今取り組んでいること。</p>
+        <!-- ===== 道のり・学んだこと（PCでは左に目次がつく） ===== -->
+        <div class="toc_layout">
+            <!-- 目次（PCだけ表示。スクロールについてくる） -->
+            <aside class="toc_side">
+                <nav class="toc" aria-label="このページの目次">
+                    <span class="toc_title">CONTENTS</span>
+                    <div class="toc_progress" aria-hidden="true"><span class="toc_progress_bar"></span></div>
+                    <div class="toc_track">
+                        <svg class="toc_paw" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="15.5" rx="5" ry="4.3"/><ellipse cx="5.6" cy="9.6" rx="2.1" ry="2.6"/><ellipse cx="9.6" cy="5.6" rx="2.1" ry="2.6"/><ellipse cx="14.4" cy="5.6" rx="2.1" ry="2.6"/><ellipse cx="18.4" cy="9.6" rx="2.1" ry="2.6"/></svg>
+                        <ol class="toc_list">
+                            <li><a class="toc_link" href="#roadmap"><span class="toc_no">01</span>学習の道のり</a></li>
+                            <li>
+                                <a class="toc_link" href="#learned"><span class="toc_no">02</span>学んだこと</a>
+                                <ol class="toc_sub">
+                                    <li><a class="toc_sub_link" href="#learn_setup">開発の準備</a></li>
+                                    <li><a class="toc_sub_link" href="#learn_html">ページの骨組み</a></li>
+                                    <li><a class="toc_sub_link" href="#learn_css">見た目とレイアウト</a></li>
+                                    <li><a class="toc_sub_link" href="#learn_js">動きをつける</a></li>
+                                    <li><a class="toc_sub_link" href="#learn_git">セーブと公開</a></li>
+                                    <li><a class="toc_sub_link" href="#learn_trouble">つまずいて覚えたこと</a></li>
+                                </ol>
+                            </li>
+                        </ol>
                     </div>
-                </div>
+                </nav>
+            </aside>
 
-                <ol class="roadmap">
-                    <li class="roadmap_item reveal" style="--delay: 0s">
-                        <span class="roadmap_dot" aria-hidden="true"></span>
-                        <span class="roadmap_period">小学5年生 — 高校3年生</span>
-                        <h3><span class="nowrap">ロボカップジュニア</span><span class="nowrap">に出場</span></h3>
-                        <p>C言語・CAD・KiCad を使ってロボットを作り、競技に出場。</p>
-                    </li>
-                    <li class="roadmap_item reveal" style="--delay: 0.08s">
-                        <span class="roadmap_dot" aria-hidden="true"></span>
-                        <span class="roadmap_period">2025.10 — 2026.03</span>
-                        <h3>Java アプリ開発</h3>
-                        <p>Java を使ったアプリケーションを開発。</p>
-                    </li>
-                    <li class="roadmap_item reveal" style="--delay: 0.16s">
-                        <span class="roadmap_dot" aria-hidden="true"></span>
-                        <span class="roadmap_period">2026.04 — 2026.08</span>
-                        <h3>オンライン出席簿の作成</h3>
-                        <p>出席をオンラインで管理できるシステムを作成。</p>
-                    </li>
-                    <li class="roadmap_item reveal" style="--delay: 0.24s">
-                        <span class="roadmap_dot" aria-hidden="true"></span>
-                        <span class="roadmap_period">2026.08 — 2026.10</span>
-                        <h3>ハッカソンに参加</h3>
-                        <p>限られた期間での開発に挑戦。</p>
-                    </li>
-                    <li class="roadmap_item is_now reveal" style="--delay: 0.32s">
-                        <span class="roadmap_dot" aria-hidden="true"></span>
-                        <span class="roadmap_period">2026.10 — 現在<span class="now_badge">NOW</span></span>
-                        <h3>学習支援システムの作成</h3>
-                        <p>学習をサポートするシステムを開発中。</p>
-                    </li>
-                </ol>
-            </div>
-        </section>
+            <div class="toc_main">
+                <!-- ===== 最近の学習の道のり ===== -->
+                <section id="roadmap" class="section roadmap_section">
+                    <div class="container">
+                        <div class="section_head reveal">
+                            <span class="section_number">01 — ROADMAP</span>
+                            <div>
+                                <h2>最近の学習の道のり</h2>
+                                <p>これまでに取り組んできた開発と、今取り組んでいること。</p>
+                            </div>
+                        </div>
 
-        <!-- ===== このサイトを作りながら学んだこと ===== -->
-        <section id="learned" class="section">
-            <div class="container">
-                <div class="section_head reveal">
-                    <span class="section_number">02 — LEARNED</span>
-                    <div>
-                        <h2>このサイトを作りながら学んだこと</h2>
-                        <p>エディタの準備から公開まで、手を動かして覚えたこと。</p>
+                        <ol class="roadmap">
+                            <li class="roadmap_item reveal" style="--delay: 0s">
+                                <span class="roadmap_dot" aria-hidden="true"></span>
+                                <span class="roadmap_period">小学5年生 — 高校3年生</span>
+                                <h3><span class="nowrap">ロボカップジュニア</span><span class="nowrap">に出場</span></h3>
+                                <p>C言語・CAD・KiCad を使ってロボットを作り、競技に出場。</p>
+                            </li>
+                            <li class="roadmap_item reveal" style="--delay: 0.08s">
+                                <span class="roadmap_dot" aria-hidden="true"></span>
+                                <span class="roadmap_period">2025.10 — 2026.03</span>
+                                <h3>Java アプリ開発</h3>
+                                <p>Java を使ったアプリケーションを開発。</p>
+                            </li>
+                            <li class="roadmap_item reveal" style="--delay: 0.16s">
+                                <span class="roadmap_dot" aria-hidden="true"></span>
+                                <span class="roadmap_period">2026.04 — 2026.08</span>
+                                <h3>オンライン出席簿の作成</h3>
+                                <p>出席をオンラインで管理できるシステムを作成。</p>
+                            </li>
+                            <li class="roadmap_item reveal" style="--delay: 0.24s">
+                                <span class="roadmap_dot" aria-hidden="true"></span>
+                                <span class="roadmap_period">2026.08 — 2026.10</span>
+                                <h3>ハッカソンに参加</h3>
+                                <p>限られた期間での開発に挑戦。</p>
+                            </li>
+                            <li class="roadmap_item is_now reveal" style="--delay: 0.32s">
+                                <span class="roadmap_dot" aria-hidden="true"></span>
+                                <span class="roadmap_period">2026.10 — 現在<span class="now_badge">NOW</span></span>
+                                <h3>学習支援システムの作成</h3>
+                                <p>学習をサポートするシステムを開発中。</p>
+                            </li>
+                        </ol>
                     </div>
-                </div>
+                </section>
 
-                <div class="cards">
-                    <!-- 環境づくり -->
-                    <article class="card reveal" style="--delay: 0s">
-                        <span class="card_number">01</span>
-                        <div class="card_icon">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="14" rx="1"></rect><path d="M8 21h8M12 18v3"></path></svg>
+                <!-- ===== このサイトを作りながら学んだこと ===== -->
+                <section id="learned" class="section learned_section">
+                    <div class="container">
+                        <div class="section_head reveal">
+                            <span class="section_number">02 — LEARNED</span>
+                            <div>
+                                <h2>このサイトを作りながら学んだこと</h2>
+                                <p>エディタの準備から公開まで、手を動かして覚えたこと。</p>
+                            </div>
                         </div>
-                        <span class="card_label">SETUP</span>
-                        <h3>開発の準備</h3>
-                        <ul class="card_list">
-                            <li>VS Code と拡張機能（日本語化・Live Server）</li>
-                            <li>フォルダ構成（共通CSS・ページ用CSS・部品）</li>
-                            <li>開発者ツール（F12）のコンソールとスマホ表示</li>
-                        </ul>
-                    </article>
 
-                    <!-- HTML -->
-                    <article class="card reveal" style="--delay: 0.08s">
-                        <span class="card_number">02</span>
-                        <div class="card_icon">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
-                        </div>
-                        <span class="card_label">HTML</span>
-                        <h3>ページの骨組み</h3>
-                        <ul class="card_list">
-                            <li>header・nav・main・section・footer で意味のある構造に</li>
-                            <li>lang="ja" と viewport の役割</li>
-                            <li>1ページ ＝ 1つの HTML ファイル</li>
-                            <li>img の alt、リンクの target と rel</li>
-                        </ul>
-                    </article>
+                        <div class="cards">
+                            <!-- 環境づくり -->
+                            <article id="learn_setup" class="card reveal" style="--delay: 0s">
+                                <span class="card_number">01</span>
+                                <div class="card_icon">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="14" rx="1"></rect><path d="M8 21h8M12 18v3"></path></svg>
+                                </div>
+                                <span class="card_label">SETUP</span>
+                                <h3>開発の準備</h3>
+                                <ul class="card_list">
+                                    <li>VS Code と拡張機能（日本語化・Live Server）</li>
+                                    <li>フォルダ構成（共通CSS・ページ用CSS・部品）</li>
+                                    <li>開発者ツール（F12）のコンソールとスマホ表示</li>
+                                </ul>
+                            </article>
 
-                    <!-- CSS -->
-                    <article class="card reveal" style="--delay: 0.16s">
-                        <span class="card_number">03</span>
-                        <div class="card_icon">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect></svg>
-                        </div>
-                        <span class="card_label">CSS</span>
-                        <h3>見た目とレイアウト</h3>
-                        <ul class="card_list">
-                            <li>Flexbox と Grid で並べる</li>
-                            <li>メディアクエリでスマホ対応・ハンバーガーメニュー</li>
-                            <li>position（relative・absolute・sticky）</li>
-                            <li>Google Fonts で端末ごとの違いをなくす</li>
-                        </ul>
-                    </article>
+                            <!-- HTML -->
+                            <article id="learn_html" class="card reveal" style="--delay: 0.08s">
+                                <span class="card_number">02</span>
+                                <div class="card_icon">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+                                </div>
+                                <span class="card_label">HTML</span>
+                                <h3>ページの骨組み</h3>
+                                <ul class="card_list">
+                                    <li>header・nav・main・section・footer で意味のある構造に</li>
+                                    <li>lang="ja" と viewport の役割</li>
+                                    <li>1ページ ＝ 1つの HTML ファイル</li>
+                                    <li>img の alt、リンクの target と rel</li>
+                                </ul>
+                            </article>
 
-                    <!-- JavaScript -->
-                    <article class="card reveal" style="--delay: 0s">
-                        <span class="card_number">04</span>
-                        <div class="card_icon">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
-                        </div>
-                        <span class="card_label">JAVASCRIPT</span>
-                        <h3>動きをつける</h3>
-                        <ul class="card_list">
-                            <li>const と let の使い分け、if / else と関数</li>
-                            <li>addEventListener と classList で切り替え</li>
-                            <li>localStorage で黒モードを覚えておく</li>
-                            <li>fetch と async / await で共通部品を読み込む</li>
-                        </ul>
-                    </article>
+                            <!-- CSS -->
+                            <article id="learn_css" class="card reveal" style="--delay: 0.16s">
+                                <span class="card_number">03</span>
+                                <div class="card_icon">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect></svg>
+                                </div>
+                                <span class="card_label">CSS</span>
+                                <h3>見た目とレイアウト</h3>
+                                <ul class="card_list">
+                                    <li>Flexbox と Grid で並べる</li>
+                                    <li>メディアクエリでスマホ対応・ハンバーガーメニュー</li>
+                                    <li>position（relative・absolute・sticky）</li>
+                                    <li>Google Fonts で端末ごとの違いをなくす</li>
+                                </ul>
+                            </article>
 
-                    <!-- Git -->
-                    <article class="card reveal" style="--delay: 0.08s">
-                        <span class="card_number">05</span>
-                        <div class="card_icon">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="3"></circle><circle cx="6" cy="18" r="3"></circle><circle cx="18" cy="9" r="3"></circle><path d="M6 9v6"></path><path d="M18 12c0 3-3 4-9 5"></path></svg>
-                        </div>
-                        <span class="card_label">GIT / GITHUB</span>
-                        <h3>セーブと公開</h3>
-                        <ul class="card_list">
-                            <li>add → commit → push のいつもの流れ</li>
-                            <li>ブランチを作って試す → main にマージ → 削除</li>
-                            <li>別アカウントの資格情報による 403 エラーを解決</li>
-                            <li>GitHub Pages でサイトを公開</li>
-                        </ul>
-                    </article>
+                            <!-- JavaScript -->
+                            <article id="learn_js" class="card reveal" style="--delay: 0s">
+                                <span class="card_number">04</span>
+                                <div class="card_icon">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+                                </div>
+                                <span class="card_label">JAVASCRIPT</span>
+                                <h3>動きをつける</h3>
+                                <ul class="card_list">
+                                    <li>const と let の使い分け、if / else と関数</li>
+                                    <li>addEventListener と classList で切り替え</li>
+                                    <li>localStorage で黒モードを覚えておく</li>
+                                    <li>fetch と async / await で共通部品を読み込む</li>
+                                </ul>
+                            </article>
 
-                    <!-- つまずき -->
-                    <article class="card reveal" style="--delay: 0.16s">
-                        <span class="card_number">06</span>
-                        <div class="card_icon">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v6M12 16.5v.5"></path></svg>
+                            <!-- Git -->
+                            <article id="learn_git" class="card reveal" style="--delay: 0.08s">
+                                <span class="card_number">05</span>
+                                <div class="card_icon">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="3"></circle><circle cx="6" cy="18" r="3"></circle><circle cx="18" cy="9" r="3"></circle><path d="M6 9v6"></path><path d="M18 12c0 3-3 4-9 5"></path></svg>
+                                </div>
+                                <span class="card_label">GIT / GITHUB</span>
+                                <h3>セーブと公開</h3>
+                                <ul class="card_list">
+                                    <li>add → commit → push のいつもの流れ</li>
+                                    <li>ブランチを作って試す → main にマージ → 削除</li>
+                                    <li>別アカウントの資格情報による 403 エラーを解決</li>
+                                    <li>GitHub Pages でサイトを公開</li>
+                                </ul>
+                            </article>
+
+                            <!-- つまずき -->
+                            <article id="learn_trouble" class="card reveal" style="--delay: 0.16s">
+                                <span class="card_number">06</span>
+                                <div class="card_icon">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v6M12 16.5v.5"></path></svg>
+                                </div>
+                                <span class="card_label">TROUBLES</span>
+                                <h3>つまずいて覚えたこと</h3>
+                                <ul class="card_list">
+                                    <li>閉じタグの書き間違いで構造が崩れる</li>
+                                    <li>CSS は後に書いたものが優先される</li>
+                                    <li>fetch はファイルを直接開くと動かない</li>
+                                    <li>困ったら、まずコンソールのエラーを見る</li>
+                                </ul>
+                            </article>
                         </div>
-                        <span class="card_label">TROUBLES</span>
-                        <h3>つまずいて覚えたこと</h3>
-                        <ul class="card_list">
-                            <li>閉じタグの書き間違いで構造が崩れる</li>
-                            <li>CSS は後に書いたものが優先される</li>
-                            <li>fetch はファイルを直接開くと動かない</li>
-                            <li>困ったら、まずコンソールのエラーを見る</li>
-                        </ul>
-                    </article>
-                </div>
+                    </div>
+                </section>
             </div>
-        </section>
+        </div>
 
         <!-- ===== 最後の帯（白黒反転） ===== -->
         <section class="cta_band">
             <div class="container cta_inner reveal">
                 <div>
-                    <h2>フルスタックエンジニアを目指して。</h2>
+                    <h2><span class="nowrap">フルスタックエンジニアを</span><span class="nowrap">目指して。</span></h2>
                     <p>就活とシステム開発、どちらもがんばっています。</p>
                 </div>
                 <a href="about.html" class="btn">
@@ -398,6 +429,7 @@
     <script src="js/neko-friends.js"></script>
     <script src="js/neko.js"></script>
     <script src="js/page_transition.js"></script>
+    <script src="js/toc.js"></script>
     <script src="js/include.js"></script>
 </body>
 </html>

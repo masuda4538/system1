@@ -799,7 +799,8 @@ body.dark .ws_tail_glow {
 }
 
 /* この中では改行しない（「出／場」のような変な折り返しを防ぐ） */
-.roadmap_item .nowrap {
+.roadmap_item .nowrap,
+.cta_band .nowrap {
     display: inline-block;
 }
 
@@ -878,12 +879,24 @@ body.dark .ws_tail_glow {
     .terminal_body {
         font-size: 13px;
     }
+}
 
+/* ---------- 置く場所の幅に合わせて並べ方を変える（コンテナクエリ） ----------
+   PCでは左に目次があるので、画面の幅ではなく「中身が入る列の幅」で判断する */
+.roadmap_section > .container,
+.learned_section > .container {
+    container-type: inline-size;   /* この箱の幅を @container で調べられるようにする */
+}
+
+/* カード：列がせまいときは2列 */
+@container (max-width: 860px) {
     .cards {
         grid-template-columns: repeat(2, 1fr);
     }
+}
 
-    /* 道のり：たて1列にする（左に期間、右に内容） */
+/* 道のり：列がせまいときは、たて1列にする（左に期間、右に内容） */
+@container (max-width: 960px) {
     .roadmap {
         grid-template-columns: 1fr;
     }

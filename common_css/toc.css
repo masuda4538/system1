@@ -1,0 +1,217 @@
+/* =========================================================
+   目次（PCのときだけ、左側に出す）
+   ・スクロールすると、いま読んでいる項目に肉球の印が動いていく
+   ・項目を押すと、その場所へスクロールして移動する
+   ========================================================= */
+
+/* 目次で移動したとき、上のヘッダーに隠れないように少し下で止める */
+main [id] {
+    scroll-margin-top: calc(var(--header-height) + 24px);
+}
+
+/* スマホ・タブレットでは目次を出さない */
+.toc,
+.toc_side {
+    display: none;
+}
+
+@media (min-width: 1101px) {
+    .toc,
+    .toc_side {
+        display: block;
+    }
+
+    /* ---------- ホーム：左に目次、右に中身 ---------- */
+    .toc_layout {
+        display: grid;
+        grid-template-columns: 180px minmax(0, 1fr);
+        column-gap: 48px;
+        width: min(var(--max-width), 100% - var(--gutter) * 2);
+        margin-inline: auto;
+        border-top: 1px solid var(--border);
+    }
+
+    /* 中身の線は右側だけに引く（いちばん上の線は .toc_layout が引く） */
+    .toc_main .section:first-child {
+        border-top: none;
+    }
+
+    /* 右側の列の幅いっぱいを使う */
+    .toc_main .container {
+        width: 100%;
+    }
+
+    /* 番号は目次にもあるので、見出しは「番号の下にタイトル」のたて並びにして横幅を広く使う */
+    .toc_main .section_head {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    /* 目次の上の余白を、セクションの見出しの高さにそろえる */
+    .toc_side {
+        padding: clamp(64px, 9vw, 140px) 0;
+    }
+
+    /* スクロールしても、ヘッダーの下にくっついてくる */
+    .toc_side .toc {
+        position: sticky;
+        top: calc(var(--header-height) + 40px);
+    }
+
+    /* ---------- 自己紹介：プロフィールの下に目次 ---------- */
+    .toc_in_profile {
+        margin-top: 40px;
+        padding-top: 32px;
+        border-top: 1px solid var(--border);
+    }
+}
+
+/* ---------- 目次の見た目 ---------- */
+.toc_title {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    color: var(--text-soft);
+}
+
+/* 読んだ割合のバー */
+.toc_progress {
+    height: 2px;
+    margin: 12px 0 20px;
+    background-color: var(--border);
+    overflow: hidden;
+}
+
+.toc_progress_bar {
+    display: block;
+    height: 100%;
+    background-color: var(--text);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.15s linear;
+}
+
+/* 項目の左にたて線を引き、その上を肉球が歩く */
+.toc_track {
+    position: relative;
+}
+
+.toc_track::before {
+    content: "";
+    position: absolute;
+    top: 10px;
+    bottom: 10px;
+    left: 7px;
+    width: 1px;
+    background-color: var(--border);
+}
+
+.toc_list,
+.toc_sub {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+/* 大きい項目（01 学習の道のり など） */
+.toc_link {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    padding: 7px 0 7px 28px;
+    color: var(--text-soft);
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1.5;
+    text-decoration: none;
+    transition: color 0.3s, transform 0.3s;
+}
+
+.toc_no {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    font-variant-numeric: tabular-nums;
+}
+
+.toc_link:hover {
+    color: var(--text);
+    transform: translateX(3px);
+}
+
+/* いま読んでいる項目 */
+.toc_link.is_active {
+    color: var(--text);
+    font-weight: 800;
+}
+
+/* 小さい項目（学んだことのカード） */
+.toc_sub {
+    margin-bottom: 4px;
+}
+
+.toc_sub_link {
+    position: relative;
+    display: block;
+    padding: 3px 0 3px 49px;
+    color: var(--text-soft);
+    font-size: 13px;
+    line-height: 1.6;
+    text-decoration: none;
+    opacity: 0.7;
+    transition: color 0.3s, opacity 0.3s;
+}
+
+/* 左の短い線 */
+.toc_sub_link::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 28px;
+    width: 8px;
+    height: 1px;
+    background-color: var(--border);
+    transition: width 0.3s, background-color 0.3s;
+}
+
+.toc_sub_link:hover {
+    color: var(--text);
+    opacity: 1;
+}
+
+/* いま画面に見えているカード */
+.toc_sub_link.is_visible {
+    color: var(--text);
+    opacity: 1;
+}
+
+.toc_sub_link.is_visible::before {
+    width: 14px;
+    background-color: var(--text);
+}
+
+/* 肉球の印（JavaScript で --paw-y を変えて上下に動かす） */
+.toc_paw {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 15px;
+    height: 15px;
+    padding: 1px;
+    border-radius: 50%;
+    background-color: var(--bg);   /* うしろのたて線を隠す */
+    fill: var(--text);
+    opacity: 0;
+    transform: translateY(var(--paw-y, 0px)) rotate(180deg);   /* 下を向いて歩く */
+    transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1), opacity 0.3s;
+}
+
+/* 上に戻るときは上を向く */
+.toc_paw.is_up {
+    transform: translateY(var(--paw-y, 0px)) rotate(0deg);
+}
+
+.toc.has_active .toc_paw {
+    opacity: 1;
+}

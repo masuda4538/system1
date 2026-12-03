@@ -44,13 +44,13 @@ header {
 }
 
 /* ---------- メニュー（中央） ---------- */
-nav {
+#nav_menu {
     justify-self: center;
     display: flex;
     gap: 40px;
 }
 
-nav a {
+#nav_menu a {
     position: relative;
     padding: 6px 0;
     color: var(--text-soft);
@@ -61,7 +61,7 @@ nav a {
 }
 
 /* 下線が左から伸びるアニメーション */
-nav a::after {
+#nav_menu a::after {
     content: "";
     position: absolute;
     left: 0;
@@ -74,21 +74,21 @@ nav a::after {
     transition: transform 0.35s;
 }
 
-nav a:hover {
+#nav_menu a:hover {
     color: var(--text);
 }
 
-nav a:hover::after {
+#nav_menu a:hover::after {
     transform: scaleX(1);
     transform-origin: left;
 }
 
 /* 今いるページのリンク（menu.js が is_current を付ける） */
-nav a.is_current {
+#nav_menu a.is_current {
     color: var(--text);
 }
 
-nav a.is_current::after {
+#nav_menu a.is_current::after {
     transform: scaleX(1);
 }
 

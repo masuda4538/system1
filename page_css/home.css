@@ -36,133 +36,346 @@
     }
 }
 
-/* ---------- 自然の風景イラスト（見出しの文字の代わり） ---------- */
-.landscape {
-    /* 風景の色（白モード）：遠い山ほどうすく */
-    --land-1: #F0F0F0;
-    --land-2: #E1E1E1;
-    --land-3: #CFCFCF;
+/* ---------- がんばってプログラムを書いている黒猫（見出しの代わりのイラスト） ---------- */
+/* PC：イラストは左に置き、右側は線の上に座る猫と足あとのために空けておく */
+.work_scene {
     display: block;
-    width: 100%;
-    height: clamp(220px, 30vw, 400px);   /* 画面が広いほど高く */
+    width: min(100% - 220px, 880px);
+    aspect-ratio: 1000 / 420;
+    height: auto;
     margin-top: 24px;
-    /* 左右のはしを、ふわっと背景にとけこませる */
-    -webkit-mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent);
-    mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent);
+    overflow: visible;
 }
-
-/* 黒モードの風景の色：夜の山のように暗く */
-body.dark .landscape {
-    --land-1: #1B1B1F;
-    --land-2: #24242A;
-    --land-3: #303036;
-}
-
-.land_far  { fill: var(--land-1); transition: fill 0.4s; }
-.land_mid  { fill: var(--land-2); transition: fill 0.4s; }
-.land_near { fill: var(--land-3); transition: fill 0.4s; }
 
 /* 線（文字色） */
-.land_line {
+.ws_line {
     fill: none;
     stroke: var(--text);
-    stroke-width: 2.5;
+    stroke-width: 3.5;
     stroke-linecap: round;
     stroke-linejoin: round;
     transition: stroke 0.4s;
 }
 
-/* 中を背景色でぬる（雲・太陽） */
-.land_paper {
+.ws_thin {
+    fill: none;
+    stroke: var(--text);
+    stroke-width: 2;
+    stroke-linecap: round;
+    transition: stroke 0.4s;
+}
+
+/* 中を背景色でぬる（モニター・机・本など） */
+.ws_paper {
     fill: var(--bg);
     transition: fill 0.4s;
 }
 
-.land_snow {
-    stroke-width: 2;
-    opacity: 0.5;
-}
-
-.land_grass {
-    stroke-width: 2;
-}
-
-/* 太陽のまわりの点線の輪：ゆっくり回る */
-.land_sun_ring {
-    fill: none;
-    stroke: var(--text);
-    stroke-width: 2;
-    stroke-dasharray: 3 12;
-    stroke-linecap: round;
-    transform-box: fill-box;
-    transform-origin: center;
-    animation: sun_turn 60s linear infinite;
-}
-
-@keyframes sun_turn {
-    to { transform: rotate(360deg); }
-}
-
-/* 雲：左右にゆっくり流れる（--drift の距離を --time 秒かけて） */
-.land_cloud {
-    animation: cloud_drift var(--time, 45s) ease-in-out infinite alternate;
-}
-
-@keyframes cloud_drift {
-    to { transform: translateX(var(--drift, 100px)); }
-}
-
-/* 鳥：右へ飛んでいって、また左から */
-.land_birds {
-    animation: birds_fly 30s linear infinite;
-}
-
-@keyframes birds_fly {
-    0%   { transform: translate(-200px, 20px); opacity: 0; }
-    8%   { opacity: 1; }
-    85%  { opacity: 1; }
-    100% { transform: translate(700px, -40px); opacity: 0; }
-}
-
-/* 鳥のはばたき */
-.land_bird {
-    stroke-width: 2;
-    transform-box: fill-box;
-    transform-origin: center;
-    animation: bird_flap 0.7s ease-in-out infinite alternate;
-}
-
-@keyframes bird_flap {
-    to { scale: 1 0.35; }
-}
-
-/* 木：根元を中心に、風でゆらゆら */
-.land_tree {
+.ws_ink {
     fill: var(--text);
-    transform-box: fill-box;
-    transform-origin: 50% 100%;
-    animation: tree_sway 5s ease-in-out infinite alternate;
-    animation-delay: var(--sway-delay, 0s);
     transition: fill 0.4s;
 }
 
-@keyframes tree_sway {
-    from { transform: rotate(-2deg); }
-    to   { transform: rotate(2deg); }
+/* 画面のコード */
+.code_text {
+    fill: var(--text);
+    font-family: Consolas, "Courier New", "Noto Sans JP", monospace;
+    font-size: 17px;
+    transition: fill 0.4s;
 }
 
-/* 池のきらきら */
-.land_water {
+.code_file {
+    fill: var(--text-soft);
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 13px;
+}
+
+/* コードを隠しているおおい。右へ縮んでいくと、左から1文字ずつ文字が出てくる
+   （14秒で1回：打ちこむ → 「できた！」 → 消して最初から） */
+.code_cover {
+    fill: var(--bg);
+    transform-box: fill-box;
+    transform-origin: 100% 50%;
+    animation-duration: 14s;
+    animation-iteration-count: infinite;
+    transition: fill 0.4s;
+}
+
+@keyframes code_type_1 {
+    0%, 3.6%   { transform: scaleX(1); animation-timing-function: steps(19, end); }
+    15.0%, 90.0% { transform: scaleX(0); }
+    95.0%, 100% { transform: scaleX(1); }
+}
+
+.code_cover_1 { animation-name: code_type_1; }
+@keyframes code_type_2 {
+    0%, 17.1%   { transform: scaleX(1); animation-timing-function: steps(21, end); }
+    30.0%, 90.0% { transform: scaleX(0); }
+    95.0%, 100% { transform: scaleX(1); }
+}
+
+.code_cover_2 { animation-name: code_type_2; }
+@keyframes code_type_3 {
+    0%, 32.1%   { transform: scaleX(1); animation-timing-function: steps(15, end); }
+    42.1%, 90.0% { transform: scaleX(0); }
+    95.0%, 100% { transform: scaleX(1); }
+}
+
+.code_cover_3 { animation-name: code_type_3; }
+@keyframes code_type_4 {
+    0%, 44.3%   { transform: scaleX(1); animation-timing-function: steps(19, end); }
+    57.1%, 90.0% { transform: scaleX(0); }
+    95.0%, 100% { transform: scaleX(1); }
+}
+
+.code_cover_4 { animation-name: code_type_4; }
+@keyframes code_type_5 {
+    0%, 59.3%   { transform: scaleX(1); animation-timing-function: steps(3, end); }
+    62.1%, 90.0% { transform: scaleX(0); }
+    95.0%, 100% { transform: scaleX(1); }
+}
+
+.code_cover_5 { animation-name: code_type_5; }
+@keyframes code_type_6 {
+    0%, 64.3%   { transform: scaleX(1); animation-timing-function: steps(1, end); }
+    66.4%, 90.0% { transform: scaleX(0); }
+    95.0%, 100% { transform: scaleX(1); }
+}
+
+.code_cover_6 { animation-name: code_type_6; }
+
+/* カーソルの点滅 */
+.code_cursor {
+    fill: var(--text);
+    animation: cursor_blink 1s steps(1) infinite;
+}
+
+@keyframes cursor_blink {
+    50% { opacity: 0; }
+}
+
+/* ---- 黒猫（いつも黒。黒モードではふちを白く光らせる） ---- */
+.ws_cat {
+    fill: #111111;
+}
+
+body.dark .ws_cat {
+    stroke: rgba(255, 255, 255, 0.75);
+    stroke-width: 0.8;
+}
+
+/* はちまき（白い帯） */
+.ws_band {
+    fill: none;
+    stroke: #FFFFFF;
+    stroke-width: 6;
+}
+
+/* はちまきの結び目のはし：黒いふちの上に白を重ねて、白い背景でも見えるように */
+.ws_ribbon_edge {
+    fill: none;
+    stroke: #111111;
+    stroke-width: 5;
+    stroke-linecap: round;
+}
+
+.ws_ribbon_fill {
+    fill: none;
+    stroke: #FFFFFF;
+    stroke-width: 2.6;
+    stroke-linecap: round;
+}
+
+/* はちまきのはしが、ぱたぱたゆれる */
+.ws_ribbon {
+    transform-box: fill-box;
+    transform-origin: 0% 50%;
+    animation: ribbon_flap 0.8s ease-in-out infinite alternate;
+}
+
+@keyframes ribbon_flap {
+    from { transform: rotate(-8deg); }
+    to   { transform: rotate(10deg); }
+}
+
+/* 目：白い輪。ときどきまばたき。「できた！」のときは ^ ^ に */
+.ws_eye {
+    fill: #111111;
+    stroke: #FFFFFF;
+    stroke-width: 2.6;
+}
+
+.ws_eyes {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: ws_eyes 14s infinite;
+}
+
+@keyframes ws_eyes {
+    0%, 20%, 100%        { transform: scaleY(1); opacity: 1; }
+    21.5%                { transform: scaleY(0.1); opacity: 1; }
+    23%                  { transform: scaleY(1); opacity: 1; }
+    50%                  { transform: scaleY(1); opacity: 1; }
+    51.5%                { transform: scaleY(0.1); opacity: 1; }
+    53%, 68.6% { transform: scaleY(1); opacity: 1; }
+    69.3%, 88.6% { opacity: 0; }
+    89.3%   { opacity: 1; }
+}
+
+.ws_happy {
+    fill: none;
+    stroke: #FFFFFF;
+    stroke-width: 2.8;
+    stroke-linecap: round;
+    opacity: 0;
+    animation: ws_happy 14s infinite;
+}
+
+@keyframes ws_happy {
+    0%, 68.6%, 89.3%, 100% { opacity: 0; }
+    69.3%, 88.6% { opacity: 1; }
+}
+
+/* あせ：がんばっている間だけ、ぽたっ */
+.ws_sweat {
+    fill: #FFFFFF;
+    stroke: #111111;
+    stroke-width: 1;
+    animation: ws_sweat 1.6s ease-in infinite;
+}
+
+@keyframes ws_sweat {
+    0%   { transform: translateY(0); opacity: 0; }
+    20%  { opacity: 1; }
+    100% { transform: translateY(14px); opacity: 0; }
+}
+
+/* しっぽ（机のうしろでゆらゆら） */
+.ws_tail {
+    transform-box: fill-box;
+    transform-origin: 0% 100%;
+    animation: ws_tail 2.4s ease-in-out infinite alternate;
+}
+
+@keyframes ws_tail {
+    from { transform: rotate(-8deg); }
+    to   { transform: rotate(8deg); }
+}
+
+.ws_tail_line {
+    fill: none;
+    stroke: #111111;
+    stroke-width: 13;
+    stroke-linecap: round;
+}
+
+/* 黒モードだけ、しっぽのまわりを白くふちどる */
+.ws_tail_glow {
+    fill: none;
+    stroke: transparent;
+    stroke-width: 16;
+    stroke-linecap: round;
+}
+
+body.dark .ws_tail_glow {
+    stroke: rgba(255, 255, 255, 0.75);
+}
+
+/* 前足：ふだんはキーボードをカタカタ、「できた！」のときは手をあげる */
+.ws_arm {
+    fill: #111111;
+}
+
+/* 前足の白いふち（上は体とつながって見えるように、横と下だけ） */
+.ws_arm_line {
+    fill: none;
+    stroke: #FFFFFF;
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.ws_toes {
+    fill: none;
+    stroke: #FFFFFF;
+    stroke-width: 2;
+    stroke-linecap: round;
+}
+
+.ws_paw {
+    animation: paw_type 0.24s ease-in-out infinite alternate;
+}
+
+.ws_paw_r {
+    animation-delay: 0.12s;
+}
+
+@keyframes paw_type {
+    from { transform: translateY(0); }
+    to   { transform: translateY(-9px); }
+}
+
+.ws_paws {
+    animation: paws_banzai 14s infinite;
+}
+
+@keyframes paws_banzai {
+    0%, 67.1%, 90.0%, 100% { transform: translateY(0); }
+    70.7%, 87.1% { transform: translateY(-16px); }
+}
+
+/* 「カタカタ」の文字：ちかちか */
+.ws_tap {
+    fill: var(--text);
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    animation: ws_tap 14s infinite;
+}
+
+@keyframes ws_tap {
+    0%, 66.4%  { opacity: 0.8; }
+    67.1%, 95.7% { opacity: 0; }
+    96.4%, 100% { opacity: 0.8; }
+}
+
+/* 湯気：ふわっと上へ消える */
+.ws_steam {
     fill: none;
     stroke: var(--text);
     stroke-width: 2;
     stroke-linecap: round;
-    animation: water_shine 3s ease-in-out infinite alternate;
+    animation: ws_steam 3s ease-out infinite;
 }
 
-@keyframes water_shine {
-    from { opacity: 0.15; }
-    to   { opacity: 0.6; }
+.ws_steam_2 {
+    animation-delay: 1.5s;
+}
+
+@keyframes ws_steam {
+    0%   { transform: translateY(6px); opacity: 0; }
+    30%  { opacity: 0.6; }
+    100% { transform: translateY(-14px); opacity: 0; }
+}
+
+/* 「できた！」のふきだし */
+.ws_done {
+    opacity: 0;
+    transform-box: fill-box;
+    transform-origin: 30% 100%;
+    animation: ws_done 14s infinite;
+}
+
+@keyframes ws_done {
+    0%, 68.6%, 90.0%, 100% { opacity: 0; transform: scale(0.6); }
+    70.7% { opacity: 1; transform: scale(1.08); }
+    72.9%, 88.6% { opacity: 1; transform: scale(1); }
+}
+
+.ws_done_text {
+    fill: var(--text);
+    font-size: 22px;
+    font-weight: 800;
 }
 
 .hero_bottom {
@@ -247,6 +460,11 @@ body.dark .landscape {
 @keyframes scroll_move {
     0%   { transform: translateX(-100%); }
     100% { transform: translateX(100%); }
+}
+
+/* 線の上の足あとは5つまで（イラストにかからないように） */
+.hero_paws .paw:nth-child(n+6) {
+    display: none;
 }
 
 /* ---------- 黒猫が座る場所（線の右側。猫は neko.js が座らせる） ---------- */
@@ -577,9 +795,18 @@ body.dark .landscape {
         display: none;    /* スマホでは隠す */
     }
 
-    .landscape {
+    /* スマホ：イラストを横いっぱいにして、まんなか（猫とモニター）を見せる */
+    .work_scene {
+        width: 100%;
+        aspect-ratio: auto;
         height: 200px;
         margin-top: 16px;
+    }
+
+    /* スマホでは、イラストに猫がいるので、線の上に座る猫と足あとは出さない */
+    .cat_perch .neko-stage-local,
+    .hero_paws {
+        display: none;
     }
 
     .hero_bottom {

@@ -44,53 +44,102 @@
                 <!-- ページの見出し（画面には出さず、読み上げソフトや検索エンジン向けに残す） -->
                 <h1 class="visually_hidden">miffy の学習ノート</h1>
 
-                    <!-- 自然の風景（白黒のイラスト）。色は home.css の --land-1〜3 と文字色を使う -->
-                    <svg class="landscape hero_anim" style="--delay: 0.25s" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-                        <!-- 太陽（黒モードでは月のように見える）と、ゆっくり回る点線の輪 -->
-                        <g class="land_sun">
-                            <circle class="land_sun_ring" cx="860" cy="118" r="64"></circle>
-                            <circle class="land_line land_paper" cx="860" cy="118" r="44"></circle>
+                <!-- がんばってプログラムを書いている黒猫（白黒のイラスト） -->
+                <svg class="work_scene hero_anim" style="--delay: 0.25s" viewBox="0 0 1000 420" preserveAspectRatio="xMidYMax slice" role="img" aria-label="はちまきを巻いた黒猫が、パソコンでプログラムを書いているイラスト">
+                    <defs>
+                        <!-- はちまきを、猫の頭の形の中だけに描くための型 -->
+                        <clipPath id="work_cat_clip"><path d="M55 29 C78 29 91 47 93 68 C95 88 95 104 90 114 C84 124 70 128 55 128 C40 128 26 124 20 114 C15 104 15 88 17 68 C19 47 32 29 55 29 Z"></path></clipPath>
+                    </defs>
+
+                    <!-- 本の山 -->
+                    <g class="ws_line ws_paper">
+                        <rect x="40" y="316" width="72" height="24" rx="3"></rect>
+                        <rect x="48" y="294" width="62" height="22" rx="3"></rect>
+                        <rect x="36" y="276" width="80" height="18" rx="3"></rect>
+                    </g>
+                    <path class="ws_thin" d="M54 328 h40 M60 305 h34 M50 285 h50"></path>
+
+                    <!-- モニター -->
+                    <rect class="ws_line ws_paper" x="130" y="64" width="360" height="236" rx="14"></rect>
+                    <path class="ws_thin" d="M130 100 H490"></path>
+                    <circle class="ws_thin" cx="154" cy="82" r="5"></circle>
+                    <circle class="ws_thin" cx="172" cy="82" r="5"></circle>
+                    <circle class="ws_ink" cx="190" cy="82" r="5"></circle>
+                    <text class="code_file" x="470" y="87" text-anchor="end">study.js</text>
+                    <rect class="ws_ink" x="296" y="300" width="28" height="26"></rect>
+                    <rect class="ws_ink" x="250" y="326" width="120" height="14" rx="4"></rect>
+
+                    <!-- 画面のコード（1行ずつ打ちこまれていく） -->
+                    <g class="code_lines">
+                            <text class="code_text" x="152" y="134" xml:space="preserve">function study() {</text>
+                            <text class="code_text" x="152" y="161" xml:space="preserve">  const cat = 'miffy';</text>
+                            <text class="code_text" x="152" y="188" xml:space="preserve">  while (true) {</text>
+                            <text class="code_text" x="152" y="215" xml:space="preserve">    code(); // がんばる</text>
+                            <text class="code_text" x="152" y="242" xml:space="preserve">  }</text>
+                            <text class="code_text" x="152" y="269" xml:space="preserve">}</text>
+                            <rect class="code_cover code_cover_1" x="148" y="115" width="330" height="25"></rect>
+                            <rect class="code_cover code_cover_2" x="148" y="142" width="330" height="25"></rect>
+                            <rect class="code_cover code_cover_3" x="148" y="169" width="330" height="25"></rect>
+                            <rect class="code_cover code_cover_4" x="148" y="196" width="330" height="25"></rect>
+                            <rect class="code_cover code_cover_5" x="148" y="223" width="330" height="25"></rect>
+                            <rect class="code_cover code_cover_6" x="148" y="250" width="330" height="25"></rect>
+                            <rect class="code_cursor" x="152" y="277" width="12" height="3"></rect>
+                    </g>
+
+                    <!-- しっぽ（机のうしろからゆらゆら） -->
+                    <g class="ws_tail">
+                        <path class="ws_tail_glow" d="M750 352 C 796 344 806 300 788 272"></path>
+                        <path class="ws_tail_line" d="M750 352 C 796 344 806 300 788 272"></path>
+                    </g>
+
+                    <!-- 黒猫（ねこフレンズと同じ形） -->
+                    <g class="work_cat" transform="translate(528 100) scale(2.4)">
+                        <path class="ws_cat" d="M22 60 Q25 38 29 25 Q31 17 37 20 L53 34 Z"></path>
+                        <path class="ws_cat" d="M88 60 Q85 38 81 25 Q79 17 73 20 L57 34 Z"></path>
+                        <path class="ws_cat" d="M55 29 C78 29 91 47 93 68 C95 88 95 104 90 114 C84 124 70 128 55 128 C40 128 26 124 20 114 C15 104 15 88 17 68 C19 47 32 29 55 29 Z"></path>
+                        <!-- はちまき -->
+                        <path class="ws_band" clip-path="url(#work_cat_clip)" d="M10 46 Q55 32 100 46"></path>
+                        <g class="ws_ribbon">
+                            <path class="ws_ribbon_edge" d="M90 44 q7 -6 13 -3 M90 47 q8 1 12 7"></path>
+                            <path class="ws_ribbon_fill" d="M90 44 q7 -6 13 -3 M90 47 q8 1 12 7"></path>
                         </g>
-
-                        <!-- 雲（ゆっくり流れる） -->
-                        <g class="land_cloud" style="--drift: 120px; --time: 46s"><path class="land_line land_paper" transform="translate(180 105) scale(1.3)" d="M0 30 C0 18 12 10 24 13 C30 0 52 -2 60 12 C72 6 88 14 86 28 C96 30 98 44 86 46 L6 46 C-4 46 -6 32 0 30 Z"></path></g>
-                        <g class="land_cloud" style="--drift: -90px; --time: 38s"><path class="land_line land_paper" transform="translate(560 95) scale(0.9)" d="M0 30 C0 18 12 10 24 13 C30 0 52 -2 60 12 C72 6 88 14 86 28 C96 30 98 44 86 46 L6 46 C-4 46 -6 32 0 30 Z"></path></g>
-                        <g class="land_cloud" style="--drift: 70px; --time: 52s"><path class="land_line land_paper" transform="translate(980 150) scale(0.8)" d="M0 30 C0 18 12 10 24 13 C30 0 52 -2 60 12 C72 6 88 14 86 28 C96 30 98 44 86 46 L6 46 C-4 46 -6 32 0 30 Z"></path></g>
-
-                        <!-- 鳥（右へ飛んでいく） -->
-                        <g class="land_birds">
-                            <path class="land_line land_bird" transform="translate(300 150) scale(1.5)" d="M0 0 Q6 -6 12 0 Q18 -6 24 0"></path>
-                            <path class="land_line land_bird" style="animation-delay: -0.3s" transform="translate(345 128) scale(1.2)" d="M0 0 Q6 -6 12 0 Q18 -6 24 0"></path>
-                            <path class="land_line land_bird" style="animation-delay: -0.15s" transform="translate(368 165) scale(1.05)" d="M0 0 Q6 -6 12 0 Q18 -6 24 0"></path>
+                        <!-- 目（画面のほうを見ている）と、できたときの ^ ^ の目 -->
+                        <g class="ws_eyes">
+                            <circle class="ws_eye" cx="40" cy="58" r="6.2"></circle>
+                            <circle class="ws_eye" cx="64" cy="58" r="6.2"></circle>
                         </g>
+                        <path class="ws_happy" d="M34 60 Q40 52 46 60 M58 60 Q64 52 70 60"></path>
+                        <!-- あせ -->
+                        <path class="ws_sweat" d="M12 50 q4 6 0 10 q-4 -4 0 -10 Z"></path>
+                    </g>
 
-                        <!-- 遠くの山（いちばんうすい） -->
-                        <path class="land_far" d="M0 300 L90 232 L170 262 L262 168 L342 230 L420 192 L520 252 L612 158 L702 222 L792 184 L900 246 L990 204 L1080 242 L1200 196 L1200 420 L0 420 Z"></path>
-                        <!-- 山の雪 -->
-                        <path class="land_line land_snow" d="M240 190 L262 168 L284 186 M590 180 L612 158 L636 178"></path>
+                    <!-- 机 -->
+                    <rect class="ws_paper" x="20" y="340" width="860" height="80"></rect>
+                    <path class="ws_line" d="M20 340 H880 M50 344 V420 M850 344 V420"></path>
 
-                        <!-- 中くらいの丘 -->
-                        <path class="land_mid" d="M0 330 C 120 280 220 300 320 320 C 420 340 520 270 640 285 C 760 300 860 330 980 300 C 1080 275 1150 290 1200 300 L1200 420 L0 420 Z"></path>
+                    <!-- キーボード -->
+                    <rect class="ws_line ws_paper" x="566" y="322" width="190" height="18" rx="4"></rect>
+                    <path class="ws_thin ws_keys" d="M578 331 H744"></path>
 
-                        <!-- 手前の丘（ふちに線を引く） -->
-                        <path class="land_near" d="M0 360 C 150 322 300 330 420 360 C 520 385 600 380 700 370 C 820 358 950 380 1200 374 L1200 420 L0 420 Z"></path>
-                        <path class="land_line" d="M0 360 C 150 322 300 330 420 360 C 520 385 600 380 700 370 C 820 358 950 380 1200 374"></path>
+                    <!-- 前足（上からのびて、キーボードをカタカタ。できたら手をあげる） -->
+                    <g class="ws_paws">
+                        <g class="ws_paw ws_paw_l"><path class="ws_arm" d="M598 278 L598 318 Q598 330 612 330 Q626 330 626 318 L626 278 Z"></path><path class="ws_arm_line" d="M598 296 L598 318 Q598 330 612 330 Q626 330 626 318 L626 296"></path><path class="ws_toes" d="M606 323 v4 M612 324 v4 M618 323 v4"></path></g>
+                        <g class="ws_paw ws_paw_r"><path class="ws_arm" d="M694 278 L694 318 Q694 330 708 330 Q722 330 722 318 L722 278 Z"></path><path class="ws_arm_line" d="M694 296 L694 318 Q694 330 708 330 Q722 330 722 318 L722 296"></path><path class="ws_toes" d="M702 323 v4 M708 324 v4 M714 323 v4"></path></g>
+                    </g>
+                    <text class="ws_tap" x="660" y="374" text-anchor="middle">カタカタ</text>
 
-                        <!-- 木（風でゆれる） -->
-                            <path class="land_tree" style="--sway-delay: -2.7s" d="M95.0 284.0 L80.1 309.6 L86.5 309.6 L73.7 330.9 L84.3 330.9 L68.3 348.0 L91.8 348.0 L91.8 356.5 L98.2 356.5 L98.2 348.0 L121.7 348.0 L105.7 330.9 L116.3 330.9 L103.5 309.6 L109.9 309.6 Z"></path>
-                            <path class="land_tree" style="--sway-delay: -3.4s" d="M140.0 258.0 L120.9 290.8 L129.1 290.8 L112.7 318.1 L126.3 318.1 L105.8 340.0 L135.9 340.0 L135.9 350.9 L144.1 350.9 L144.1 340.0 L174.2 340.0 L153.7 318.1 L167.3 318.1 L150.9 290.8 L159.1 290.8 Z"></path>
-                            <path class="land_tree" style="--sway-delay: -1.4s" d="M185.0 288.0 L171.5 311.2 L177.3 311.2 L165.7 330.5 L175.3 330.5 L160.8 346.0 L182.1 346.0 L182.1 353.7 L187.9 353.7 L187.9 346.0 L209.2 346.0 L194.7 330.5 L204.3 330.5 L192.7 311.2 L198.5 311.2 Z"></path>
-                            <path class="land_tree" style="--sway-delay: -3.7s" d="M228.0 304.0 L216.8 323.2 L221.6 323.2 L212.0 339.2 L220.0 339.2 L208.0 352.0 L225.6 352.0 L225.6 358.4 L230.4 358.4 L230.4 352.0 L248.0 352.0 L236.0 339.2 L244.0 339.2 L234.4 323.2 L239.2 323.2 Z"></path>
-                            <path class="land_tree" style="--sway-delay: -1.9s" d="M880.0 310.0 L866.9 332.4 L872.5 332.4 L861.3 351.1 L870.7 351.1 L856.7 366.0 L877.2 366.0 L877.2 373.5 L882.8 373.5 L882.8 366.0 L903.3 366.0 L889.3 351.1 L898.7 351.1 L887.5 332.4 L893.1 332.4 Z"></path>
-                            <path class="land_tree" style="--sway-delay: -2.5s" d="M918.0 290.0 L901.2 318.8 L908.4 318.8 L894.0 342.8 L906.0 342.8 L888.0 362.0 L914.4 362.0 L914.4 371.6 L921.6 371.6 L921.6 362.0 L948.0 362.0 L930.0 342.8 L942.0 342.8 L927.6 318.8 L934.8 318.8 Z"></path>
-                            <path class="land_tree" style="--sway-delay: -3.8s" d="M955.0 322.0 L944.3 340.4 L948.9 340.4 L939.7 355.7 L947.3 355.7 L935.8 368.0 L952.7 368.0 L952.7 374.1 L957.3 374.1 L957.3 368.0 L974.2 368.0 L962.7 355.7 L970.3 355.7 L961.1 340.4 L965.7 340.4 Z"></path>
+                    <!-- マグカップと湯気 -->
+                    <path class="ws_line ws_paper" d="M818 296 h46 v32 a12 12 0 0 1 -12 12 h-22 a12 12 0 0 1 -12 -12 z"></path>
+                    <path class="ws_line" d="M864 305 a10 10 0 0 1 0 20"></path>
+                    <path class="ws_steam" d="M831 286 q-7 -10 0 -20 q7 -10 0 -20"></path>
+                    <path class="ws_steam ws_steam_2" d="M850 286 q-7 -10 0 -20 q7 -10 0 -20"></path>
 
-                        <!-- 池のきらきら -->
-                        <path class="land_water" d="M520 402 h70 M540 411 h44 M600 404 h26"></path>
-
-                        <!-- 草 -->
-                        <path class="land_line land_grass" d="M12 420 l4 -12 l4 12 l4 -8 l4 8 M82 420 l4 -12 l4 12 l4 -8 l4 8 M133 420 l4 -12 l4 12 l4 -8 l4 8 M173 420 l4 -12 l4 12 l4 -8 l4 8 M216 420 l4 -12 l4 12 l4 -8 l4 8 M281 420 l4 -12 l4 12 l4 -8 l4 8 M345 420 l4 -12 l4 12 l4 -8 l4 8 M387 420 l4 -12 l4 12 l4 -8 l4 8 M440 420 l4 -12 l4 12 l4 -8 l4 8 M483 420 l4 -12 l4 12 l4 -8 l4 8 M548 420 l4 -12 l4 12 l4 -8 l4 8 M589 420 l4 -12 l4 12 l4 -8 l4 8 M634 420 l4 -12 l4 12 l4 -8 l4 8 M686 420 l4 -12 l4 12 l4 -8 l4 8 M727 420 l4 -12 l4 12 l4 -8 l4 8 M790 420 l4 -12 l4 12 l4 -8 l4 8 M831 420 l4 -12 l4 12 l4 -8 l4 8 M883 420 l4 -12 l4 12 l4 -8 l4 8 M923 420 l4 -12 l4 12 l4 -8 l4 8 M969 420 l4 -12 l4 12 l4 -8 l4 8 M1025 420 l4 -12 l4 12 l4 -8 l4 8"></path>
-                    </svg>
+                    <!-- できた！ のふきだし -->
+                    <g class="ws_done">
+                        <path class="ws_line ws_paper" d="M806 118 h112 a14 14 0 0 1 14 14 v20 a14 14 0 0 1 -14 14 h-82 l-22 16 l4 -16 h-12 a14 14 0 0 1 -14 -14 v-20 a14 14 0 0 1 14 -14 z"></path>
+                        <text class="ws_done_text" x="862" y="150" text-anchor="middle">できた！</text>
+                    </g>
+                </svg>
 
                 <!-- 下の段：左に説明文、右にボタン（スマホでは縦に並ぶ） -->
                 <div class="hero_bottom hero_anim" style="--delay: 0.5s">

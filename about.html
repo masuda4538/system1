@@ -52,7 +52,7 @@
     <!-- ヘッダー（中身は parts/header.html から読み込む） -->
     <header id="site_header"></header>
 
-    <main class="container with_toc">
+    <main class="container with_toc with_profile">
         <!-- 目次（PCだけ表示。中身は parts/toc.html から読み込む） -->
         <aside id="site_toc" class="site_toc"></aside>
 
@@ -60,39 +60,19 @@
             <!-- ===== ページの見出し ===== -->
             <section id="top" class="page_head">
                 <span class="eyebrow page_anim" style="--delay: 0.1s">ABOUT</span>
-                <!-- 見出しは画面には出さず、読み上げソフト用に残す（かわりに名前の看板を持った猫を表示） -->
+                <!-- 見出しは画面には出さず、読み上げソフト用に残す（かわりに名刺を差し出す猫を表示） -->
                 <h1 class="visually_hidden">自己紹介</h1>
 
                 <div class="sign_stage">
-                    <!-- 「miffy」の看板を持った黒猫 -->
+                    <!-- スーツを着て、名刺を差し出してあいさつする黒猫 -->
                     <div class="sign_art page_anim" style="--delay: 0.2s">
-                        <svg class="sign_svg" viewBox="0 0 600 360" role="img" aria-label="「miffy」と書かれた看板を持ち上げている黒猫のイラスト"><ellipse class="ac_shadow sign_shadow" cx="300" cy="341" rx="96" ry="6"></ellipse><path class="ac_line" d="M150 340 H450"></path><path class="ac_ink sign_star sign_star_1" d="M84 49 Q84 60 95 60 Q84 60 84 71 Q84 60 73 60 Q84 60 84 49 Z"></path><path class="ac_ink sign_star sign_star_2" d="M520 32 Q520 40 528 40 Q520 40 520 48 Q520 40 512 40 Q520 40 520 32 Z"></path><path class="ac_ink sign_star sign_star_3" d="M530 138 Q530 150 542 150 Q530 150 530 162 Q530 150 518 150 Q530 150 530 138 Z"></path><g transform="translate(206.5 122.4) scale(1.7)"><g class="sign_tail"><path class="ac_tail_glow" d="M22 118 C2 122 -4 100 6 86"></path><path class="ac_tail" d="M22 118 C2 122 -4 100 6 86"></path></g><path class="ac_cat" d="M22 60 Q25 38 29 25 Q31 17 37 20 L53 34 Z"></path><path class="ac_cat" d="M88 60 Q85 38 81 25 Q79 17 73 20 L57 34 Z"></path><path class="ac_cat" d="M55 29 C78 29 91 47 93 68 C95 88 95 104 90 114 C84 124 70 128 55 128 C40 128 26 124 20 114 C15 104 15 88 17 68 C19 47 32 29 55 29 Z"></path><g class="ac_eyes "><circle class="ac_eye" cx="40" cy="58" r="6.2"></circle><circle class="ac_eye" cx="64" cy="58" r="6.2"></circle></g></g><g class="sign_hold"><rect class="ac_line ac_paper" x="110" y="4" width="380" height="136" rx="10"></rect><rect class="ac_thin" x="120" y="14" width="360" height="116" rx="6"></rect><text class="sign_small" x="300" y="40" text-anchor="middle">HELLO! I'M</text><text class="sign_name" x="300" y="100" text-anchor="middle">miffy</text><path class="ac_arm" d="M226 214 L226 134.0 Q226 122 238.0 122 Q250 122 250 134.0 L250 214 Z"></path><path class="ac_arm_line" d="M226 214 L226 134.0 Q226 122 238.0 122 Q250 122 250 134.0 L250 214"></path><path class="ac_arm_line" d="M233.2 124 v6 M238.0 123 v6 M242.8 124 v6"></path><path class="ac_arm" d="M350 214 L350 134.0 Q350 122 362.0 122 Q374 122 374 134.0 L374 214 Z"></path><path class="ac_arm_line" d="M350 214 L350 134.0 Q350 122 362.0 122 Q374 122 374 134.0 L374 214"></path><path class="ac_arm_line" d="M357.2 124 v6 M362.0 123 v6 M366.8 124 v6"></path></g></svg>
+                        <svg class="sign_svg" viewBox="0 0 640 360" role="img" aria-label="スーツを着た黒猫が、「miffy」と書かれた名刺を両手で差し出して「はじめまして！」とあいさつしているイラスト"><ellipse class="ac_shadow sign_shadow" cx="250" cy="341" rx="110" ry="6"></ellipse><path class="ac_line" d="M90 340 H520"></path><path class="ac_ink sign_star sign_star_1" d="M70 110 Q70 120 80 120 Q70 120 70 130 Q70 120 60 120 Q70 120 70 110 Z"></path><path class="ac_ink sign_star sign_star_2" d="M520 182 Q520 190 528 190 Q520 190 520 198 Q520 190 512 190 Q520 190 520 182 Z"></path><path class="ac_ink sign_star sign_star_3" d="M560 289 Q560 300 571 300 Q560 300 560 311 Q560 300 549 300 Q560 300 560 289 Z"></path><g class="intro_bubble"><path class="ac_line ac_paper" d="M352 34 H604 a18 18 0 0 1 18 18 V102 a18 18 0 0 1 -18 18 H392 L350 146 L360 120 H352 a18 18 0 0 1 -18 -18 V52 a18 18 0 0 1 18 -18 Z"></path><text class="intro_say intro_say_1" x="478" y="86" text-anchor="middle">はじめまして！</text><text class="intro_say intro_say_2" x="478" y="86" text-anchor="middle">よろしくお願いします！</text></g><g class="intro_bow"><g transform="translate(126.5 122.4) scale(1.7)"><g class="sign_tail"><path class="ac_tail_glow" d="M22 118 C2 122 -4 100 6 86"></path><path class="ac_tail" d="M22 118 C2 122 -4 100 6 86"></path></g><path class="ac_cat" d="M22 60 Q25 38 29 25 Q31 17 37 20 L53 34 Z"></path><path class="ac_cat" d="M88 60 Q85 38 81 25 Q79 17 73 20 L57 34 Z"></path><path class="ac_cat" d="M55 29 C78 29 91 47 93 68 C95 88 95 104 90 114 C84 124 70 128 55 128 C40 128 26 124 20 114 C15 104 15 88 17 68 C19 47 32 29 55 29 Z"></path><path class="intro_shirt" d="M41 84 L55 114 L69 84 Q55 91 41 84 Z"></path><path class="intro_tie" d="M52.5 89 h5 l-0.8 4 h-3.4 Z M54.2 93 L51.5 100 L55 112 L58.5 100 L55.8 93 Z"></path><g class="ac_eyes intro_eyes"><circle class="ac_eye" cx="40" cy="58" r="6.2"></circle><circle class="ac_eye" cx="64" cy="58" r="6.2"></circle></g><path class="ac_happy intro_happy" d="M34 60 Q40 52 46 60 M58 60 Q64 52 70 60"></path></g><g class="intro_card"><rect class="ac_line ac_paper" x="316" y="206" width="170" height="100" rx="6"></rect><text class="intro_card_small" x="334" y="236">ENGINEER</text><text class="intro_card_name" x="332" y="270">miffy</text><path class="ac_thin" d="M334 284 h70"></path><text class="intro_card_role" x="334" y="298">エンジニア志望</text><g transform="translate(446 220) scale(0.26)"><path class="ac_ink" d="M22 60 Q25 38 29 25 Q31 17 37 20 L53 34 Z M88 60 Q85 38 81 25 Q79 17 73 20 L57 34 Z"></path><path class="ac_ink" d="M55 29 C78 29 91 47 93 68 C95 88 93 100 85 100 L25 100 C17 100 15 88 17 68 C19 47 32 29 55 29 Z"></path></g></g><path class="ac_arm" d="M262 222 L319.0 222 Q328 222 328 231.0 Q328 240 319.0 240 L262 240 Z"></path><path class="ac_arm_line" d="M288.4 222 L319.0 222 Q328 222 328 231.0 Q328 240 319.0 240 L288.4 240"></path><path class="ac_arm" d="M254 270 L315.0 270 Q324 270 324 279.0 Q324 288 315.0 288 L254 288 Z"></path><path class="ac_arm_line" d="M282.0 270 L315.0 270 Q324 270 324 279.0 Q324 288 315.0 288 L282.0 288"></path></g></svg>
                     </div>
                     <p class="page_anim" style="--delay: 0.35s"><span class="nowrap">フルスタックエンジニアを目指して、</span><span class="nowrap">毎日少しずつ勉強中です。</span></p>
                 </div>
             </section>
 
             <div class="about_layout">
-                <!-- ===== プロフィール（PCでは右側） ===== -->
-                <aside class="profile page_anim" style="--delay: 0.4s">
-                    <!-- 黒猫のアイコン（ねこフレンズと同じ絵） -->
-                    <div class="profile_avatar" aria-hidden="true">
-                        <svg class="cat_icon" viewBox="0 14 100 86" aria-hidden="true">
-                            <path class="tail" d="M21 92 C8 94 3 86 6 73"></path>
-                            <path d="M22 60 Q25 38 29 25 Q31 17 37 20 L53 34 Z"></path>
-                            <path d="M88 60 Q85 38 81 25 Q79 17 73 20 L57 34 Z"></path>
-                            <path d="M55 29 C78 29 91 47 93 68 C95 88 95 104 90 114 C84 124 70 128 55 128 C40 128 26 124 20 114 C15 104 15 88 17 68 C19 47 32 29 55 29 Z"></path>
-                            <g class="cat_icon_eyes">
-                                <circle class="eye" cx="43" cy="55" r="6.2"></circle>
-                                <circle class="eye" cx="67" cy="55" r="6.2"></circle>
-                            </g>
-                        </svg>
-                    </div>
-                    <h2 class="profile_name">miffy</h2>
-                    <p class="profile_role">エンジニア志望・就活中</p>
-                    <p class="profile_text">フルスタックエンジニアを目指して、Webサイトやシステムの開発に取り組んでいます。このサイトも HTML・CSS・JavaScript で自分で作っています。</p>
-                </aside>
-
                 <!-- ===== 中身（PCでは左側） ===== -->
                 <div class="about_content">
                     <section id="dream" class="about_block reveal">
@@ -170,6 +150,29 @@
                 </div>
             </div>
         </div>
+
+        <!-- ===== プロフィール（PCでは右側に、いつも表示） ===== -->
+        <aside class="profile_side">
+            <div class="profile page_anim" style="--delay: 0.4s">
+                <span class="toc_title profile_label">PROFILE</span>
+                <!-- 黒猫のアイコン（ねこフレンズと同じ絵） -->
+                <div class="profile_avatar" aria-hidden="true">
+                    <svg class="cat_icon" viewBox="0 14 100 86" aria-hidden="true">
+                        <path class="tail" d="M21 92 C8 94 3 86 6 73"></path>
+                        <path d="M22 60 Q25 38 29 25 Q31 17 37 20 L53 34 Z"></path>
+                        <path d="M88 60 Q85 38 81 25 Q79 17 73 20 L57 34 Z"></path>
+                        <path d="M55 29 C78 29 91 47 93 68 C95 88 95 104 90 114 C84 124 70 128 55 128 C40 128 26 124 20 114 C15 104 15 88 17 68 C19 47 32 29 55 29 Z"></path>
+                        <g class="cat_icon_eyes">
+                            <circle class="eye" cx="43" cy="55" r="6.2"></circle>
+                            <circle class="eye" cx="67" cy="55" r="6.2"></circle>
+                        </g>
+                    </svg>
+                </div>
+                <h2 class="profile_name">miffy</h2>
+                <p class="profile_role">エンジニア志望・就活中</p>
+                <p class="profile_text">フルスタックエンジニアを目指して、Webサイトやシステムの開発に取り組んでいます。このサイトも HTML・CSS・JavaScript で自分で作っています。</p>
+            </div>
+        </aside>
     </main>
 
     <!-- フッター（中身は parts/footer.html から読み込む） -->

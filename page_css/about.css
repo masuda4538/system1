@@ -25,13 +25,24 @@
     padding: clamp(48px, 8vw, 120px) 0 clamp(40px, 5vw, 72px);
 }
 
-/* 看板を持った猫（左）と、ひとこと（右下） */
+/* 名刺を差し出す猫（左）と、ひとこと（右下） */
 .sign_stage {
     display: grid;
     grid-template-columns: minmax(0, 720px) minmax(300px, 1fr);
     align-items: end;
     gap: clamp(24px, 4vw, 64px);
     margin-top: clamp(16px, 2vw, 32px);
+}
+
+/* 中身の列がせまいときは、猫の下にひとこと */
+.page_head {
+    container-type: inline-size;
+}
+
+@container (max-width: 860px) {
+    .sign_stage {
+        grid-template-columns: minmax(0, 640px);
+    }
 }
 
 .sign_svg {
@@ -49,31 +60,113 @@
     line-height: 1.9;
 }
 
-/* 看板の文字 */
-.sign_small {
+/* --- 名刺を差し出す猫 --- */
+/* 白いシャツとネクタイ */
+.intro_shirt {
+    fill: #FFFFFF;
+}
+
+.intro_tie {
+    fill: #111111;
+    stroke: #FFFFFF;
+    stroke-width: 1.2;
+    stroke-linejoin: round;
+}
+
+/* 名刺の文字 */
+.intro_card_small {
     fill: var(--text-soft);
-    font-size: 15px;
+    font-size: 10px;
     font-weight: 700;
     letter-spacing: 0.3em;
 }
 
-.sign_name {
+.intro_card_name {
     fill: var(--text);
-    font-size: 54px;
+    font-size: 32px;
     font-weight: 800;
-    letter-spacing: 0.02em;
 }
 
-/* 看板を左右にゆらゆら（猫のおなかのあたりを軸にする） */
-.sign_hold {
+.intro_card_role {
+    fill: var(--text);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+}
+
+/* ふきだしの文字 */
+.intro_say {
+    fill: var(--text);
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+}
+
+/* 6秒で1回：「はじめまして！」→ おじぎ ＋「よろしくお願いします！」 */
+.intro_say_1 {
+    animation: intro_say_1 6s infinite;
+}
+
+.intro_say_2 {
+    animation: intro_say_2 6s infinite;
+}
+
+@keyframes intro_say_1 {
+    0%, 42%  { opacity: 1; }
+    46%, 96% { opacity: 0; }
+    100%     { opacity: 1; }
+}
+
+@keyframes intro_say_2 {
+    0%, 44%   { opacity: 0; }
+    48%, 94%  { opacity: 1; }
+    98%, 100% { opacity: 0; }
+}
+
+/* ふきだしが、ことばが変わるたびにぽんっと弾む */
+.intro_bubble {
+    transform-box: fill-box;
+    transform-origin: 10% 100%;
+    animation: intro_bubble 3s ease-out infinite;
+}
+
+@keyframes intro_bubble {
+    0%        { transform: scale(0.94); }
+    10%       { transform: scale(1.03); }
+    18%, 100% { transform: scale(1); }
+}
+
+/* おじぎ（足もとを軸に、前へかたむく） */
+.intro_bow {
     transform-box: view-box;
-    transform-origin: 300px 250px;
-    animation: sign_sway 3.2s ease-in-out infinite;
+    transform-origin: 220px 340px;
+    animation: intro_bow 6s ease-in-out infinite;
 }
 
-@keyframes sign_sway {
-    0%, 100% { transform: rotate(-2.5deg); }
-    50%      { transform: rotate(2.5deg); }
+@keyframes intro_bow {
+    0%, 44%   { transform: rotate(0deg); }
+    54%, 74%  { transform: rotate(8deg); }
+    86%, 100% { transform: rotate(0deg); }
+}
+
+/* おじぎのあいだは、にっこり目 */
+.sign_svg .intro_eyes {   /* .ac_eyes より強くする（あとに書いた .ac_eyes に負けないように） */
+    animation: ac_blink 5s infinite, intro_eyes 6s infinite;
+}
+
+.intro_happy {
+    opacity: 0;
+    animation: intro_happy 6s infinite;
+}
+
+@keyframes intro_eyes {
+    0%, 50%, 80%, 100% { opacity: 1; }
+    52%, 78%           { opacity: 0; }
+}
+
+@keyframes intro_happy {
+    0%, 50%, 80%, 100% { opacity: 0; }
+    52%, 78%           { opacity: 1; }
 }
 
 /* しっぽをふりふり */
@@ -108,7 +201,7 @@
     50%      { transform: scale(1) rotate(45deg); opacity: 1; }
 }
 
-/* 影も看板に合わせて少しゆれる */
+/* 影も少しゆれる */
 .sign_shadow {
     transform-box: fill-box;
     transform-origin: center;
@@ -479,29 +572,65 @@ body.dark .ac_arm {
     animation-duration: 1.2s;
 }
 
-
 /* ---------- PC：左にプロフィール、右に中身 ---------- */
-/* PC：左に中身、右にプロフィール */
+/* 中身（夢・目標・言語・好きなこと） */
 .about_layout {
-    display: grid;
-    grid-template-columns: 2fr minmax(280px, 1fr);
-    gap: clamp(40px, 6vw, 120px);
     padding: clamp(48px, 6vw, 96px) 0 clamp(64px, 8vw, 128px);
     border-top: 1px solid var(--border);
 }
 
 /* プロフィール（PCではスクロールしても左側にくっついてくる） */
-.profile {
-    grid-column: 2;            /* HTMLでは先に書いてあるが、右の列に置く */
-    grid-row: 1;
-    position: sticky;
-    top: calc(var(--header-height) + 40px);
-    align-self: start;
+/* ---------- プロフィール ---------- */
+/* PC（1101px以上）：左の目次と同じように、右側にいつも表示 */
+@media (min-width: 1101px) {
+    .with_toc.with_profile {
+        grid-template-columns: 200px minmax(0, 1fr) 280px;
+    }
+
+    .profile_side {
+        border-left: 1px solid var(--border);
+    }
+
+    /* 左の「CONTENTS」とそろえた見出し */
+    .profile_label {
+        padding-bottom: 12px;
+        margin-bottom: 24px;
+        border-bottom: 2px solid var(--border);
+    }
+
+    .profile_side .profile {
+        position: sticky;
+        top: var(--header-height);
+        max-height: calc(100vh - var(--header-height));
+        padding: 40px 0 40px 32px;
+        overflow-y: auto;   /* 画面が低くて入りきらないときはスクロール */
+    }
 }
 
-.about_content {
-    grid-column: 1;
-    grid-row: 1;
+/* タブレット・スマホ（1100px以下）：見出しの猫のすぐ下にプロフィール */
+@media (max-width: 1100px) {
+    .profile_label {
+        display: none;
+    }
+
+    .with_profile {
+        display: flex;
+        flex-direction: column;
+    }
+
+    /* 入れ物をなくして、中の部品を並べかえられるようにする */
+    .with_profile .main_body {
+        display: contents;
+    }
+
+    .page_head    { order: 1; }
+    .profile_side { order: 2; }
+    .about_layout { order: 3; }
+
+    .profile_side {
+        padding: clamp(32px, 5vw, 56px) 0;
+        border-top: 1px solid var(--border);
+    }
 }
 
 .profile_avatar {
@@ -683,16 +812,11 @@ body.dark .ac_arm {
     }
 
     .about_layout {
-        grid-template-columns: 1fr;
-        gap: 48px;
         padding: 32px 0 56px;
     }
 
-    /* スマホではプロフィールを先（上）に */
-    .profile,
-    .about_content {
-        grid-column: auto;
-        grid-row: auto;
+    .profile_side {
+        padding: 28px 0;
     }
 
     /* プロフィールは固定しない。アイコンと名前を横に並べてコンパクトに */
@@ -721,7 +845,6 @@ body.dark .ac_arm {
     .profile_text {
         margin-top: 16px;
     }
-
 
     .skill_list {
         grid-template-columns: repeat(2, 1fr);

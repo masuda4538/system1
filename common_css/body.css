@@ -307,6 +307,38 @@ body.dark .bg_paw {
     100% { opacity: 0; }
 }
 
+/* ---------- ページ移動のアニメーション（page_transition.js） ---------- */
+/* 前のページ：クリックした場所から円が広がって、画面をおおう */
+.page_wipe {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;               /* 猫やヘッダーよりも上 */
+    background-color: var(--text);
+    clip-path: circle(0px at var(--wipe-x) var(--wipe-y));
+    transition: clip-path 0.55s cubic-bezier(0.7, 0, 0.3, 1);
+    pointer-events: none;
+}
+
+.page_wipe.is_open {
+    clip-path: circle(var(--wipe-r) at var(--wipe-x) var(--wipe-y));
+}
+
+/* 次のページ：画面をおおった円が、同じ場所へ向かって小さくなり、中身が見えてくる */
+html.page_enter body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background-color: var(--text);
+    pointer-events: none;
+    animation: page_reveal 0.6s cubic-bezier(0.7, 0, 0.3, 1) 0.05s both;
+}
+
+@keyframes page_reveal {
+    from { clip-path: circle(var(--wipe-r) at var(--wipe-x) var(--wipe-y)); }
+    to   { clip-path: circle(0px at var(--wipe-x) var(--wipe-y)); }
+}
+
 /* ---------- スクロールで出てくるアニメーション ---------- */
 /* .js は JavaScript が動いているときだけ付く（JSが動かなくても中身が消えないように） */
 .js .reveal {

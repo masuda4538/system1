@@ -798,6 +798,11 @@ body.dark .ws_tail_glow {
     font-size: 14px;
 }
 
+/* この中では改行しない（「出／場」のような変な折り返しを防ぐ） */
+.roadmap_item .nowrap {
+    display: inline-block;
+}
+
 /* 「現在」のマーク */
 .now_badge {
     display: inline-block;

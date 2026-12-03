@@ -6,6 +6,21 @@
     <title>ホーム | miffy</title>
     <meta name="description" content="フルスタックエンジニアを目指す miffy の学習ノート。学んだことと、これまでの開発の道のりをまとめています。">
 
+    <!-- ページ移動のアニメーション：前のページでクリックした場所を読みこんで、そこから画面が開くように準備する -->
+    <script>
+        (function () {
+            var data = sessionStorage.getItem('page_wipe');
+            if (data === null) { return; }
+            sessionStorage.removeItem('page_wipe');
+            var p = JSON.parse(data);
+            var root = document.documentElement;
+            root.style.setProperty('--wipe-x', p.x + 'px');
+            root.style.setProperty('--wipe-y', p.y + 'px');
+            root.style.setProperty('--wipe-r', p.r + 'px');
+            root.classList.add('page_enter');
+        })();
+    </script>
+
     <!-- JavaScript が動いていることを CSS に知らせる（アニメーション用） -->
     <script>document.documentElement.classList.add('js');</script>
 
@@ -211,9 +226,9 @@
                 <ol class="roadmap">
                     <li class="roadmap_item reveal" style="--delay: 0s">
                         <span class="roadmap_dot" aria-hidden="true"></span>
-                        <span class="roadmap_period">2025年度</span>
-                        <h3>農家のホームページと EC サイト</h3>
-                        <p>農家のホームページと、商品を販売する EC サイトを作成。</p>
+                        <span class="roadmap_period">小学5年生 — 高校3年生</span>
+                        <h3><span class="nowrap">ロボカップジュニア</span><span class="nowrap">に出場</span></h3>
+                        <p>C言語・CAD・KiCad を使ってロボットを作り、競技に出場。</p>
                     </li>
                     <li class="roadmap_item reveal" style="--delay: 0.08s">
                         <span class="roadmap_dot" aria-hidden="true"></span>
@@ -382,6 +397,7 @@
     <script src="js/animation.js"></script>
     <script src="js/neko-friends.js"></script>
     <script src="js/neko.js"></script>
+    <script src="js/page_transition.js"></script>
     <script src="js/include.js"></script>
 </body>
 </html>

@@ -6,6 +6,21 @@
     <title>自己紹介 | miffy</title>
     <meta name="description" content="フルスタックエンジニアを目指す miffy の自己紹介ページです。">
 
+    <!-- ページ移動のアニメーション：前のページでクリックした場所を読みこんで、そこから画面が開くように準備する -->
+    <script>
+        (function () {
+            var data = sessionStorage.getItem('page_wipe');
+            if (data === null) { return; }
+            sessionStorage.removeItem('page_wipe');
+            var p = JSON.parse(data);
+            var root = document.documentElement;
+            root.style.setProperty('--wipe-x', p.x + 'px');
+            root.style.setProperty('--wipe-y', p.y + 'px');
+            root.style.setProperty('--wipe-r', p.r + 'px');
+            root.classList.add('page_enter');
+        })();
+    </script>
+
     <!-- JavaScript が動いていることを CSS に知らせる（アニメーション用） -->
     <script>document.documentElement.classList.add('js');</script>
 
@@ -129,6 +144,7 @@
     <script src="js/animation.js"></script>
     <script src="js/neko-friends.js"></script>
     <script src="js/neko.js"></script>
+    <script src="js/page_transition.js"></script>
     <script src="js/include.js"></script>
 </body>
 </html>

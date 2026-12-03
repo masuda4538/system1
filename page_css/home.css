@@ -36,14 +36,22 @@
     }
 }
 
-/* ---------- がんばってプログラムを書いている黒猫（見出しの代わりのイラスト） ---------- */
-/* PC：イラストは左に置き、右側は線の上に座る猫と足あとのために空けておく */
+/* ---------- 左：がんばってプログラムを書いている黒猫／右：実行結果 ---------- */
+/* 18秒で1回：コードを打つ → ターミナルで実行 → 結果が出る → 「できた！」 → 消して最初から */
+.hero_stage {
+    display: flex;
+    align-items: center;
+    gap: clamp(20px, 3vw, 48px);
+    margin-top: 24px;
+}
+
 .work_scene {
     display: block;
-    width: min(100% - 220px, 880px);
+    flex: 1 1 auto;
+    min-width: 0;
+    max-width: 880px;
     aspect-ratio: 1000 / 420;
     height: auto;
-    margin-top: 24px;
     overflow: visible;
 }
 
@@ -90,56 +98,60 @@
     font-size: 13px;
 }
 
-/* コードを隠しているおおい。右へ縮んでいくと、左から1文字ずつ文字が出てくる
-   （14秒で1回：打ちこむ → 「できた！」 → 消して最初から） */
+/* コードを隠しているおおい。右へ縮んでいくと、左から1文字ずつ文字が出てくる */
 .code_cover {
     fill: var(--bg);
     transform-box: fill-box;
     transform-origin: 100% 50%;
-    animation-duration: 14s;
+    animation-duration: 18s;
     animation-iteration-count: infinite;
     transition: fill 0.4s;
 }
 
 @keyframes code_type_1 {
-    0%, 3.6%   { transform: scaleX(1); animation-timing-function: steps(19, end); }
-    15.0%, 90.0% { transform: scaleX(0); }
-    95.0%, 100% { transform: scaleX(1); }
+    0%, 2.8% { transform: scaleX(1); animation-timing-function: steps(19, end); }
+    11.7%, 92.2% { transform: scaleX(0); }
+    96.1%, 100% { transform: scaleX(1); }
 }
 
 .code_cover_1 { animation-name: code_type_1; }
+
 @keyframes code_type_2 {
-    0%, 17.1%   { transform: scaleX(1); animation-timing-function: steps(21, end); }
-    30.0%, 90.0% { transform: scaleX(0); }
-    95.0%, 100% { transform: scaleX(1); }
+    0%, 13.3% { transform: scaleX(1); animation-timing-function: steps(21, end); }
+    23.3%, 92.2% { transform: scaleX(0); }
+    96.1%, 100% { transform: scaleX(1); }
 }
 
 .code_cover_2 { animation-name: code_type_2; }
+
 @keyframes code_type_3 {
-    0%, 32.1%   { transform: scaleX(1); animation-timing-function: steps(15, end); }
-    42.1%, 90.0% { transform: scaleX(0); }
-    95.0%, 100% { transform: scaleX(1); }
+    0%, 25.0% { transform: scaleX(1); animation-timing-function: steps(15, end); }
+    32.8%, 92.2% { transform: scaleX(0); }
+    96.1%, 100% { transform: scaleX(1); }
 }
 
 .code_cover_3 { animation-name: code_type_3; }
+
 @keyframes code_type_4 {
-    0%, 44.3%   { transform: scaleX(1); animation-timing-function: steps(19, end); }
-    57.1%, 90.0% { transform: scaleX(0); }
-    95.0%, 100% { transform: scaleX(1); }
+    0%, 34.4% { transform: scaleX(1); animation-timing-function: steps(19, end); }
+    44.4%, 92.2% { transform: scaleX(0); }
+    96.1%, 100% { transform: scaleX(1); }
 }
 
 .code_cover_4 { animation-name: code_type_4; }
+
 @keyframes code_type_5 {
-    0%, 59.3%   { transform: scaleX(1); animation-timing-function: steps(3, end); }
-    62.1%, 90.0% { transform: scaleX(0); }
-    95.0%, 100% { transform: scaleX(1); }
+    0%, 46.1% { transform: scaleX(1); animation-timing-function: steps(3, end); }
+    48.3%, 92.2% { transform: scaleX(0); }
+    96.1%, 100% { transform: scaleX(1); }
 }
 
 .code_cover_5 { animation-name: code_type_5; }
+
 @keyframes code_type_6 {
-    0%, 64.3%   { transform: scaleX(1); animation-timing-function: steps(1, end); }
-    66.4%, 90.0% { transform: scaleX(0); }
-    95.0%, 100% { transform: scaleX(1); }
+    0%, 50.0% { transform: scaleX(1); animation-timing-function: steps(1, end); }
+    51.7%, 92.2% { transform: scaleX(0); }
+    96.1%, 100% { transform: scaleX(1); }
 }
 
 .code_cover_6 { animation-name: code_type_6; }
@@ -208,18 +220,17 @@ body.dark .ws_cat {
 .ws_eyes {
     transform-box: fill-box;
     transform-origin: center;
-    animation: ws_eyes 14s infinite;
+    animation: ws_eyes 18s infinite;
 }
 
 @keyframes ws_eyes {
-    0%, 20%, 100%        { transform: scaleY(1); opacity: 1; }
-    21.5%                { transform: scaleY(0.1); opacity: 1; }
-    23%                  { transform: scaleY(1); opacity: 1; }
-    50%                  { transform: scaleY(1); opacity: 1; }
-    51.5%                { transform: scaleY(0.1); opacity: 1; }
-    53%, 68.6% { transform: scaleY(1); opacity: 1; }
-    69.3%, 88.6% { opacity: 0; }
-    89.3%   { opacity: 1; }
+    0%, 19.4%, 100% { transform: scaleY(1); opacity: 1; }
+    20.6% { transform: scaleY(0.1); opacity: 1; }
+    21.7%, 41.7% { transform: scaleY(1); opacity: 1; }
+    42.8% { transform: scaleY(0.1); opacity: 1; }
+    43.9%, 77.2% { transform: scaleY(1); opacity: 1; }
+    77.8%, 91.1% { opacity: 0; }
+    91.7% { opacity: 1; }
 }
 
 .ws_happy {
@@ -228,15 +239,15 @@ body.dark .ws_cat {
     stroke-width: 2.8;
     stroke-linecap: round;
     opacity: 0;
-    animation: ws_happy 14s infinite;
+    animation: ws_happy 18s infinite;
 }
 
 @keyframes ws_happy {
-    0%, 68.6%, 89.3%, 100% { opacity: 0; }
-    69.3%, 88.6% { opacity: 1; }
+    0%, 77.2%, 91.7%, 100% { opacity: 0; }
+    77.8%, 91.1% { opacity: 1; }
 }
 
-/* あせ：がんばっている間だけ、ぽたっ */
+/* あせ：がんばっている間、ぽたっ */
 .ws_sweat {
     fill: #FFFFFF;
     stroke: #111111;
@@ -316,27 +327,27 @@ body.dark .ws_tail_glow {
 }
 
 .ws_paws {
-    animation: paws_banzai 14s infinite;
+    animation: paws_up 18s infinite;
 }
 
-@keyframes paws_banzai {
-    0%, 67.1%, 90.0%, 100% { transform: translateY(0); }
-    70.7%, 87.1% { transform: translateY(-16px); }
+@keyframes paws_up {
+    0%, 76.1%, 92.2%, 100% { transform: translateY(0); }
+    78.9%, 90.0% { transform: translateY(-16px); }
 }
 
-/* 「カタカタ」の文字：ちかちか */
+/* 「カタカタ」の文字：打っている間だけ */
 .ws_tap {
     fill: var(--text);
     font-size: 15px;
     font-weight: 700;
     letter-spacing: 0.1em;
-    animation: ws_tap 14s infinite;
+    animation: ws_tap 18s infinite;
 }
 
 @keyframes ws_tap {
-    0%, 66.4%  { opacity: 0.8; }
-    67.1%, 95.7% { opacity: 0; }
-    96.4%, 100% { opacity: 0.8; }
+    0%, 60.0% { opacity: 0.8; }
+    60.6%, 96.1% { opacity: 0; }
+    96.7%, 100% { opacity: 0.8; }
 }
 
 /* 湯気：ふわっと上へ消える */
@@ -363,13 +374,13 @@ body.dark .ws_tail_glow {
     opacity: 0;
     transform-box: fill-box;
     transform-origin: 30% 100%;
-    animation: ws_done 14s infinite;
+    animation: ws_done 18s infinite;
 }
 
 @keyframes ws_done {
-    0%, 68.6%, 90.0%, 100% { opacity: 0; transform: scale(0.6); }
-    70.7% { opacity: 1; transform: scale(1.08); }
-    72.9%, 88.6% { opacity: 1; transform: scale(1); }
+    0%, 77.2%, 92.2%, 100% { opacity: 0; transform: scale(0.6); }
+    78.9% { opacity: 1; transform: scale(1.08); }
+    80.6%, 91.1% { opacity: 1; transform: scale(1); }
 }
 
 .ws_done_text {
@@ -378,13 +389,158 @@ body.dark .ws_tail_glow {
     font-weight: 800;
 }
 
+/* ---- 右：実行結果（ターミナル）。モニターと同じ白黒の見た目 ---- */
+.terminal {
+    flex: 0 0 340px;
+    align-self: flex-start;
+    margin-top: clamp(16px, 3.9vw, 56px);   /* モニターの上のはしにそろえる */
+    border: 3px solid var(--text);
+    border-radius: 14px;
+    background-color: var(--bg);
+    overflow: hidden;
+    transition: background-color 0.4s, border-color 0.4s;
+}
+
+.terminal_bar {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 10px 14px;
+    border-bottom: 2px solid var(--text);
+}
+
+.terminal_dot {
+    width: 10px;
+    height: 10px;
+    border: 2px solid var(--text);
+    border-radius: 50%;
+}
+
+.terminal_dot.is_filled {
+    background-color: var(--text);
+}
+
+.terminal_title {
+    margin-left: auto;
+    color: var(--text-soft);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+}
+
+.terminal_body {
+    padding: 14px 18px 18px;
+    font-family: Consolas, "Courier New", "Noto Sans JP", monospace;
+    font-size: 15px;
+    line-height: 1.75;
+}
+
+.term_line {
+    margin: 0;
+    white-space: nowrap;
+}
+
+.term_prompt {
+    font-weight: 700;
+}
+
+/* コマンドを1文字ずつ打つ（幅を0から少しずつ広げる） */
+.term_cmd {
+    display: inline-block;
+    vertical-align: bottom;
+    overflow: hidden;
+    width: 0;
+    animation: term_cmd 18s infinite;
+}
+
+@keyframes term_cmd {
+    0%, 54.4% { width: 0; animation-timing-function: steps(13, end); }
+    60.0%, 92.2% { width: 13ch; }
+    93.9%, 100% { width: 0; }
+}
+
+/* ターミナルのカーソル（点滅） */
+.term_cursor {
+    display: inline-block;
+    width: 0.6em;
+    height: 2px;
+    margin-left: 2px;
+    background-color: var(--text);
+    vertical-align: baseline;
+    animation: cursor_blink 1s steps(1) infinite;
+}
+
+/* 結果の行：順番にふわっと出てくる（場所はいつも空けておくので、ガタつかない） */
+.term_out {
+    opacity: 0;
+    animation-duration: 18s;
+    animation-iteration-count: infinite;
+}
+
+@keyframes term_out_1 {
+    0%, 62.8% { opacity: 0; transform: translateY(4px); }
+    63.9%, 92.2% { opacity: 1; transform: none; }
+    93.9%, 100% { opacity: 0; }
+}
+
+.term_out_1 { animation-name: term_out_1; }
+
+@keyframes term_out_2 {
+    0%, 66.1% { opacity: 0; transform: translateY(4px); }
+    67.2%, 92.2% { opacity: 1; transform: none; }
+    93.9%, 100% { opacity: 0; }
+}
+
+.term_out_2 { animation-name: term_out_2; }
+
+@keyframes term_out_3 {
+    0%, 68.3% { opacity: 0; transform: translateY(4px); }
+    69.4%, 92.2% { opacity: 1; transform: none; }
+    93.9%, 100% { opacity: 0; }
+}
+
+.term_out_3 { animation-name: term_out_3; }
+
+@keyframes term_out_4 {
+    0%, 70.6% { opacity: 0; transform: translateY(4px); }
+    71.7%, 92.2% { opacity: 1; transform: none; }
+    93.9%, 100% { opacity: 0; }
+}
+
+.term_out_4 { animation-name: term_out_4; }
+
+@keyframes term_out_5 {
+    0%, 72.8% { opacity: 0; transform: translateY(4px); }
+    73.9%, 92.2% { opacity: 1; transform: none; }
+    93.9%, 100% { opacity: 0; }
+}
+
+.term_out_5 { animation-name: term_out_5; }
+
+@keyframes term_out_6 {
+    0%, 76.1% { opacity: 0; transform: translateY(4px); }
+    77.2%, 92.2% { opacity: 1; transform: none; }
+    93.9%, 100% { opacity: 0; }
+}
+
+.term_out_6 { animation-name: term_out_6; }
+
+.term_ok {
+    font-weight: 700;
+}
+
+.term_strong {
+    margin-top: 4px;
+    font-weight: 700;
+}
+
 .hero_bottom {
     position: relative;              /* のぞいている猫の位置の基準 */
     display: grid;
     grid-template-columns: 1fr auto;   /* 左：説明文、右：ボタン */
     align-items: end;
     gap: 40px;
-    margin-top: 0;                   /* 風景の地面のすぐ下が線になるように */
+    margin-top: 0;                   /* イラストの机のすぐ下が線になるように */
     padding-top: 32px;
     border-top: 1px solid var(--border);
 }
@@ -460,28 +616,6 @@ body.dark .ws_tail_glow {
 @keyframes scroll_move {
     0%   { transform: translateX(-100%); }
     100% { transform: translateX(100%); }
-}
-
-/* 線の上の足あとは5つまで（イラストにかからないように） */
-.hero_paws .paw:nth-child(n+6) {
-    display: none;
-}
-
-/* ---------- 黒猫が座る場所（線の右側。猫は neko.js が座らせる） ---------- */
-.cat_perch {
-    position: absolute;
-    top: 0;                  /* 線の高さ */
-    right: 4%;
-    width: 200px;
-    height: 1px;
-    pointer-events: none;
-}
-
-/* ---------- 猫のところまで続く足あと ---------- */
-.hero_paws {
-    position: absolute;
-    right: calc(4% + 172px);   /* 座っている猫のすぐ左で終わる */
-    bottom: calc(100% + 12px);
 }
 
 /* ---------- 学んだこと（カード） ---------- */
@@ -732,6 +866,14 @@ body.dark .ws_tail_glow {
 
 /* ---------- タブレット（769px〜1100px） ---------- */
 @media (max-width: 1100px) {
+    .terminal {
+        flex-basis: 280px;
+    }
+
+    .terminal_body {
+        font-size: 13px;
+    }
+
     .cards {
         grid-template-columns: repeat(2, 1fr);
     }
@@ -795,52 +937,38 @@ body.dark .ws_tail_glow {
         display: none;    /* スマホでは隠す */
     }
 
-    /* スマホ：イラストを横いっぱいにして、まんなか（猫とモニター）を見せる */
-    .work_scene {
-        width: 100%;
-        aspect-ratio: auto;
-        height: 200px;
+    /* スマホ：イラストと実行結果を縦に並べる */
+    .hero_stage {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 14px;
         margin-top: 16px;
     }
 
-    /* スマホでは、イラストに猫がいるので、線の上に座る猫と足あとは出さない */
-    .cat_perch .neko-stage-local,
-    .hero_paws {
-        display: none;
+    /* イラストは横いっぱいにして、まんなか（猫とモニター）を見せる */
+    .work_scene {
+        width: 100%;
+        max-width: none;
+        aspect-ratio: auto;
+        height: 200px;
+    }
+
+    .terminal {
+        flex: none;
+        align-self: stretch;   /* 横いっぱいに */
+        margin-top: 0;
+    }
+
+    .terminal_body {
+        font-size: 13px;
+        padding: 10px 14px 14px;
     }
 
     .hero_bottom {
         grid-template-columns: 1fr;   /* 縦に並べる */
         gap: 0;
-        margin-top: 0;                /* 風景の地面のすぐ下が線 */
+        margin-top: 0;                /* イラストの机のすぐ下が線 */
         padding-top: 24px;
-    }
-
-    .cat_perch {
-        right: 0;
-        width: 120px;
-    }
-
-    /* スマホでは座っている猫を少し小さく */
-    .neko-stage .edge-friend.size-boss {
-        width: 92px;
-        height: 96px;
-    }
-
-    /* スマホでは足あとを小さく、数も少なく */
-    .hero_paws {
-        right: 112px;
-        bottom: calc(100% + 8px);
-        gap: 8px;
-    }
-
-    .hero_paws .paw {
-        width: 13px;
-        height: 13px;
-    }
-
-    .hero_paws .paw:nth-child(n+6) {
-        display: none;
     }
 
     .hero_side {

@@ -44,120 +44,125 @@
                 <!-- ページの見出し（画面には出さず、読み上げソフトや検索エンジン向けに残す） -->
                 <h1 class="visually_hidden">miffy の学習ノート</h1>
 
-                <!-- がんばってプログラムを書いている黒猫（白黒のイラスト） -->
-                <svg class="work_scene hero_anim" style="--delay: 0.25s" viewBox="0 0 1000 420" preserveAspectRatio="xMidYMax slice" role="img" aria-label="はちまきを巻いた黒猫が、パソコンでプログラムを書いているイラスト">
-                    <defs>
-                        <!-- はちまきを、猫の頭の形の中だけに描くための型 -->
-                        <clipPath id="work_cat_clip"><path d="M55 29 C78 29 91 47 93 68 C95 88 95 104 90 114 C84 124 70 128 55 128 C40 128 26 124 20 114 C15 104 15 88 17 68 C19 47 32 29 55 29 Z"></path></clipPath>
-                    </defs>
+                <!-- 左：プログラムを書く黒猫のイラスト／右：実行結果（スマホでは縦に並ぶ） -->
+                <div class="hero_stage">
+                    <!-- がんばってプログラムを書いている黒猫（白黒のイラスト） -->
+                    <svg class="work_scene hero_anim" style="--delay: 0.25s" viewBox="0 0 1000 420" preserveAspectRatio="xMidYMax slice" role="img" aria-label="はちまきを巻いた黒猫が、パソコンでプログラムを書いているイラスト">
+                        <defs>
+                            <!-- はちまきを、猫の頭の形の中だけに描くための型 -->
+                            <clipPath id="work_cat_clip"><path d="M55 29 C78 29 91 47 93 68 C95 88 95 104 90 114 C84 124 70 128 55 128 C40 128 26 124 20 114 C15 104 15 88 17 68 C19 47 32 29 55 29 Z"></path></clipPath>
+                        </defs>
 
-                    <!-- 本の山 -->
-                    <g class="ws_line ws_paper">
-                        <rect x="40" y="316" width="72" height="24" rx="3"></rect>
-                        <rect x="48" y="294" width="62" height="22" rx="3"></rect>
-                        <rect x="36" y="276" width="80" height="18" rx="3"></rect>
-                    </g>
-                    <path class="ws_thin" d="M54 328 h40 M60 305 h34 M50 285 h50"></path>
-
-                    <!-- モニター -->
-                    <rect class="ws_line ws_paper" x="130" y="64" width="360" height="236" rx="14"></rect>
-                    <path class="ws_thin" d="M130 100 H490"></path>
-                    <circle class="ws_thin" cx="154" cy="82" r="5"></circle>
-                    <circle class="ws_thin" cx="172" cy="82" r="5"></circle>
-                    <circle class="ws_ink" cx="190" cy="82" r="5"></circle>
-                    <text class="code_file" x="470" y="87" text-anchor="end">study.js</text>
-                    <rect class="ws_ink" x="296" y="300" width="28" height="26"></rect>
-                    <rect class="ws_ink" x="250" y="326" width="120" height="14" rx="4"></rect>
-
-                    <!-- 画面のコード（1行ずつ打ちこまれていく） -->
-                    <g class="code_lines">
-                            <text class="code_text" x="152" y="134" xml:space="preserve">function study() {</text>
-                            <text class="code_text" x="152" y="161" xml:space="preserve">  const cat = 'miffy';</text>
-                            <text class="code_text" x="152" y="188" xml:space="preserve">  while (true) {</text>
-                            <text class="code_text" x="152" y="215" xml:space="preserve">    code(); // がんばる</text>
-                            <text class="code_text" x="152" y="242" xml:space="preserve">  }</text>
-                            <text class="code_text" x="152" y="269" xml:space="preserve">}</text>
-                            <rect class="code_cover code_cover_1" x="148" y="115" width="330" height="25"></rect>
-                            <rect class="code_cover code_cover_2" x="148" y="142" width="330" height="25"></rect>
-                            <rect class="code_cover code_cover_3" x="148" y="169" width="330" height="25"></rect>
-                            <rect class="code_cover code_cover_4" x="148" y="196" width="330" height="25"></rect>
-                            <rect class="code_cover code_cover_5" x="148" y="223" width="330" height="25"></rect>
-                            <rect class="code_cover code_cover_6" x="148" y="250" width="330" height="25"></rect>
-                            <rect class="code_cursor" x="152" y="277" width="12" height="3"></rect>
-                    </g>
-
-                    <!-- しっぽ（机のうしろからゆらゆら） -->
-                    <g class="ws_tail">
-                        <path class="ws_tail_glow" d="M750 352 C 796 344 806 300 788 272"></path>
-                        <path class="ws_tail_line" d="M750 352 C 796 344 806 300 788 272"></path>
-                    </g>
-
-                    <!-- 黒猫（ねこフレンズと同じ形） -->
-                    <g class="work_cat" transform="translate(528 100) scale(2.4)">
-                        <path class="ws_cat" d="M22 60 Q25 38 29 25 Q31 17 37 20 L53 34 Z"></path>
-                        <path class="ws_cat" d="M88 60 Q85 38 81 25 Q79 17 73 20 L57 34 Z"></path>
-                        <path class="ws_cat" d="M55 29 C78 29 91 47 93 68 C95 88 95 104 90 114 C84 124 70 128 55 128 C40 128 26 124 20 114 C15 104 15 88 17 68 C19 47 32 29 55 29 Z"></path>
-                        <!-- はちまき -->
-                        <path class="ws_band" clip-path="url(#work_cat_clip)" d="M10 46 Q55 32 100 46"></path>
-                        <g class="ws_ribbon">
-                            <path class="ws_ribbon_edge" d="M90 44 q7 -6 13 -3 M90 47 q8 1 12 7"></path>
-                            <path class="ws_ribbon_fill" d="M90 44 q7 -6 13 -3 M90 47 q8 1 12 7"></path>
+                        <!-- 本の山 -->
+                        <g class="ws_line ws_paper">
+                            <rect x="40" y="316" width="72" height="24" rx="3"></rect>
+                            <rect x="48" y="294" width="62" height="22" rx="3"></rect>
+                            <rect x="36" y="276" width="80" height="18" rx="3"></rect>
                         </g>
-                        <!-- 目（画面のほうを見ている）と、できたときの ^ ^ の目 -->
-                        <g class="ws_eyes">
-                            <circle class="ws_eye" cx="40" cy="58" r="6.2"></circle>
-                            <circle class="ws_eye" cx="64" cy="58" r="6.2"></circle>
+                        <path class="ws_thin" d="M54 328 h40 M60 305 h34 M50 285 h50"></path>
+
+                        <!-- モニター -->
+                        <rect class="ws_line ws_paper" x="130" y="64" width="360" height="236" rx="14"></rect>
+                        <path class="ws_thin" d="M130 100 H490"></path>
+                        <circle class="ws_thin" cx="154" cy="82" r="5"></circle>
+                        <circle class="ws_thin" cx="172" cy="82" r="5"></circle>
+                        <circle class="ws_ink" cx="190" cy="82" r="5"></circle>
+                        <text class="code_file" x="470" y="87" text-anchor="end">study.js</text>
+                        <rect class="ws_ink" x="296" y="300" width="28" height="26"></rect>
+                        <rect class="ws_ink" x="250" y="326" width="120" height="14" rx="4"></rect>
+
+                        <!-- 画面のコード（1行ずつ打ちこまれていく） -->
+                        <g class="code_lines">
+                                <text class="code_text" x="152" y="134" xml:space="preserve">function study() {</text>
+                                <text class="code_text" x="152" y="161" xml:space="preserve">  const cat = 'miffy';</text>
+                                <text class="code_text" x="152" y="188" xml:space="preserve">  while (true) {</text>
+                                <text class="code_text" x="152" y="215" xml:space="preserve">    code(); // がんばる</text>
+                                <text class="code_text" x="152" y="242" xml:space="preserve">  }</text>
+                                <text class="code_text" x="152" y="269" xml:space="preserve">}</text>
+                                <rect class="code_cover code_cover_1" x="148" y="115" width="330" height="25"></rect>
+                                <rect class="code_cover code_cover_2" x="148" y="142" width="330" height="25"></rect>
+                                <rect class="code_cover code_cover_3" x="148" y="169" width="330" height="25"></rect>
+                                <rect class="code_cover code_cover_4" x="148" y="196" width="330" height="25"></rect>
+                                <rect class="code_cover code_cover_5" x="148" y="223" width="330" height="25"></rect>
+                                <rect class="code_cover code_cover_6" x="148" y="250" width="330" height="25"></rect>
+                                <rect class="code_cursor" x="152" y="277" width="12" height="3"></rect>
                         </g>
-                        <path class="ws_happy" d="M34 60 Q40 52 46 60 M58 60 Q64 52 70 60"></path>
-                        <!-- あせ -->
-                        <path class="ws_sweat" d="M12 50 q4 6 0 10 q-4 -4 0 -10 Z"></path>
-                    </g>
 
-                    <!-- 机 -->
-                    <rect class="ws_paper" x="20" y="340" width="860" height="80"></rect>
-                    <path class="ws_line" d="M20 340 H880 M50 344 V420 M850 344 V420"></path>
+                        <!-- しっぽ（机のうしろからゆらゆら） -->
+                        <g class="ws_tail">
+                            <path class="ws_tail_glow" d="M750 352 C 796 344 806 300 788 272"></path>
+                            <path class="ws_tail_line" d="M750 352 C 796 344 806 300 788 272"></path>
+                        </g>
 
-                    <!-- キーボード -->
-                    <rect class="ws_line ws_paper" x="566" y="322" width="190" height="18" rx="4"></rect>
-                    <path class="ws_thin ws_keys" d="M578 331 H744"></path>
+                        <!-- 黒猫（ねこフレンズと同じ形） -->
+                        <g class="work_cat" transform="translate(528 100) scale(2.4)">
+                            <path class="ws_cat" d="M22 60 Q25 38 29 25 Q31 17 37 20 L53 34 Z"></path>
+                            <path class="ws_cat" d="M88 60 Q85 38 81 25 Q79 17 73 20 L57 34 Z"></path>
+                            <path class="ws_cat" d="M55 29 C78 29 91 47 93 68 C95 88 95 104 90 114 C84 124 70 128 55 128 C40 128 26 124 20 114 C15 104 15 88 17 68 C19 47 32 29 55 29 Z"></path>
+                            <!-- はちまき -->
+                            <path class="ws_band" clip-path="url(#work_cat_clip)" d="M10 46 Q55 32 100 46"></path>
+                            <g class="ws_ribbon">
+                                <path class="ws_ribbon_edge" d="M90 44 q7 -6 13 -3 M90 47 q8 1 12 7"></path>
+                                <path class="ws_ribbon_fill" d="M90 44 q7 -6 13 -3 M90 47 q8 1 12 7"></path>
+                            </g>
+                            <!-- 目（画面のほうを見ている）と、できたときの ^ ^ の目 -->
+                            <g class="ws_eyes">
+                                <circle class="ws_eye" cx="40" cy="58" r="6.2"></circle>
+                                <circle class="ws_eye" cx="64" cy="58" r="6.2"></circle>
+                            </g>
+                            <path class="ws_happy" d="M34 60 Q40 52 46 60 M58 60 Q64 52 70 60"></path>
+                            <!-- あせ -->
+                            <path class="ws_sweat" d="M12 50 q4 6 0 10 q-4 -4 0 -10 Z"></path>
+                        </g>
 
-                    <!-- 前足（上からのびて、キーボードをカタカタ。できたら手をあげる） -->
-                    <g class="ws_paws">
-                        <g class="ws_paw ws_paw_l"><path class="ws_arm" d="M598 278 L598 318 Q598 330 612 330 Q626 330 626 318 L626 278 Z"></path><path class="ws_arm_line" d="M598 296 L598 318 Q598 330 612 330 Q626 330 626 318 L626 296"></path><path class="ws_toes" d="M606 323 v4 M612 324 v4 M618 323 v4"></path></g>
-                        <g class="ws_paw ws_paw_r"><path class="ws_arm" d="M694 278 L694 318 Q694 330 708 330 Q722 330 722 318 L722 278 Z"></path><path class="ws_arm_line" d="M694 296 L694 318 Q694 330 708 330 Q722 330 722 318 L722 296"></path><path class="ws_toes" d="M702 323 v4 M708 324 v4 M714 323 v4"></path></g>
-                    </g>
-                    <text class="ws_tap" x="660" y="374" text-anchor="middle">カタカタ</text>
+                        <!-- 机 -->
+                        <rect class="ws_paper" x="20" y="340" width="860" height="80"></rect>
+                        <path class="ws_line" d="M20 340 H880 M50 344 V420 M850 344 V420"></path>
 
-                    <!-- マグカップと湯気 -->
-                    <path class="ws_line ws_paper" d="M818 296 h46 v32 a12 12 0 0 1 -12 12 h-22 a12 12 0 0 1 -12 -12 z"></path>
-                    <path class="ws_line" d="M864 305 a10 10 0 0 1 0 20"></path>
-                    <path class="ws_steam" d="M831 286 q-7 -10 0 -20 q7 -10 0 -20"></path>
-                    <path class="ws_steam ws_steam_2" d="M850 286 q-7 -10 0 -20 q7 -10 0 -20"></path>
+                        <!-- キーボード -->
+                        <rect class="ws_line ws_paper" x="566" y="322" width="190" height="18" rx="4"></rect>
+                        <path class="ws_thin ws_keys" d="M578 331 H744"></path>
 
-                    <!-- できた！ のふきだし -->
-                    <g class="ws_done">
-                        <path class="ws_line ws_paper" d="M806 118 h112 a14 14 0 0 1 14 14 v20 a14 14 0 0 1 -14 14 h-82 l-22 16 l4 -16 h-12 a14 14 0 0 1 -14 -14 v-20 a14 14 0 0 1 14 -14 z"></path>
-                        <text class="ws_done_text" x="862" y="150" text-anchor="middle">できた！</text>
-                    </g>
-                </svg>
+                        <!-- 前足（上からのびて、キーボードをカタカタ。できたら手をあげる） -->
+                        <g class="ws_paws">
+                            <g class="ws_paw ws_paw_l"><path class="ws_arm" d="M598 278 L598 318 Q598 330 612 330 Q626 330 626 318 L626 278 Z"></path><path class="ws_arm_line" d="M598 296 L598 318 Q598 330 612 330 Q626 330 626 318 L626 296"></path><path class="ws_toes" d="M606 323 v4 M612 324 v4 M618 323 v4"></path></g>
+                            <g class="ws_paw ws_paw_r"><path class="ws_arm" d="M694 278 L694 318 Q694 330 708 330 Q722 330 722 318 L722 278 Z"></path><path class="ws_arm_line" d="M694 296 L694 318 Q694 330 708 330 Q722 330 722 318 L722 296"></path><path class="ws_toes" d="M702 323 v4 M708 324 v4 M714 323 v4"></path></g>
+                        </g>
+                        <text class="ws_tap" x="660" y="374" text-anchor="middle">カタカタ</text>
+
+                        <!-- マグカップと湯気 -->
+                        <path class="ws_line ws_paper" d="M818 296 h46 v32 a12 12 0 0 1 -12 12 h-22 a12 12 0 0 1 -12 -12 z"></path>
+                        <path class="ws_line" d="M864 305 a10 10 0 0 1 0 20"></path>
+                        <path class="ws_steam" d="M831 286 q-7 -10 0 -20 q7 -10 0 -20"></path>
+                        <path class="ws_steam ws_steam_2" d="M850 286 q-7 -10 0 -20 q7 -10 0 -20"></path>
+
+                        <!-- できた！ のふきだし -->
+                        <g class="ws_done">
+                            <path class="ws_line ws_paper" d="M752 112 h96 a14 14 0 0 1 14 14 v20 a14 14 0 0 1 -14 14 h-66 l-22 16 l4 -16 h-12 a14 14 0 0 1 -14 -14 v-20 a14 14 0 0 1 14 -14 z"></path>
+                            <text class="ws_done_text" x="800" y="144" text-anchor="middle">できた！</text>
+                        </g>
+                    </svg>
+
+                    <!-- 右側：実行結果（ターミナル）。猫がコードを書き終わると実行される -->
+                    <div class="terminal hero_anim" style="--delay: 0.4s" role="img" aria-label="プログラムの実行結果：今日もがんばった！">
+                        <div class="terminal_bar" aria-hidden="true">
+                            <span class="terminal_dot"></span><span class="terminal_dot"></span><span class="terminal_dot is_filled"></span>
+                            <span class="terminal_title">実行結果</span>
+                        </div>
+                        <div class="terminal_body" aria-hidden="true">
+                            <p class="term_line"><span class="term_prompt">$</span> <span class="term_cmd">node study.js</span><span class="term_cursor"></span></p>
+                            <p class="term_line term_out term_out_1">miffy がコードを書いています…</p>
+                            <p class="term_line term_out term_out_2"><span class="term_ok">✓</span> HTML</p>
+                            <p class="term_line term_out term_out_3"><span class="term_ok">✓</span> CSS</p>
+                            <p class="term_line term_out term_out_4"><span class="term_ok">✓</span> JavaScript</p>
+                            <p class="term_line term_out term_out_5"><span class="term_ok">✓</span> Git</p>
+                            <p class="term_line term_out term_out_6 term_strong">今日もがんばった！</p>
+                        </div>
+                    </div>
+                </div>
 
                 <!-- 下の段：左に説明文、右にボタン（スマホでは縦に並ぶ） -->
                 <div class="hero_bottom hero_anim" style="--delay: 0.5s">
-                    <!-- 猫が座る場所まで続く肉球の足あと（--i の数字の順番に、1つずつ足あとがつく） -->
-                    <div class="paw_trail hero_paws" aria-hidden="true">
-                        <svg class="paw" style="--i: 0" viewBox="0 0 24 24"><ellipse cx="12" cy="15.5" rx="5" ry="4.3"/><ellipse cx="5.6" cy="9.6" rx="2.1" ry="2.6"/><ellipse cx="9.6" cy="5.6" rx="2.1" ry="2.6"/><ellipse cx="14.4" cy="5.6" rx="2.1" ry="2.6"/><ellipse cx="18.4" cy="9.6" rx="2.1" ry="2.6"/></svg>
-                        <svg class="paw" style="--i: 1" viewBox="0 0 24 24"><ellipse cx="12" cy="15.5" rx="5" ry="4.3"/><ellipse cx="5.6" cy="9.6" rx="2.1" ry="2.6"/><ellipse cx="9.6" cy="5.6" rx="2.1" ry="2.6"/><ellipse cx="14.4" cy="5.6" rx="2.1" ry="2.6"/><ellipse cx="18.4" cy="9.6" rx="2.1" ry="2.6"/></svg>
-                        <svg class="paw" style="--i: 2" viewBox="0 0 24 24"><ellipse cx="12" cy="15.5" rx="5" ry="4.3"/><ellipse cx="5.6" cy="9.6" rx="2.1" ry="2.6"/><ellipse cx="9.6" cy="5.6" rx="2.1" ry="2.6"/><ellipse cx="14.4" cy="5.6" rx="2.1" ry="2.6"/><ellipse cx="18.4" cy="9.6" rx="2.1" ry="2.6"/></svg>
-                        <svg class="paw" style="--i: 3" viewBox="0 0 24 24"><ellipse cx="12" cy="15.5" rx="5" ry="4.3"/><ellipse cx="5.6" cy="9.6" rx="2.1" ry="2.6"/><ellipse cx="9.6" cy="5.6" rx="2.1" ry="2.6"/><ellipse cx="14.4" cy="5.6" rx="2.1" ry="2.6"/><ellipse cx="18.4" cy="9.6" rx="2.1" ry="2.6"/></svg>
-                        <svg class="paw" style="--i: 4" viewBox="0 0 24 24"><ellipse cx="12" cy="15.5" rx="5" ry="4.3"/><ellipse cx="5.6" cy="9.6" rx="2.1" ry="2.6"/><ellipse cx="9.6" cy="5.6" rx="2.1" ry="2.6"/><ellipse cx="14.4" cy="5.6" rx="2.1" ry="2.6"/><ellipse cx="18.4" cy="9.6" rx="2.1" ry="2.6"/></svg>
-                        <svg class="paw" style="--i: 5" viewBox="0 0 24 24"><ellipse cx="12" cy="15.5" rx="5" ry="4.3"/><ellipse cx="5.6" cy="9.6" rx="2.1" ry="2.6"/><ellipse cx="9.6" cy="5.6" rx="2.1" ry="2.6"/><ellipse cx="14.4" cy="5.6" rx="2.1" ry="2.6"/><ellipse cx="18.4" cy="9.6" rx="2.1" ry="2.6"/></svg>
-                        <svg class="paw" style="--i: 6" viewBox="0 0 24 24"><ellipse cx="12" cy="15.5" rx="5" ry="4.3"/><ellipse cx="5.6" cy="9.6" rx="2.1" ry="2.6"/><ellipse cx="9.6" cy="5.6" rx="2.1" ry="2.6"/><ellipse cx="14.4" cy="5.6" rx="2.1" ry="2.6"/><ellipse cx="18.4" cy="9.6" rx="2.1" ry="2.6"/></svg>
-                        <svg class="paw" style="--i: 7" viewBox="0 0 24 24"><ellipse cx="12" cy="15.5" rx="5" ry="4.3"/><ellipse cx="5.6" cy="9.6" rx="2.1" ry="2.6"/><ellipse cx="9.6" cy="5.6" rx="2.1" ry="2.6"/><ellipse cx="14.4" cy="5.6" rx="2.1" ry="2.6"/><ellipse cx="18.4" cy="9.6" rx="2.1" ry="2.6"/></svg>
-                    </div>
-
-                    <!-- 黒猫（ねこフレンズの大きい猫）が座る場所。neko.js がここに猫を座らせる -->
-                    <div class="cat_perch" aria-hidden="true"></div>
-
                     <p class="hero_text">
                         フルスタックエンジニアを目指して勉強中の miffy です。<br>
                         学んだことと、これまで作ってきたものを記録しています。

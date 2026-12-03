@@ -18,6 +18,11 @@ function setupPageTransition() {
       return;
     }
 
+    // ほかの処理がすでに止めたクリック（目次でのページ内スクロールなど）は、何もしない
+    if (event.defaultPrevented) {
+      return;
+    }
+
     // アニメーションしないリンク：新しいタブで開く・ページ内の移動（#〜）・ほかのサイト・
     // Ctrl や Shift を押しながらのクリック
     const href = link.getAttribute('href');

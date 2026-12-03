@@ -1,28 +1,81 @@
 // =========================================================
-// 目次（PCのときだけ表示）
+// サイト全体の目次（PCのときだけ表示）
 //  ・スクロールした位置を調べて、いま読んでいる項目に印（肉球）をつける
-//  ・項目を押したときの移動は、HTML のリンク（href="#roadmap" など）と
-//    CSS の scroll-behavior: smooth がやってくれる
+//  ・このページの項目を押したら、その場所までなめらかにスクロールする
+//  ・別のページの項目を押したら、そのページへ移動する（ふつうのリンク）
+//  ※ 目次の中身は parts/toc.html。読み込んだあとに include.js が setupToc() を呼ぶ
 // =========================================================
+
+// 「/system1/」と「/system1/index.html」を同じページとして扱うため、最後の index.html を取る
+function pagePath(url) {
+  return url.pathname.replace(/index\.html$/, '');
+}
 
 function setupToc() {
   const toc = document.querySelector('.toc');
   if (toc === null) {
-    return;   // 目次がないページでは何もしない
+    return;
   }
 
-  const links = Array.from(toc.querySelectorAll('.toc_link'));
-  const subLinks = Array.from(toc.querySelectorAll('.toc_sub_link'));
   const paw = toc.querySelector('.toc_paw');
   const bar = toc.querySelector('.toc_progress_bar');
+  const here = pagePath(location);
 
-  // リンクの href（#roadmap など）から、移動先の場所を見つけておく
-  const sections = links.map(function (link) {
-    return document.querySelector(link.getAttribute('href'));
+  // このページの項目だけを集める（移動先の場所もいっしょに）
+  const links = [];
+  const targets = [];
+  toc.querySelectorAll('.toc_link').forEach(function (link) {
+    if (pagePath(link) !== here) {
+      return;   // 別のページの項目
+    }
+    const target = document.getElementById(link.hash.slice(1));
+    if (target !== null) {
+      links.push(link);
+      targets.push(target);
+    }
   });
-  const cards = subLinks.map(function (link) {
-    return document.querySelector(link.getAttribute('href'));
+
+  // 見ていないページのまとまりを、少しうすくする
+  toc.querySelectorAll('.toc_page').forEach(function (page) {
+    const pageLink = page.querySelector('.toc_page_link');
+    if (pagePath(pageLink) !== here) {
+      page.classList.add('is_other');
+    }
   });
+
+  // 押した項目の番号（-1 は「なし」）
+  // ページの終わり近くの項目は、そこまでスクロールしきれないことがあるので、
+  // 自分でスクロールするまでは、押した項目に印をつけておく
+  let pinned = -1;
+
+  // 別のページから #skills などつきで来たときも、その項目に印をつける
+  links.forEach(function (link, i) {
+    if (link.hash === location.hash) {
+      pinned = i;
+    }
+  });
+
+  // このページの項目を押したとき：ページを読み直さずに、その場所までスクロール
+  links.forEach(function (link, i) {
+    link.addEventListener('click', function (event) {
+      event.preventDefault();
+      pinned = i;
+      targets[i].scrollIntoView({ block: 'start' });   // なめらかさは CSS の scroll-behavior: smooth
+      history.replaceState(null, '', link.hash);        // アドレスの最後を #roadmap などにする
+      requestUpdate();
+    });
+  });
+
+  // マウスホイール・指・キーボードで自分でスクロールしはじめたら、押した項目の印をやめる
+  function unpin() {
+    if (pinned !== -1) {
+      pinned = -1;
+      requestUpdate();
+    }
+  }
+  window.addEventListener('wheel', unpin, { passive: true });
+  window.addEventListener('touchstart', unpin, { passive: true });
+  window.addEventListener('keydown', unpin);
 
   let lastIndex = -1;      // 前に印をつけていた項目の番号
   let waiting = false;     // 次の描画まで待っているかどうか
@@ -31,7 +84,7 @@ function setupToc() {
     waiting = false;
 
     // 目次が表示されていない（スマホ・タブレット）ときは何もしない
-    if (toc.offsetParent === null) {
+    if (toc.offsetParent === null || links.length === 0) {
       return;
     }
 
@@ -40,23 +93,23 @@ function setupToc() {
 
     // ページの終わりが近づいたら、線を下へずらしていく
     // （短いページでも、最後のほうの項目までちゃんと印がつくように）
-    const rest = document.documentElement.scrollHeight - window.innerHeight - window.scrollY;   // 残りのスクロール量
+    const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+    const rest = maxScroll - window.scrollY;   // 残りのスクロール量
     const near = window.innerHeight * 0.5;
     if (rest < near) {
       line = line + (window.innerHeight - line) * (1 - rest / near);
     }
-    const atBottom = rest <= 2;
 
     // 1. いま読んでいる項目：頭が「読んでいる線」より上に来ている、いちばん下の項目
-    let current = -1;
-    sections.forEach(function (section, i) {
-      if (section.getBoundingClientRect().top <= line) {
+    let current = 0;
+    targets.forEach(function (target, i) {
+      if (target.getBoundingClientRect().top <= line) {
         current = i;
       }
     });
-    // ページのいちばん下まで来たら、最後の項目にする
-    if (atBottom) {
-      current = sections.length - 1;
+
+    if (pinned !== -1) {
+      current = pinned;
     }
 
     links.forEach(function (link, i) {
@@ -70,36 +123,22 @@ function setupToc() {
     });
 
     // 2. 肉球の印を、いまの項目の横まで動かす
-    if (current >= 0) {
-      const link = links[current];
-      const y = link.offsetTop + link.offsetHeight / 2 - paw.getBoundingClientRect().height / 2;
-      paw.style.setProperty('--paw-y', y + 'px');
+    const activeLink = links[current];
+    const y = activeLink.offsetTop + activeLink.offsetHeight / 2 - paw.getBoundingClientRect().height / 2;
+    paw.style.setProperty('--paw-y', y + 'px');
 
-      // 上の項目に戻ったときは、肉球を上向きにする
-      if (lastIndex !== -1 && current !== lastIndex) {
-        paw.classList.toggle('is_up', current < lastIndex);
-      }
-      toc.classList.add('has_active');
-    } else {
-      toc.classList.remove('has_active');
+    // 上の項目に戻ったときは、肉球を上向きにする
+    if (lastIndex !== -1 && current !== lastIndex) {
+      paw.classList.toggle('is_up', current < lastIndex);
     }
     lastIndex = current;
+    toc.classList.add('has_active');
 
-    // 3. 小さい項目（学んだことのカード）：画面に見えているものを濃くする
-    subLinks.forEach(function (link, i) {
-      const rect = cards[i].getBoundingClientRect();
-      const visible = rect.top < window.innerHeight * 0.8 && rect.bottom > window.innerHeight * 0.3;
-      link.classList.toggle('is_visible', visible);
-    });
-
-    // 4. 読んだ割合のバー（最初の項目の頭 〜 最後の項目のおわり）
-    const start = sections[0].getBoundingClientRect().top;
-    const end = sections[sections.length - 1].getBoundingClientRect().bottom;
-    let progress = (line - start) / (end - start);
-    if (atBottom) {
-      progress = 1;
+    // 3. 読んだ割合のバー（ページ全体のうち、どこまでスクロールしたか）
+    let progress = 1;
+    if (maxScroll > 0) {
+      progress = Math.min(Math.max(window.scrollY / maxScroll, 0), 1);   // 0〜1 の間におさめる
     }
-    progress = Math.min(Math.max(progress, 0), 1);   // 0〜1 の間におさめる
     bar.style.transform = 'scaleX(' + progress + ')';
   }
 
@@ -117,5 +156,3 @@ function setupToc() {
   window.addEventListener('load', requestUpdate);   // 文字や画像を読み込み終わると位置が変わるので、もう一度
   update();
 }
-
-setupToc();

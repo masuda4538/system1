@@ -11,7 +11,7 @@ function setupNeko() {
   const isPhone = window.matchMedia('(max-width: 768px)').matches;
 
   NekoFriends.start({
-    avoid: 'header, .to_top',        // ヘッダーと「上に戻る」ボタンには猫を出さない
+    avoid: 'header, .to_top, .site_toc',        // ヘッダー・「上に戻る」ボタン・目次には猫を出さない
     count: isPhone ? 3 : 6,          // 端から顔を出す猫の数（スマホは少なめ）
     yarn: false                      // 毛玉（てまり）は出さない
     // sky（夜空）は false にしない：false にすると黒モードで流れ星の所がエラーになるため。

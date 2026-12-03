@@ -19,7 +19,7 @@ main [id] {
     /* ---------- 左に目次、右に中身 ---------- */
     .with_toc {
         display: grid;
-        grid-template-columns: 200px minmax(0, 1fr);
+        grid-template-columns: var(--side-column) minmax(0, 1fr);
         column-gap: clamp(40px, 4vw, 64px);
         width: min(var(--max-width), 100% - var(--gutter) * 2);   /* ヘッダーと同じ幅にそろえる */
         margin-inline: auto;
@@ -69,7 +69,7 @@ main [id] {
         position: sticky;
         top: var(--header-height);
         max-height: calc(100vh - var(--header-height));
-        padding: 40px 24px 40px 0;
+        padding: 40px 32px 40px 0;   /* 右のプロフィールと左右対称の余白 */
         overflow-y: auto;   /* 画面が低くて入りきらないときはスクロール */
     }
 }

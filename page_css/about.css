@@ -584,7 +584,7 @@ body.dark .ac_arm {
 /* PC（1101px以上）：左の目次と同じように、右側にいつも表示 */
 @media (min-width: 1101px) {
     .with_toc.with_profile {
-        grid-template-columns: 200px minmax(0, 1fr) 280px;
+        grid-template-columns: var(--side-column) minmax(0, 1fr) var(--side-column);   /* 左右の列は同じ幅 */
     }
 
     .profile_side {
@@ -602,7 +602,7 @@ body.dark .ac_arm {
         position: sticky;
         top: var(--header-height);
         max-height: calc(100vh - var(--header-height));
-        padding: 40px 0 40px 32px;
+        padding: 40px 0 40px 32px;   /* 左の目次と左右対称の余白 */
         overflow-y: auto;   /* 画面が低くて入りきらないときはスクロール */
     }
 }

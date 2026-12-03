@@ -38,6 +38,7 @@
     <!-- 画面の端から顔を出す黒猫（ねこフレンズ） -->
     <link rel="stylesheet" href="./common_css/neko-friends.css">
     <link rel="stylesheet" href="./common_css/toc.css">
+    <link rel="stylesheet" href="./common_css/profile.css">
     <!-- このページ専用のCSS -->
     <link rel="stylesheet" href="./page_css/about.css">
 </head>
@@ -151,28 +152,8 @@
             </div>
         </div>
 
-        <!-- ===== プロフィール（PCでは右側に、いつも表示） ===== -->
-        <aside class="profile_side">
-            <div class="profile page_anim" style="--delay: 0.4s">
-                <span class="toc_title profile_label">PROFILE</span>
-                <!-- 黒猫のアイコン（ねこフレンズと同じ絵） -->
-                <div class="profile_avatar" aria-hidden="true">
-                    <svg class="cat_icon" viewBox="0 14 100 86" aria-hidden="true">
-                        <path class="tail" d="M21 92 C8 94 3 86 6 73"></path>
-                        <path d="M22 60 Q25 38 29 25 Q31 17 37 20 L53 34 Z"></path>
-                        <path d="M88 60 Q85 38 81 25 Q79 17 73 20 L57 34 Z"></path>
-                        <path d="M55 29 C78 29 91 47 93 68 C95 88 95 104 90 114 C84 124 70 128 55 128 C40 128 26 124 20 114 C15 104 15 88 17 68 C19 47 32 29 55 29 Z"></path>
-                        <g class="cat_icon_eyes">
-                            <circle class="eye" cx="43" cy="55" r="6.2"></circle>
-                            <circle class="eye" cx="67" cy="55" r="6.2"></circle>
-                        </g>
-                    </svg>
-                </div>
-                <h2 class="profile_name">miffy</h2>
-                <p class="profile_role">エンジニア志望・就活中</p>
-                <p class="profile_text">フルスタックエンジニアを目指して、Webサイトやシステムの開発に取り組んでいます。このサイトも HTML・CSS・JavaScript で自分で作っています。</p>
-            </div>
-        </aside>
+        <!-- プロフィール（PCでは右側にいつも表示。中身は parts/profile.html から読み込む） -->
+        <aside id="site_profile" class="profile_side"></aside>
     </main>
 
     <!-- フッター（中身は parts/footer.html から読み込む） -->

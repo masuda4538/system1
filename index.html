@@ -38,6 +38,7 @@
     <!-- 画面の端から顔を出す黒猫（ねこフレンズ） -->
     <link rel="stylesheet" href="./common_css/neko-friends.css">
     <link rel="stylesheet" href="./common_css/toc.css">
+    <link rel="stylesheet" href="./common_css/profile.css">
     <!-- このページ専用のCSS -->
     <link rel="stylesheet" href="./page_css/home.css">
 </head>
@@ -52,7 +53,7 @@
     <!-- ヘッダー（中身は parts/header.html から読み込む） -->
     <header id="site_header"></header>
 
-    <main class="with_toc">
+    <main class="with_toc with_profile">
         <!-- 目次（PCだけ表示。中身は parts/toc.html から読み込む） -->
         <aside id="site_toc" class="site_toc"></aside>
 
@@ -387,6 +388,9 @@
                 </div>
             </section>
         </div>
+
+        <!-- プロフィール（PCでは右側にいつも表示。中身は parts/profile.html から読み込む） -->
+        <aside id="site_profile" class="profile_side"></aside>
     </main>
 
     <!-- フッター（中身は parts/footer.html から読み込む） -->

@@ -1,4 +1,4 @@
-// 部品（ヘッダー・フッター・目次）を読み込んで、入れ物に入れる処理
+// 部品（ヘッダー・フッター・目次・プロフィール）を読み込んで、入れ物に入れる処理
 async function loadParts() {
   // ヘッダーを読み込む
   const headerResponse = await fetch('parts/header.html');
@@ -14,6 +14,13 @@ async function loadParts() {
     const tocResponse = await fetch('parts/toc.html');
     tocBox.innerHTML = await tocResponse.text();
     setupToc();        // toc.js
+  }
+
+  // プロフィールを読み込む（プロフィールの入れ物があるページだけ）
+  const profileBox = document.getElementById('site_profile');
+  if (profileBox !== null) {
+    const profileResponse = await fetch('parts/profile.html');
+    profileBox.innerHTML = await profileResponse.text();
   }
 
   // 部品が入ったあとで、ボタンの準備をする

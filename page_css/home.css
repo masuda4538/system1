@@ -872,8 +872,11 @@ body.dark .ws_tail_glow {
 
 /* ---------- PC（1101px以上）：画面が広いほど、イラストと実行結果も大きくする ---------- */
 @media (min-width: 1101px) {
-    .hero_stage {
+    .hero_inner {
         container-type: inline-size;    /* この箱の幅（cqw）を基準にする */
+    }
+
+    .hero_stage {
         gap: 48px;
     }
 
@@ -889,6 +892,60 @@ body.dark .ws_tail_glow {
 
     .terminal_body {
         font-size: clamp(15px, 0.85cqw, 19px);
+    }
+}
+
+/* ---------- PCで、まんなかの列がせまいとき（左右に目次とプロフィールがあるため） ---------- */
+/* イラストの下に実行結果を置く */
+@container (max-width: 900px) {
+    .hero_stage {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 16px;
+    }
+
+    .work_scene {
+        width: 100%;
+    }
+
+    .terminal {
+        flex: none;
+        align-self: stretch;
+        margin-top: 0;
+    }
+
+    .terminal_body {
+        font-size: 14px;
+    }
+
+    /* 説明文とボタンも、たてに並べる */
+    .with_toc .hero_bottom {
+        grid-template-columns: 1fr;
+        gap: 24px;
+    }
+
+    .hero_side {
+        align-items: flex-start;
+    }
+
+    .with_toc .hero_tech {
+        justify-content: flex-start;
+    }
+}
+
+/* 最後の黒い帯：せまいときは、文字の下にボタン */
+.cta_band {
+    container-type: inline-size;
+}
+
+@container (max-width: 820px) {
+    .cta_inner {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .with_toc .cta_band h2 {
+        font-size: clamp(24px, 6cqw, 44px);
     }
 }
 

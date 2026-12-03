@@ -1,0 +1,87 @@
+/* =========================================================
+   プロフィール（ホーム・自己紹介で共通）
+   ・PC（1101px以上）：左の目次と同じように、右側にいつも表示
+   ・中身は parts/profile.html（include.js が読み込む）
+   ========================================================= */
+
+/* ---------- PC：左に目次、まんなかに中身、右にプロフィール ---------- */
+@media (min-width: 1101px) {
+    .with_toc.with_profile {
+        grid-template-columns: var(--side-column) minmax(0, 1fr) var(--side-column);   /* 左右の列は同じ幅 */
+    }
+
+    .profile_side {
+        border-left: 1px solid var(--border);
+    }
+
+    /* スクロールしても、ヘッダーの下にくっついてくる */
+    .profile_side .profile {
+        position: sticky;
+        top: var(--header-height);
+        max-height: calc(100vh - var(--header-height));
+        padding: 40px 0 40px 32px;   /* 左の目次と左右対称の余白 */
+        overflow-y: auto;            /* 画面が低くて入りきらないときはスクロール */
+    }
+
+    /* 左の「CONTENTS」とそろえた見出し */
+    .profile_label {
+        padding-bottom: 12px;
+        margin-bottom: 24px;
+        border-bottom: 2px solid var(--border);
+    }
+}
+
+/* ---------- タブレット・スマホ：右の列は出さない ---------- */
+/* （自己紹介ページだけは about.css で、見出しの猫の下に表示する） */
+@media (max-width: 1100px) {
+    .profile_side {
+        display: none;
+    }
+
+    .profile_label {
+        display: none;
+    }
+}
+
+/* ---------- プロフィールの見た目 ---------- */
+.profile_avatar {
+    position: relative;
+    width: 120px;
+    aspect-ratio: 1 / 1;
+    overflow: hidden;          /* 円の下のふちから猫が顔を出しているように見せる */
+    border: 1px solid var(--text);
+    border-radius: 50%;
+}
+
+.profile_avatar svg {
+    position: absolute;
+    left: 14%;
+    bottom: -1px;
+    width: 72%;
+    transform-origin: 50% 100%;
+    transition: transform 0.4s;
+}
+
+/* マウスを乗せると首をかしげる */
+.profile_avatar:hover svg {
+    transform: rotate(-8deg);
+}
+
+.profile_name {
+    margin-top: 16px;
+    font-size: 26px;
+    font-weight: 800;
+}
+
+.profile_role {
+    margin-top: 4px;
+    color: var(--text-soft);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.profile_text {
+    margin-top: 16px;
+    font-size: 14px;
+    line-height: 1.9;
+}

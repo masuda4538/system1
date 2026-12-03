@@ -41,6 +41,11 @@ main [id] {
         gap: 16px;
     }
 
+    /* 見出しの大きさを、まんなかの列の幅に合わせる（cqw ＝ 列の幅の1%） */
+    .with_toc .section_head h2 {
+        font-size: clamp(26px, 5.6cqw, 52px);
+    }
+
     /* ホームの最初の画面：説明文がせまくなりすぎないようにする */
     .with_toc .hero_bottom {
         grid-template-columns: minmax(300px, 1fr) minmax(0, auto);

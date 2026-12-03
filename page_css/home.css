@@ -36,34 +36,133 @@
     }
 }
 
-.hero_title {
+/* ---------- 自然の風景イラスト（見出しの文字の代わり） ---------- */
+.landscape {
+    /* 風景の色（白モード）：遠い山ほどうすく */
+    --land-1: #F0F0F0;
+    --land-2: #E1E1E1;
+    --land-3: #CFCFCF;
+    display: block;
+    width: 100%;
+    height: clamp(220px, 30vw, 400px);   /* 画面が広いほど高く */
     margin-top: 24px;
-    font-size: clamp(40px, 8vw, 112px);   /* 画面が広いほど大きく */
-    font-weight: 800;
-    line-height: 1.15;
-    letter-spacing: -0.02em;
+    /* 左右のはしを、ふわっと背景にとけこませる */
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent);
+    mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent);
 }
 
-/* 「あせらず、」「ゆっくり、」「まったりと」のかたまりの途中では改行しない
-   （スマホでは かたまりごとに3行に分かれる） */
-.title_line {
-    display: inline-block;
+/* 黒モードの風景の色：夜の山のように暗く */
+body.dark .landscape {
+    --land-1: #1B1B1F;
+    --land-2: #24242A;
+    --land-3: #303036;
 }
 
-/* 最後の行の下に線が引かれるアニメーション */
-.underline {
-    background-image: linear-gradient(var(--text), var(--text));
-    background-repeat: no-repeat;
-    background-position: 0 100%;
-    background-size: 0% 0.05em;
-    padding-bottom: 0.06em;
-    animation: underline_draw 1s 1s cubic-bezier(0.6, 0, 0.2, 1) forwards;
+.land_far  { fill: var(--land-1); transition: fill 0.4s; }
+.land_mid  { fill: var(--land-2); transition: fill 0.4s; }
+.land_near { fill: var(--land-3); transition: fill 0.4s; }
+
+/* 線（文字色） */
+.land_line {
+    fill: none;
+    stroke: var(--text);
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: stroke 0.4s;
 }
 
-@keyframes underline_draw {
-    to {
-        background-size: 100% 0.05em;
-    }
+/* 中を背景色でぬる（雲・太陽） */
+.land_paper {
+    fill: var(--bg);
+    transition: fill 0.4s;
+}
+
+.land_snow {
+    stroke-width: 2;
+    opacity: 0.5;
+}
+
+.land_grass {
+    stroke-width: 2;
+}
+
+/* 太陽のまわりの点線の輪：ゆっくり回る */
+.land_sun_ring {
+    fill: none;
+    stroke: var(--text);
+    stroke-width: 2;
+    stroke-dasharray: 3 12;
+    stroke-linecap: round;
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: sun_turn 60s linear infinite;
+}
+
+@keyframes sun_turn {
+    to { transform: rotate(360deg); }
+}
+
+/* 雲：左右にゆっくり流れる（--drift の距離を --time 秒かけて） */
+.land_cloud {
+    animation: cloud_drift var(--time, 45s) ease-in-out infinite alternate;
+}
+
+@keyframes cloud_drift {
+    to { transform: translateX(var(--drift, 100px)); }
+}
+
+/* 鳥：右へ飛んでいって、また左から */
+.land_birds {
+    animation: birds_fly 30s linear infinite;
+}
+
+@keyframes birds_fly {
+    0%   { transform: translate(-200px, 20px); opacity: 0; }
+    8%   { opacity: 1; }
+    85%  { opacity: 1; }
+    100% { transform: translate(700px, -40px); opacity: 0; }
+}
+
+/* 鳥のはばたき */
+.land_bird {
+    stroke-width: 2;
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: bird_flap 0.7s ease-in-out infinite alternate;
+}
+
+@keyframes bird_flap {
+    to { scale: 1 0.35; }
+}
+
+/* 木：根元を中心に、風でゆらゆら */
+.land_tree {
+    fill: var(--text);
+    transform-box: fill-box;
+    transform-origin: 50% 100%;
+    animation: tree_sway 5s ease-in-out infinite alternate;
+    animation-delay: var(--sway-delay, 0s);
+    transition: fill 0.4s;
+}
+
+@keyframes tree_sway {
+    from { transform: rotate(-2deg); }
+    to   { transform: rotate(2deg); }
+}
+
+/* 池のきらきら */
+.land_water {
+    fill: none;
+    stroke: var(--text);
+    stroke-width: 2;
+    stroke-linecap: round;
+    animation: water_shine 3s ease-in-out infinite alternate;
+}
+
+@keyframes water_shine {
+    from { opacity: 0.15; }
+    to   { opacity: 0.6; }
 }
 
 .hero_bottom {
@@ -72,7 +171,7 @@
     grid-template-columns: 1fr auto;   /* 左：説明文、右：ボタン */
     align-items: end;
     gap: 40px;
-    margin-top: clamp(40px, 5vw, 80px);
+    margin-top: 0;                   /* 風景の地面のすぐ下が線になるように */
     padding-top: 32px;
     border-top: 1px solid var(--border);
 }
@@ -478,15 +577,15 @@
         display: none;    /* スマホでは隠す */
     }
 
-    .hero_title {
+    .landscape {
+        height: 200px;
         margin-top: 16px;
-        font-size: clamp(36px, 11vw, 56px);
     }
 
     .hero_bottom {
         grid-template-columns: 1fr;   /* 縦に並べる */
         gap: 0;
-        margin-top: 64px;             /* 上にのぞいている猫のぶん、すき間をあける */
+        margin-top: 0;                /* 風景の地面のすぐ下が線 */
         padding-top: 24px;
     }
 

@@ -25,19 +25,359 @@
     padding: clamp(48px, 8vw, 120px) 0 clamp(40px, 5vw, 72px);
 }
 
-.page_head h1 {
-    margin-top: 20px;
-    font-size: clamp(44px, 8vw, 128px);
-    font-weight: 800;
-    letter-spacing: -0.02em;
-    line-height: 1.1;
-}
-
 .page_head p {
     margin-top: 20px;
     color: var(--text-soft);
     font-size: clamp(15px, 1.2vw, 18px);
 }
+
+/* ---------- 好きなことをしている4匹の黒猫 ---------- */
+/* 4つを横に並べ、線で区切る（スマホでは 2×2） */
+.cat_scenes {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    margin: clamp(28px, 4vw, 48px) 0 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--border);
+    border-left: 1px solid var(--border);
+}
+
+.cat_scene {
+    padding: clamp(12px, 1.5vw, 24px) clamp(12px, 1.5vw, 24px) clamp(16px, 1.6vw, 24px);
+    border-right: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+}
+
+.cat_scene figure {
+    margin: 0;
+}
+
+.cat_scene_svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+}
+
+.cat_scene figcaption {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin-top: 10px;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.cat_scene_no {
+    color: var(--text-soft);
+    font-size: 12px;
+    letter-spacing: 0.1em;
+}
+
+/* --- 絵の部品（白黒。黒モードでも猫は黒のまま、ふちだけ白） --- */
+.ac_line {
+    fill: none;
+    stroke: var(--text);
+    stroke-width: 3.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: stroke 0.4s;
+}
+
+.ac_thin {
+    fill: none;
+    stroke: var(--text);
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: stroke 0.4s;
+}
+
+.ac_paper {
+    fill: var(--bg);
+    transition: fill 0.4s, stroke 0.4s;
+}
+
+.ac_ink {
+    fill: var(--text);
+    transition: fill 0.4s;
+}
+
+.ac_cat {
+    fill: #111111;
+}
+
+body.dark .ac_cat {
+    stroke: rgba(255, 255, 255, 0.75);
+    stroke-width: 0.8;
+}
+
+.ac_tail {
+    fill: none;
+    stroke: #111111;
+    stroke-width: 8;
+    stroke-linecap: round;
+}
+
+.ac_tail_glow {
+    fill: none;
+    stroke: transparent;
+    stroke-width: 10;
+    stroke-linecap: round;
+}
+
+body.dark .ac_tail_glow {
+    stroke: rgba(255, 255, 255, 0.75);
+}
+
+.ac_eye {
+    fill: #111111;
+    stroke: #FFFFFF;
+    stroke-width: 2.6;
+}
+
+.ac_happy {
+    fill: none;
+    stroke: #FFFFFF;
+    stroke-width: 3;
+    stroke-linecap: round;
+}
+
+.ac_band {
+    fill: none;
+    stroke: #FFFFFF;
+    stroke-width: 6;
+}
+
+.ac_arm {
+    fill: #111111;
+}
+
+body.dark .ac_arm {
+    stroke: rgba(255, 255, 255, 0.75);
+    stroke-width: 1.2;
+}
+
+.ac_arm_line {
+    fill: none;
+    stroke: #FFFFFF;
+    stroke-width: 2;
+    stroke-linecap: round;
+}
+
+/* おはし：黒い猫の前でも見えるように、黒いふちの上に白 */
+.ac_chopstick_edge {
+    fill: none;
+    stroke: #111111;
+    stroke-width: 5.5;
+    stroke-linecap: round;
+}
+
+.ac_chopstick {
+    fill: none;
+    stroke: #FFFFFF;
+    stroke-width: 2.5;
+    stroke-linecap: round;
+}
+
+.ac_text {
+    fill: var(--text);
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    transition: fill 0.4s;
+}
+
+.ac_fish_eye {
+    fill: var(--bg);
+}
+
+.ac_shadow {
+    fill: var(--text);
+    opacity: 0.15;
+}
+
+/* --- 動き --- */
+/* 動かす部品は、自分の形を基準に回したり縮めたりする */
+.ac_eyes,
+.ac_chop,
+.ac_grain,
+.ac_flip,
+.ac_bobber,
+.ac_ripple,
+.ac_fish,
+.ac_ball,
+.ac_shadow,
+.ac_dribble,
+.ac_say {
+    transform-box: fill-box;
+    transform-origin: center;
+}
+
+/* まばたき（4匹で少しずつずらす） */
+.ac_eyes {
+    animation: ac_blink 5s infinite;
+}
+
+.cat_scene:nth-child(3) .ac_eyes {
+    animation-delay: 1.7s;
+}
+
+.cat_scene:nth-child(4) .ac_eyes {
+    animation-delay: 3.1s;
+}
+
+@keyframes ac_blink {
+    0%, 92%, 100% { transform: scaleY(1); }
+    95%           { transform: scaleY(0.1); }
+}
+
+/* 「もぐもぐ」などの文字：ぴょこっと出たり消えたり */
+.ac_say {
+    animation: ac_say 2.4s ease-in-out infinite;
+}
+
+@keyframes ac_say {
+    0%, 100% { opacity: 0.25; transform: translateY(3px); }
+    50%      { opacity: 1;    transform: translateY(-3px); }
+}
+
+/* 1. ごはん：おはしで口まで運ぶ */
+.ac_chop {
+    animation: ac_chop 2s ease-in-out infinite;
+}
+
+@keyframes ac_chop {
+    0%, 20%, 100% { transform: translate(0, 0) rotate(0deg); }
+    50%, 62%      { transform: translate(-8px, -30px) rotate(-10deg); }
+}
+
+/* 口に運んだら、ごはんつぶが消える */
+.ac_grain {
+    animation: ac_grain 2s infinite;
+}
+
+@keyframes ac_grain {
+    0%, 55%, 100% { opacity: 1; }
+    60%, 95%      { opacity: 0; }
+}
+
+/* 2. 本：目が文字を追い、ページがめくれる */
+.ac_read {
+    animation: ac_blink 5s infinite 0.8s, ac_read 2.2s ease-in-out infinite;
+}
+
+@keyframes ac_read {
+    0%, 100% { translate: -2px 0; }
+    50%      { translate: 3px 0; }
+}
+
+.ac_flip {
+    transform-origin: left center;    /* 本のまん中（ページの左はし）を軸にめくる */
+    animation: ac_flip 4.4s ease-in-out infinite;
+}
+
+@keyframes ac_flip {
+    0%, 60%  { transform: scaleX(1);  opacity: 0; }
+    62%      { transform: scaleX(1);  opacity: 1; }
+    80%      { transform: scaleX(-1); opacity: 1; }
+    82%, 100% { transform: scaleX(-1); opacity: 0; }
+}
+
+/* 3. 釣り：うきがゆれて、波紋が広がり、ときどき魚がはねる */
+.ac_bobber {
+    animation: ac_bobber 1.8s ease-in-out infinite;
+}
+
+@keyframes ac_bobber {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(3px); }
+}
+
+.ac_ripple {
+    animation: ac_ripple 1.8s ease-out infinite;
+}
+
+@keyframes ac_ripple {
+    0%   { transform: scale(0.6); opacity: 0.9; }
+    100% { transform: scale(2.2); opacity: 0; }
+}
+
+.ac_fish {
+    opacity: 0;
+    animation: ac_fish 5s ease-in-out infinite;
+}
+
+@keyframes ac_fish {
+    0%, 55%  { opacity: 0; transform: translate(0, 14px) rotate(-30deg); }
+    60%      { opacity: 1; transform: translate(0, 4px) rotate(-40deg); }
+    72%      { opacity: 1; transform: translate(-14px, -36px) rotate(0deg); }
+    84%      { opacity: 1; transform: translate(-28px, 0) rotate(40deg); }
+    88%, 100% { opacity: 0; transform: translate(-32px, 12px) rotate(50deg); }
+}
+
+.ac_wave {
+    animation: ac_wave 3s ease-in-out infinite;
+}
+
+.ac_wave_2 {
+    animation-delay: -1.5s;
+}
+
+@keyframes ac_wave {
+    0%, 100% { transform: translateX(0); }
+    50%      { transform: translateX(-8px); }
+}
+
+/* 4. スポーツ：ボールをドリブル */
+.ac_ball {
+    transform-origin: center bottom;
+    animation: ac_ball 0.9s infinite;
+}
+
+@keyframes ac_ball {
+    0%, 100% { transform: translateY(0) scale(1, 1); animation-timing-function: ease-in; }
+    48%      { transform: translateY(44px) scale(1, 1); }
+    52%      { transform: translateY(45px) scale(1.12, 0.86); animation-timing-function: ease-out; }
+}
+
+/* ボールの影：ボールが地面に近いほど大きく・こく */
+.ac_shadow {
+    animation: ac_shadow 0.9s infinite;
+}
+
+@keyframes ac_shadow {
+    0%, 100% { transform: scaleX(0.5); opacity: 0.08; animation-timing-function: ease-in; }
+    50%      { transform: scaleX(1.1); opacity: 0.2;  animation-timing-function: ease-out; }
+}
+
+/* ボールをたたく手 */
+.ac_dribble {
+    animation: ac_dribble 0.9s ease-in-out infinite;
+}
+
+@keyframes ac_dribble {
+    0%, 100% { transform: translateY(-2px); }
+    15%      { transform: translateY(5px); }
+    55%      { transform: translateY(-4px); }
+}
+
+/* ボールが地面についたときに「ポンッ」 */
+.ac_pon {
+    animation: ac_pon 0.9s infinite;
+}
+
+@keyframes ac_pon {
+    0%, 40%, 70%, 100% { opacity: 0; transform: translateY(2px); }
+    52%                { opacity: 1; transform: translateY(-2px); }
+}
+
+/* マウスを乗せると、文字の動きが少し速くなる */
+.cat_scene:hover .ac_say {
+    animation-duration: 1.2s;
+}
+
 
 /* ---------- PC：左にプロフィール、右に中身 ---------- */
 .about_layout {
@@ -200,9 +540,24 @@
         padding: 32px 0 28px;
     }
 
-    .page_head h1 {
-        margin-top: 12px;
-        font-size: 40px;
+    /* 猫は 2×2 で並べる */
+    .cat_scenes {
+        grid-template-columns: repeat(2, 1fr);
+        margin-top: 24px;
+    }
+
+    .cat_scene {
+        padding: 8px 8px 12px;
+    }
+
+    .cat_scene figcaption {
+        gap: 6px;
+        margin-top: 6px;
+        font-size: 13px;
+    }
+
+    .cat_scene_no {
+        font-size: 11px;
     }
 
     .page_head p {

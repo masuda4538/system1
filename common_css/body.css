@@ -13,7 +13,7 @@
     --border: #E3E3E3;      /* 線 */
 
     --gutter: clamp(20px, 5vw, 80px);   /* 画面の左右のすき間（画面幅に合わせて変わる） */
-    --max-width: 1300px;                 /* PCでの中身の最大の横幅 */
+    --max-width: 1500px;                 /* PCでの中身の最大の横幅 */
     --side: max(var(--gutter), calc((100% - var(--max-width)) / 2));   /* ヘッダーなどの左右の余白（中身とそろえる） */
     --header-height: 72px;
 }
@@ -87,7 +87,7 @@ p {
     border: 0;
 }
 
-/* 中身の横幅：最大1300px。それより狭い画面では左右に --gutter のすき間をあける */
+/* 中身の横幅：最大1500px。それより狭い画面では左右に --gutter のすき間をあける */
 .container {
     width: min(var(--max-width), 100% - var(--gutter) * 2);
     margin-inline: auto;

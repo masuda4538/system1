@@ -131,6 +131,15 @@ function setupToc() {
     if (lastIndex !== -1 && current !== lastIndex) {
       paw.classList.toggle('is_up', current < lastIndex);
     }
+
+    // 目次が長くて画面に入りきらないとき：いまの項目が見えるように、目次の中だけをスクロールする
+    if (current !== lastIndex && toc.scrollHeight > toc.clientHeight) {
+      const linkBox = activeLink.getBoundingClientRect();
+      const tocBox = toc.getBoundingClientRect();
+      if (linkBox.top < tocBox.top + 80 || linkBox.bottom > tocBox.bottom - 80) {
+        toc.scrollTo({ top: toc.scrollTop + (linkBox.top - tocBox.top) - toc.clientHeight / 2, behavior: 'smooth' });
+      }
+    }
     lastIndex = current;
     toc.classList.add('has_active');
 

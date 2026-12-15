@@ -1,0 +1,106 @@
+/* ---------- 時計 ---------- */
+.clock {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+}
+
+/* 時計の大きさは、画面の高さに合わせる（低い画面でも1画面におさまるように） */
+.clock_face {
+    width: min(100%, 340px, max(170px, 100vh - 410px));
+    width: min(100%, 340px, max(170px, 100svh - 410px));
+    height: auto;
+}
+
+/* 猫の耳 */
+.clock_ear {
+    fill: var(--text);
+}
+
+.clock_rim {
+    fill: var(--bg);
+    stroke: var(--text);
+    stroke-width: 5;
+}
+
+.clock_tick {
+    stroke: var(--text-soft);
+    stroke-width: 1.5;
+    stroke-linecap: round;
+}
+
+.clock_tick.is_big {
+    stroke: var(--text);
+    stroke-width: 3.5;
+}
+
+.clock_num {
+    fill: var(--text);
+    font-size: 17px;
+    font-weight: 800;
+    text-anchor: middle;
+}
+
+.clock_hand {
+    stroke: var(--text);
+    stroke-linecap: round;
+}
+
+.clock_hour {
+    stroke-width: 7;
+}
+
+.clock_min {
+    stroke-width: 4.5;
+}
+
+.clock_sec {
+    stroke: var(--text-soft);
+    stroke-width: 2;
+}
+
+.clock_center {
+    fill: var(--text);
+}
+
+/* デジタル表示 */
+.clock_digital {
+    font-size: clamp(40px, 5vw, 64px);
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: 0.02em;
+    font-variant-numeric: tabular-nums;
+}
+
+.clock_digital span {
+    color: var(--text-soft);
+    font-size: 0.55em;
+}
+
+.clock_ampm {
+    margin-right: 0.25em;
+    font-size: 0.4em;
+    letter-spacing: 0.05em;
+}
+
+.clock_date {
+    color: var(--text-soft);
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.clock .app_btn {
+    min-height: 40px;
+}
+
+@media (max-width: 900px) {
+    .clock_face {
+        width: min(100%, 300px, max(160px, 100vh - 440px));
+        width: min(100%, 300px, max(160px, 100svh - 440px));
+    }
+
+    .clock_digital {
+        font-size: 44px;
+    }
+}

@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>時計 | miffy の作成物</title>
+    <meta name="description" content="miffy が HTML・CSS・JavaScript で作った「時計」です。">
+
+    <!-- ページ移動のアニメーション：前のページでクリックした場所を読みこんで、そこから画面が開くように準備する -->
+    <script>
+        (function () {
+            var data = sessionStorage.getItem('page_wipe');
+            if (data === null) { return; }
+            sessionStorage.removeItem('page_wipe');
+            var p = JSON.parse(data);
+            var root = document.documentElement;
+            root.style.setProperty('--wipe-x', p.x + 'px');
+            root.style.setProperty('--wipe-y', p.y + 'px');
+            root.style.setProperty('--wipe-r', p.r + 'px');
+            if (typeof p.title === 'string') {
+                root.style.setProperty('--wipe-label', JSON.stringify(p.title));   // 移動先の名前（円が小さくなるまで表示）
+            }
+            root.classList.add('page_enter');
+        })();
+    </script>
+
+    <!-- Googleフォントの読み込み -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;800&display=swap" rel="stylesheet">
+
+    <!-- サイト共通の色・ボタン（白黒・黒モード） -->
+    <link rel="stylesheet" href="../../common_css/body.css">
+    <!-- アプリ共通の見た目 -->
+    <link rel="stylesheet" href="../app.css">
+    <!-- モード切り替えボタン（サイトと同じもの） -->
+    <link rel="stylesheet" href="../../common_css/mode_button.css">
+    <!-- このアプリだけの見た目 -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- 黒モードを、表示される前に反映する（サイトで選んだモードと同じにする） -->
+    <script>
+        if (localStorage.getItem('mode') === 'dark') {
+            document.body.classList.add('dark');
+        }
+    </script>
+
+    <!-- 上の帯：左に「作成物にもどる」、まんなかに名前、右にモード切り替え（サイトのヘッダーと同じ場所） -->
+    <header class="app_header">
+        <a class="app_back" href="../../works.html#works" data-page-name="作成物">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+            <span>作成物にもどる</span>
+        </a>
+        <span class="app_brand">MIFFY'S WORKS</span>
+        <button id="mode_button" class="mode_button" aria-label="背景を黒にする">
+            <!-- 三日月アイコン -->
+            <svg class="icon_moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+            <!-- 太陽アイコン -->
+            <svg class="icon_sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="5"></circle>
+                <line x1="12" y1="1" x2="12" y2="3"></line>
+                <line x1="12" y1="21" x2="12" y2="23"></line>
+                <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                <line x1="1" y1="12" x2="3" y2="12"></line>
+                <line x1="21" y1="12" x2="23" y2="12"></line>
+                <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+            </svg>
+        </button>
+    </header>
+
+    <!-- PC：左に説明、右にアプリ（1画面におさまる）／スマホ：上に説明、下にアプリ -->
+    <main class="app_main">
+        <div class="app_info">
+            <div class="app_head">
+                <span class="eyebrow">WORK 07</span>
+                <h1>時計</h1>
+                <p>今の時刻を、アナログとデジタルの両方で表示します。耳のついた猫の時計です。</p>
+            </div>
+
+            <!-- 使った技術・工夫したところ（スマホでは、押すとひらく） -->
+            <details class="app_about" open>
+                <summary>この作品について</summary>
+                <section>
+                    <h2>使った技術</h2>
+                    <ul class="app_tags"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>SVG</li><li>Date</li></ul>
+                </section>
+                <section>
+                    <h2>工夫したところ</h2>
+                    <ul>
+                        <li>Date から時・分・秒を取り出して、針の角度を計算した（1分 = 6度）</li>
+                        <li>秒針は、ミリ秒まで使ってなめらかに動くようにした（requestAnimationFrame）</li>
+                        <li>時計の目もりは、プログラムで60本ならべて作った</li>
+                        <li>24時間・12時間（午前・午後）の表示を切りかえられるようにした</li>
+                    </ul>
+                </section>
+            </details>
+        </div>
+
+        <!-- ===== アプリの本体 ===== -->
+        <div class="app_box">
+            <div class="clock">
+                <!-- 猫の耳がついた、アナログ時計（針は script.js で回す） -->
+                <svg class="clock_face" viewBox="0 -24 200 224" role="img" aria-label="アナログ時計">
+                    <path class="clock_ear" d="M30 52 Q34 6 46 -14 Q50 -20 56 -14 L88 14 Z"></path>
+                    <path class="clock_ear" d="M170 52 Q166 6 154 -14 Q150 -20 144 -14 L112 14 Z"></path>
+                    <circle class="clock_rim" cx="100" cy="100" r="94"></circle>
+                    <line class="clock_tick is_big" x1="100.0" y1="20.0" x2="100.0" y2="11.0"></line><line class="clock_tick" x1="108.9" y1="15.5" x2="109.3" y2="11.5"></line><line class="clock_tick" x1="117.7" y1="16.9" x2="118.5" y2="12.9"></line><line class="clock_tick" x1="126.3" y1="19.2" x2="127.5" y2="15.4"></line><line class="clock_tick" x1="134.6" y1="22.3" x2="136.2" y2="18.7"></line><line class="clock_tick is_big" x1="140.0" y1="30.7" x2="144.5" y2="22.9"></line><line class="clock_tick" x1="150.0" y1="31.2" x2="152.3" y2="28.0"></line><line class="clock_tick" x1="156.9" y1="36.8" x2="159.6" y2="33.9"></line><line class="clock_tick" x1="163.2" y1="43.1" x2="166.1" y2="40.4"></line><line class="clock_tick" x1="168.8" y1="50.0" x2="172.0" y2="47.7"></line><line class="clock_tick is_big" x1="169.3" y1="60.0" x2="177.1" y2="55.5"></line><line class="clock_tick" x1="177.7" y1="65.4" x2="181.3" y2="63.8"></line><line class="clock_tick" x1="180.8" y1="73.7" x2="184.6" y2="72.5"></line><line class="clock_tick" x1="183.1" y1="82.3" x2="187.1" y2="81.5"></line><line class="clock_tick" x1="184.5" y1="91.1" x2="188.5" y2="90.7"></line><line class="clock_tick is_big" x1="180.0" y1="100.0" x2="189.0" y2="100.0"></line><line class="clock_tick" x1="184.5" y1="108.9" x2="188.5" y2="109.3"></line><line class="clock_tick" x1="183.1" y1="117.7" x2="187.1" y2="118.5"></line><line class="clock_tick" x1="180.8" y1="126.3" x2="184.6" y2="127.5"></line><line class="clock_tick" x1="177.7" y1="134.6" x2="181.3" y2="136.2"></line><line class="clock_tick is_big" x1="169.3" y1="140.0" x2="177.1" y2="144.5"></line><line class="clock_tick" x1="168.8" y1="150.0" x2="172.0" y2="152.3"></line><line class="clock_tick" x1="163.2" y1="156.9" x2="166.1" y2="159.6"></line><line class="clock_tick" x1="156.9" y1="163.2" x2="159.6" y2="166.1"></line><line class="clock_tick" x1="150.0" y1="168.8" x2="152.3" y2="172.0"></line><line class="clock_tick is_big" x1="140.0" y1="169.3" x2="144.5" y2="177.1"></line><line class="clock_tick" x1="134.6" y1="177.7" x2="136.2" y2="181.3"></line><line class="clock_tick" x1="126.3" y1="180.8" x2="127.5" y2="184.6"></line><line class="clock_tick" x1="117.7" y1="183.1" x2="118.5" y2="187.1"></line><line class="clock_tick" x1="108.9" y1="184.5" x2="109.3" y2="188.5"></line><line class="clock_tick is_big" x1="100.0" y1="180.0" x2="100.0" y2="189.0"></line><line class="clock_tick" x1="91.1" y1="184.5" x2="90.7" y2="188.5"></line><line class="clock_tick" x1="82.3" y1="183.1" x2="81.5" y2="187.1"></line><line class="clock_tick" x1="73.7" y1="180.8" x2="72.5" y2="184.6"></line><line class="clock_tick" x1="65.4" y1="177.7" x2="63.8" y2="181.3"></line><line class="clock_tick is_big" x1="60.0" y1="169.3" x2="55.5" y2="177.1"></line><line class="clock_tick" x1="50.0" y1="168.8" x2="47.7" y2="172.0"></line><line class="clock_tick" x1="43.1" y1="163.2" x2="40.4" y2="166.1"></line><line class="clock_tick" x1="36.8" y1="156.9" x2="33.9" y2="159.6"></line><line class="clock_tick" x1="31.2" y1="150.0" x2="28.0" y2="152.3"></line><line class="clock_tick is_big" x1="30.7" y1="140.0" x2="22.9" y2="144.5"></line><line class="clock_tick" x1="22.3" y1="134.6" x2="18.7" y2="136.2"></line><line class="clock_tick" x1="19.2" y1="126.3" x2="15.4" y2="127.5"></line><line class="clock_tick" x1="16.9" y1="117.7" x2="12.9" y2="118.5"></line><line class="clock_tick" x1="15.5" y1="108.9" x2="11.5" y2="109.3"></line><line class="clock_tick is_big" x1="20.0" y1="100.0" x2="11.0" y2="100.0"></line><line class="clock_tick" x1="15.5" y1="91.1" x2="11.5" y2="90.7"></line><line class="clock_tick" x1="16.9" y1="82.3" x2="12.9" y2="81.5"></line><line class="clock_tick" x1="19.2" y1="73.7" x2="15.4" y2="72.5"></line><line class="clock_tick" x1="22.3" y1="65.4" x2="18.7" y2="63.8"></line><line class="clock_tick is_big" x1="30.7" y1="60.0" x2="22.9" y2="55.5"></line><line class="clock_tick" x1="31.2" y1="50.0" x2="28.0" y2="47.7"></line><line class="clock_tick" x1="36.8" y1="43.1" x2="33.9" y2="40.4"></line><line class="clock_tick" x1="43.1" y1="36.8" x2="40.4" y2="33.9"></line><line class="clock_tick" x1="50.0" y1="31.2" x2="47.7" y2="28.0"></line><line class="clock_tick is_big" x1="60.0" y1="30.7" x2="55.5" y2="22.9"></line><line class="clock_tick" x1="65.4" y1="22.3" x2="63.8" y2="18.7"></line><line class="clock_tick" x1="73.7" y1="19.2" x2="72.5" y2="15.4"></line><line class="clock_tick" x1="82.3" y1="16.9" x2="81.5" y2="12.9"></line><line class="clock_tick" x1="91.1" y1="15.5" x2="90.7" y2="11.5"></line>
+                    <text class="clock_num" x="100.0" y="40.0">12</text><text class="clock_num" x="166.0" y="106.0">3</text><text class="clock_num" x="100.0" y="172.0">6</text><text class="clock_num" x="34.0" y="106.0">9</text>
+                    <line class="clock_hand clock_hour" id="clock_hour" x1="100" y1="108" x2="100" y2="54"></line>
+                    <line class="clock_hand clock_min" id="clock_min" x1="100" y1="112" x2="100" y2="30"></line>
+                    <line class="clock_hand clock_sec" id="clock_sec" x1="100" y1="118" x2="100" y2="22"></line>
+                    <circle class="clock_center" cx="100" cy="100" r="5"></circle>
+                </svg>
+
+                <!-- デジタル表示と日付 -->
+                <p class="clock_digital" id="clock_digital">00:00<span id="clock_seconds">:00</span></p>
+                <p class="clock_date" id="clock_date">----年--月--日</p>
+
+                <div class="app_choice" role="group" aria-label="時刻の表し方">
+                    <button type="button" class="app_btn clock_mode" data-mode="24" aria-pressed="true">24時間</button>
+                    <button type="button" class="app_btn clock_mode" data-mode="12" aria-pressed="false">12時間</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- スマホでは「この作品について」をたたんでおく（アプリが1画面に入るように） -->
+    <script>
+        if (window.matchMedia('(max-width: 900px)').matches) {
+            document.querySelector('.app_about').open = false;
+        }
+    </script>
+
+    <!-- ページ移動のアニメーション・モード切り替え（サイトと同じもの） -->
+    <script src="../../js/page_transition.js"></script>
+    <script src="../../js/mode_button.js"></script>
+    <script>setupModeButton();</script>
+    <!-- このアプリの動き -->
+    <script src="script.js"></script>
+</body>
+</html>

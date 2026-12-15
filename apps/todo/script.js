@@ -1,6 +1,7 @@
 // =========================================================
 // TODOリスト
-//  やることを配列 todos に入れて、変わるたびに localStorage に保存する。
+//  やることを配列 todos に入れて、変わるたびに一覧を書きかえる。
+//  （ブラウザには保存しないので、ページを閉じると消える）
 //  todos の中身の例：[{ id: 1700000000000, text: 'ESを書く', done: false }]
 // =========================================================
 
@@ -12,29 +13,8 @@ const emptyText = document.getElementById('todo_empty');
 const clearButton = document.getElementById('todo_clear');
 const filterButtons = document.querySelectorAll('.todo_filter');
 
-const STORAGE_KEY = 'miffy_todo';   // 保存するときの名前
-
-let todos = load();
+let todos = [];       // やることの一覧（ページを開いているあいだだけ使う。閉じると消える）
 let filter = 'all';   // 'all'（すべて）／'active'（まだ）／'done'（できた）
-
-// 保存してあるものを読みこむ
-function load() {
-  try {
-    const data = JSON.parse(localStorage.getItem(STORAGE_KEY));
-    return Array.isArray(data) ? data : [];
-  } catch (error) {
-    return [];   // 読みこめなかったときは、からっぽから始める
-  }
-}
-
-// 保存する
-function save() {
-  try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(todos));
-  } catch (error) {
-    // 保存できない設定のブラウザでは、何もしない（ページを開いているあいだは使える）
-  }
-}
 
 // 一覧を書きかえる
 function draw() {
@@ -57,7 +37,6 @@ function draw() {
     check.setAttribute('aria-label', todo.text + ' をできたにする');
     check.addEventListener('change', function () {
       todo.done = check.checked;
-      save();
       draw();
     });
 
@@ -72,7 +51,6 @@ function draw() {
     del.setAttribute('aria-label', todo.text + ' を消す');
     del.addEventListener('click', function () {
       todos = todos.filter(function (t) { return t.id !== todo.id; });
-      save();
       draw();
     });
 
@@ -103,7 +81,6 @@ form.addEventListener('submit', function (event) {
   }
   todos.push({ id: Date.now(), text: text, done: false });
   input.value = '';
-  save();
   draw();
 });
 
@@ -121,7 +98,6 @@ filterButtons.forEach(function (button) {
 // できたものをまとめて消す
 clearButton.addEventListener('click', function () {
   todos = todos.filter(function (t) { return t.done === false; });
-  save();
   draw();
 });
 

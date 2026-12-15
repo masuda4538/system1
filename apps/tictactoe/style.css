@@ -1,0 +1,162 @@
+/* ---------- ○×ゲーム ---------- */
+.ox {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+}
+
+.ox_top {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.ox_cat {
+    width: 52px;
+    height: 52px;
+}
+
+.ox_msg {
+    font-size: 18px;
+    font-weight: 800;
+}
+
+/* マスの大きさは、画面の高さに合わせる */
+.ox_board {
+    display: grid;
+    /* マスの大きさを3等分に固定する（しるしが入っても、マスや枠が大きくならないように） */
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: repeat(3, minmax(0, 1fr));
+    flex-shrink: 0;
+    width: min(100%, 330px, max(180px, 100vh - 440px));
+    width: min(100%, 330px, max(180px, 100svh - 440px));
+    aspect-ratio: 1 / 1;
+    border: 3px solid var(--text);
+    border-radius: 16px;
+    overflow: hidden;
+}
+
+.ox_cell {
+    position: relative;
+    min-width: 0;
+    min-height: 0;
+    padding: 0;
+    border: 0;
+    border-right: 2px solid var(--text);
+    border-bottom: 2px solid var(--text);
+    background-color: var(--bg);
+    color: var(--text);
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.ox_cell:nth-child(3n) {
+    border-right: 0;
+}
+
+.ox_cell:nth-child(n + 7) {
+    border-bottom: 0;
+}
+
+.ox_cell:hover:not(:disabled) {
+    background-color: var(--bg-soft);
+}
+
+.ox_cell:disabled {
+    cursor: default;
+}
+
+/* しるしはマスの上に重ねて置く（マスの大きさに影響しないように） */
+.ox_cell svg {
+    position: absolute;
+    inset: 11%;
+    width: 78%;
+    height: 78%;
+}
+
+/* ○：線がかかれていくように出す */
+.ox_o {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 9;
+    stroke-linecap: round;
+    stroke-dasharray: 190;
+    stroke-dashoffset: 190;
+    animation: ox_draw 0.35s ease-out forwards;
+}
+
+@keyframes ox_draw {
+    to { stroke-dashoffset: 0; }
+}
+
+/* 肉球：ぽんっと出る */
+.ox_paw {
+    fill: currentColor;
+    transform-origin: 50px 50px;
+    animation: ox_pop 0.3s cubic-bezier(0.2, 0.8, 0.2, 1.4);
+}
+
+@keyframes ox_pop {
+    from { transform: scale(0.4); }
+    to   { transform: scale(1); }
+}
+
+/* そろった3つのマスは、黒くぬる */
+.ox_cell.is_line {
+    background-color: var(--text);
+    color: var(--bg);
+}
+
+.ox .app_choice .app_btn {
+    min-height: 38px;
+    padding: 0 14px;
+    font-size: 14px;
+}
+
+.ox_bottom {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.ox_bottom .app_score {
+    width: 220px;
+}
+
+.ox_bottom .app_btn {
+    min-height: 48px;
+}
+
+@media (max-width: 900px) {
+    .ox {
+        gap: 10px;
+    }
+
+    .ox_board {
+        width: min(100%, 300px, max(170px, 100vh - 480px));
+        width: min(100%, 300px, max(170px, 100svh - 480px));
+    }
+
+    .ox_cat {
+        width: 40px;
+        height: 40px;
+    }
+
+    .ox_msg {
+        font-size: 16px;
+    }
+
+    .ox_bottom {
+        width: 100%;
+    }
+
+    .ox_bottom .app_score {
+        flex: 1;
+        width: auto;
+    }
+
+    .ox_bottom .app_btn {
+        padding: 0 12px;
+    }
+}

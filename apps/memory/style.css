@@ -1,0 +1,154 @@
+/* ---------- 神経衰弱 ---------- */
+.mm {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+}
+
+.mm_status {
+    display: flex;
+    gap: 20px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text-soft);
+}
+
+.mm_status strong {
+    margin-left: 4px;
+    color: var(--text);
+    font-size: 20px;
+    font-variant-numeric: tabular-nums;
+}
+
+/* 4×4 のカード。大きさは画面の高さに合わせる */
+.mm_grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: clamp(6px, 1.2vw, 12px);
+    width: min(100%, 400px, max(220px, 100vh - 340px));
+    width: min(100%, 400px, max(220px, 100svh - 340px));
+    aspect-ratio: 1 / 1;
+    perspective: 800px;   /* 立体的にめくれるように */
+}
+
+.mm_card {
+    position: relative;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+}
+
+.mm_card:disabled {
+    cursor: default;
+}
+
+/* 表と裏を重ねて、カードごと回す */
+.mm_inner {
+    position: absolute;
+    inset: 0;
+    transform-style: preserve-3d;
+    transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.mm_card.is_open .mm_inner {
+    transform: rotateY(180deg);
+}
+
+.mm_side {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    border: 2px solid var(--text);
+    border-radius: 10px;
+    backface-visibility: hidden;   /* うしろ向きの面は見えないようにする */
+}
+
+/* 裏（めくる前）：黒いカードに、白い肉球もよう */
+.mm_back {
+    background-color: var(--text);
+    color: var(--bg);
+}
+
+.mm_back svg {
+    width: 40%;
+    height: 40%;
+    opacity: 0.45;
+}
+
+/* 表（めくった後）：絵 */
+.mm_front {
+    background-color: var(--bg);
+    color: var(--text);
+    transform: rotateY(180deg);
+}
+
+.mm_front svg {
+    width: 70%;
+    height: 70%;
+}
+
+.mm_icon {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.mm_icon .mm_fill,
+.mm_icon.mm_fill {
+    fill: currentColor;
+    stroke: none;
+}
+
+/* そろったカードは、少しうすくする */
+.mm_card.is_done .mm_front {
+    background-color: var(--bg-soft);
+    animation: mm_ok 0.4s ease-out;
+}
+
+@keyframes mm_ok {
+    50% { transform: rotateY(180deg) scale(1.08); }
+}
+
+.mm_card:hover:not(:disabled) .mm_back {
+    opacity: 0.85;
+}
+
+.mm_bottom {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.mm_msg {
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.mm_bottom .app_btn {
+    min-height: 42px;
+}
+
+@media (max-width: 900px) {
+    .mm {
+        gap: 10px;
+    }
+
+    .mm_grid {
+        width: min(100%, 360px, max(210px, 100vh - 400px));
+        width: min(100%, 360px, max(210px, 100svh - 400px));
+    }
+
+    .mm_status {
+        gap: 14px;
+    }
+
+    .mm_bottom {
+        flex-direction: column;
+        gap: 8px;
+    }
+}

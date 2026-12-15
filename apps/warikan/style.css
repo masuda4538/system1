@@ -1,0 +1,131 @@
+/* ---------- 割り勘計算 ---------- */
+.wari {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    width: min(100%, 520px);
+    margin: 0 auto;
+}
+
+.wari_field {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 16px;
+}
+
+.wari_label {
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.wari_money {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 700;
+}
+
+.wari_money .app_input {
+    width: 180px;
+    text-align: right;
+    font-size: 20px;
+    font-weight: 800;
+}
+
+/* 人数の −・＋ */
+.wari_stepper {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 700;
+}
+
+.wari_stepper .app_btn {
+    width: 44px;
+    min-height: 44px;
+    padding: 0;
+    font-size: 20px;
+}
+
+.wari_people {
+    min-width: 2ch;
+    font-size: 28px;
+    font-weight: 800;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+}
+
+.wari .app_choice {
+    justify-content: flex-end;
+}
+
+.wari .app_choice .app_btn {
+    min-height: 38px;
+    padding: 0 12px;
+    font-size: 14px;
+}
+
+/* 結果 */
+.wari_result {
+    padding: 20px;
+    border: 2px solid var(--text);
+    border-radius: 14px;
+    text-align: center;
+}
+
+.wari_result_label {
+    color: var(--text-soft);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+}
+
+.wari_main {
+    margin-top: 4px;
+    font-size: clamp(40px, 5vw, 60px);
+    font-weight: 800;
+    line-height: 1.1;
+    font-variant-numeric: tabular-nums;
+}
+
+.wari_main small {
+    margin-left: 4px;
+    font-size: 0.4em;
+}
+
+.wari_note {
+    margin-top: 6px;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.wari_sub {
+    margin-top: 6px;
+    color: var(--text-soft);
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.wari_sub:empty {
+    display: none;
+}
+
+@media (max-width: 900px) {
+    .wari {
+        gap: 12px;
+    }
+
+    .wari_money .app_input {
+        width: 150px;
+    }
+
+    .wari_result {
+        padding: 14px;
+    }
+
+    .wari_main {
+        font-size: 40px;
+    }
+}

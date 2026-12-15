@@ -1,0 +1,160 @@
+/* ---------- 数当てゲーム ---------- */
+.guess {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    width: min(100%, 520px);
+    margin: 0 auto;
+}
+
+/* 猫とふきだし */
+.guess_talk {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    width: 100%;
+}
+
+.guess_cat {
+    flex-shrink: 0;
+    width: clamp(64px, 100vh - 640px, 96px);
+    width: clamp(64px, 100svh - 640px, 96px);
+    height: auto;
+    transition: transform 0.3s;
+}
+
+.guess_cat.is_jump {
+    animation: guess_jump 0.4s ease-out;
+}
+
+@keyframes guess_jump {
+    40% { transform: translateY(-10px); }
+}
+
+.guess_say {
+    position: relative;
+    flex: 1;
+    padding: 12px 16px;
+    border: 2px solid var(--text);
+    border-radius: 14px;
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.6;
+}
+
+/* ふきだしの、猫の方へのびる角 */
+.guess_say::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: -10px;
+    width: 16px;
+    height: 16px;
+    border-bottom: 2px solid var(--text);
+    border-left: 2px solid var(--text);
+    background-color: var(--bg);
+    transform: translateY(-50%) rotate(45deg);
+}
+
+/* 答えがありそうな範囲 */
+.guess_range {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    font-size: 16px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+}
+
+.guess_range > span {
+    min-width: 3ch;
+    text-align: center;
+}
+
+.guess_track {
+    position: relative;
+    flex: 1;
+    height: 14px;
+    border: 2px solid var(--text);
+    border-radius: 999px;
+    overflow: hidden;
+}
+
+.guess_track span {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: var(--from, 0%);
+    width: var(--size, 100%);
+    background-color: var(--text);
+    transition: left 0.4s, width 0.4s;
+}
+
+.guess_form {
+    display: flex;
+    gap: 8px;
+    width: 100%;
+}
+
+.guess_form .app_input {
+    flex: 1;
+    min-width: 0;
+    font-size: 22px;
+    font-weight: 800;
+    text-align: center;
+}
+
+.guess_left {
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.guess_left strong {
+    font-size: 22px;
+}
+
+/* これまでの予想 */
+.guess_history {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px;
+    min-height: 32px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.guess_history li {
+    padding: 4px 10px;
+    border: 1px solid var(--text);
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.guess_history li.is_hit {
+    background-color: var(--text);
+    color: var(--bg);
+}
+
+.guess .app_btn {
+    min-height: 44px;
+}
+
+@media (max-width: 900px) {
+    .guess {
+        gap: 10px;
+    }
+
+    .guess_cat {
+        width: 60px;
+    }
+
+    .guess_say {
+        padding: 10px 12px;
+        font-size: 14px;
+    }
+}

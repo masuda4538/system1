@@ -79,7 +79,7 @@
             <div class="app_head">
                 <span class="eyebrow">WORK 04</span>
                 <h1>TODOリスト</h1>
-                <p>やることを追加して、できたらチェックします。ページを閉じても、ブラウザに保存されます。</p>
+                <p>やることを追加して、できたらチェックします。「まだ」「できた」で絞りこめます。</p>
             </div>
 
             <!-- 使った技術・工夫したところ（スマホでは、押すとひらく） -->
@@ -87,12 +87,12 @@
                 <summary>この作品について</summary>
                 <section>
                     <h2>使った技術</h2>
-                    <ul class="app_tags"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>localStorage</li></ul>
+                    <ul class="app_tags"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
                 </section>
                 <section>
                     <h2>工夫したところ</h2>
                     <ul>
-                        <li>localStorage に保存して、ページを閉じても消えないようにした</li>
+                        <li>追加・チェック・削除のたびに、配列から一覧を作りなおすようにした</li>
                         <li>「すべて・まだ・できた」で表示を切りかえられるようにした</li>
                         <li>入力された文字は textContent で表示して、HTMLとして動かないようにした（安全のため）</li>
                     </ul>

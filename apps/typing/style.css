@@ -1,0 +1,116 @@
+/* ---------- タイピング練習 ---------- */
+.type {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    width: min(100%, 600px);
+    margin: 0 auto;
+}
+
+.type_status {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    color: var(--text-soft);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.type_status strong {
+    color: var(--text);
+    font-size: 20px;
+    font-variant-numeric: tabular-nums;
+}
+
+/* 打つことば */
+.type_card {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: clamp(130px, 100vh - 520px, 220px);
+    min-height: clamp(130px, 100svh - 520px, 220px);
+    padding: 20px;
+    border: 2px solid var(--text);
+    border-radius: 14px;
+    text-align: center;
+}
+
+.type_word {
+    overflow-wrap: anywhere;
+    font-family: "SFMono-Regular", Consolas, "Courier New", monospace;
+    font-size: clamp(36px, 4.4vw, 56px);
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.type_done {
+    color: var(--text);
+}
+
+.type_rest {
+    color: var(--text-soft);
+    opacity: 0.6;
+}
+
+/* まちがえたら、少しゆれる */
+.type_card.is_miss {
+    animation: type_shake 0.25s;
+}
+
+@keyframes type_shake {
+    25% { transform: translateX(-6px); }
+    75% { transform: translateX(6px); }
+}
+
+.type_meaning {
+    margin-top: 10px;
+    color: var(--text-soft);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.type_input {
+    width: 100%;
+    font-family: "SFMono-Regular", Consolas, "Courier New", monospace;
+    font-size: 20px;
+    text-align: center;
+}
+
+.type_bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.type_best {
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.type_best strong {
+    font-size: 20px;
+}
+
+@media (max-width: 900px) {
+    .type {
+        gap: 12px;
+    }
+
+    .type_card {
+        min-height: 120px;
+        padding: 14px;
+    }
+
+    .type_word {
+        font-size: 34px;
+    }
+
+    .type_status {
+        font-size: 12px;
+    }
+
+    .type_status strong {
+        font-size: 17px;
+    }
+}

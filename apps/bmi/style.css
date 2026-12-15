@@ -1,0 +1,170 @@
+/* ---------- BMI計算 ---------- */
+.bmi {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    width: min(100%, 540px);
+    margin: 0 auto;
+}
+
+.bmi_inputs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.bmi_field {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 700;
+}
+
+.bmi_name {
+    font-size: 14px;
+}
+
+.bmi_field .app_input {
+    flex: 1;
+    min-width: 0;
+    text-align: right;
+    font-size: 20px;
+    font-weight: 800;
+}
+
+/* 結果 */
+.bmi_result {
+    text-align: center;
+}
+
+.bmi_label {
+    color: var(--text-soft);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+}
+
+.bmi_value {
+    font-size: clamp(48px, 6vw, 72px);
+    font-weight: 800;
+    line-height: 1.1;
+    font-variant-numeric: tabular-nums;
+}
+
+.bmi_judge {
+    font-size: 18px;
+    font-weight: 800;
+}
+
+/* メーター：区切りの長さ（BMIの幅）に合わせて、横にならべる */
+.bmi_gauge {
+    position: relative;
+    padding-top: 16px;
+}
+
+.bmi_bar {
+    display: flex;
+    height: 34px;
+    border: 2px solid var(--text);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.bmi_seg {
+    display: grid;
+    place-items: center;
+    min-width: 0;
+    overflow: hidden;
+    color: var(--text-soft);
+    font-size: 10px;
+    font-weight: 700;
+    white-space: nowrap;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.bmi_seg + .bmi_seg {
+    border-left: 1px solid var(--text);
+}
+
+.bmi_seg.is_low    { flex: 3.5; }
+.bmi_seg.is_normal { flex: 6.5; }
+.bmi_seg.is_o1, .bmi_seg.is_o2, .bmi_seg.is_o3, .bmi_seg.is_o4 { flex: 5; }
+
+/* 今の判定の場所を、黒くぬる */
+.bmi_seg.is_now {
+    background-color: var(--text);
+    color: var(--bg);
+}
+
+/* ▼ の場所は、script.js が --at に入れる */
+.bmi_marker {
+    position: absolute;
+    top: 0;
+    left: var(--at, 50%);
+    width: 0;
+    height: 0;
+    border-top: 12px solid var(--text);
+    border-right: 8px solid transparent;
+    border-left: 8px solid transparent;
+    transform: translateX(-50%);
+    transition: left 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.bmi_scale {
+    position: relative;
+    height: 18px;
+    margin-top: 4px;
+    color: var(--text-soft);
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.bmi_scale span {
+    position: absolute;
+    left: var(--at);
+    transform: translateX(-50%);
+}
+
+.bmi_std {
+    font-size: 14px;
+    font-weight: 700;
+    text-align: center;
+}
+
+.bmi_std strong {
+    font-size: 20px;
+}
+
+.bmi_note {
+    color: var(--text-soft);
+    font-size: 12px;
+    text-align: center;
+}
+
+@media (max-width: 900px) {
+    .bmi {
+        gap: 12px;
+    }
+
+    .bmi_inputs {
+        grid-template-columns: 1fr;
+        gap: 8px;
+    }
+
+    .bmi_name {
+        width: 3em;
+    }
+
+    .bmi_value {
+        font-size: 48px;
+    }
+
+    /* せまい画面では、区切りの名前は出さない（色だけ） */
+    .bmi_seg {
+        font-size: 0;
+    }
+
+    .bmi_bar {
+        height: 22px;
+    }
+}

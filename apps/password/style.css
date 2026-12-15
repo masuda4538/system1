@@ -1,0 +1,142 @@
+/* ---------- パスワード生成 ---------- */
+.pw {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    width: min(100%, 560px);
+    margin: 0 auto;
+}
+
+/* 作ったパスワード */
+.pw_out {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 10px 10px 16px;
+    border: 2px solid var(--text);
+    border-radius: 12px;
+}
+
+.pw_text {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+    font-family: "SFMono-Regular", Consolas, "Courier New", monospace;
+    font-size: clamp(18px, 2vw, 24px);
+    font-weight: 700;
+    line-height: 1.4;
+    letter-spacing: 0.04em;
+}
+
+.pw_out .app_btn {
+    flex-shrink: 0;
+    min-height: 42px;
+    padding: 0 14px;
+}
+
+/* 強さのメーター */
+.pw_strength {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.pw_meter {
+    flex: 1;
+    height: 10px;
+    border: 2px solid var(--text);
+    border-radius: 999px;
+    overflow: hidden;
+}
+
+.pw_meter span {
+    display: block;
+    width: var(--rate, 0%);
+    height: 100%;
+    background-color: var(--text);
+    transition: width 0.3s;
+}
+
+.pw_strength_text {
+    min-width: 6em;
+    font-size: 14px;
+    font-weight: 800;
+    text-align: right;
+}
+
+/* 長さ */
+.pw_length {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.pw_length input {
+    flex: 1;
+    accent-color: var(--text);
+}
+
+.pw_length output {
+    min-width: 2ch;
+    font-size: 22px;
+    font-weight: 800;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+
+/* 使う文字 */
+.pw_options {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px 16px;
+    margin: 0;
+    padding: 12px 16px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+.pw_options legend {
+    padding: 0 6px;
+    color: var(--text-soft);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.pw_options label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.pw_options input {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--text);
+}
+
+.pw_options .pw_wide {
+    grid-column: 1 / -1;
+}
+
+.pw_make {
+    width: 100%;
+}
+
+@media (max-width: 900px) {
+    .pw {
+        gap: 12px;
+    }
+
+    .pw_options {
+        gap: 6px 10px;
+        padding: 8px 12px 10px;
+    }
+
+    .pw_options label {
+        font-size: 13px;
+    }
+}

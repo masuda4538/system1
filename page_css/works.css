@@ -192,3 +192,82 @@
         margin-top: 10px;
     }
 }
+
+/* ---------- 最初の画面の窓：フォルダ名を3列にならべる ---------- */
+.term_cols {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: 12px;
+}
+
+.term_cols span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.term_cols .term_note {
+    grid-column: span 2;
+    color: var(--text-soft);
+}
+
+/* ---------- しゅるいの絞りこみボタン（すべて・ツール・ゲーム） ---------- */
+.work_filter {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 24px;
+}
+
+.work_filter_btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 40px;
+    padding: 0 16px;
+    border: 2px solid var(--text);
+    border-radius: 999px;
+    background-color: var(--bg);
+    color: var(--text);
+    font: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.work_filter_btn span {
+    color: var(--text-soft);
+    font-size: 12px;
+}
+
+.work_filter_btn:hover,
+.work_filter_btn[aria-pressed="true"] {
+    background-color: var(--text);
+    color: var(--bg);
+}
+
+.work_filter_btn:hover span,
+.work_filter_btn[aria-pressed="true"] span {
+    color: var(--bg);
+    opacity: 0.7;
+}
+
+/* えらんだしゅるいではないカードは、かくす */
+.work_card.is_hidden {
+    display: none;
+}
+
+.work_list {
+    margin-top: 20px;
+}
+
+/* カードの「ツール / ゲーム」の印 */
+.work_kind {
+    padding: 1px 8px;
+    border: 1px solid var(--text-soft);
+    border-radius: 999px;
+    color: var(--text-soft);
+    font-size: 11px;
+    letter-spacing: 0.05em;
+}

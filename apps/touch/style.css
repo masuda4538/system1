@@ -1,0 +1,130 @@
+/* ---------- ねこタッチ ---------- */
+.wack {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+}
+
+.wack_status {
+    display: flex;
+    gap: 24px;
+    color: var(--text-soft);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.wack_status strong {
+    margin-left: 4px;
+    color: var(--text);
+    font-size: 20px;
+    font-variant-numeric: tabular-nums;
+}
+
+/* 3×3 の穴。大きさは画面の高さに合わせる */
+.wack_field {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: clamp(8px, 1.5vw, 16px);
+    width: min(100%, 420px, max(220px, 100vh - 350px));
+    width: min(100%, 420px, max(220px, 100svh - 350px));
+    aspect-ratio: 1 / 1;
+}
+
+/* 穴：うしろに「穴の奥」、前に「穴のふち（下半分）」を重ねて、猫がその間から出てくるように見せる */
+.wack_hole {
+    position: relative;
+    overflow: hidden;
+}
+
+.wack_hole::before,
+.wack_hole::after {
+    content: "";
+    position: absolute;
+    right: 4%;
+    bottom: 2%;
+    left: 4%;
+    border: 3px solid var(--text);
+    background-color: var(--bg-soft);
+}
+
+/* 穴の奥（楕円まるごと） */
+.wack_hole::before {
+    height: 28%;
+    border-radius: 50%;
+    z-index: 0;
+}
+
+/* 穴のふち（楕円の下半分）：猫の体の下の方をかくす */
+.wack_hole::after {
+    height: 14%;
+    border-top: 0;
+    border-radius: 0 0 50% 50% / 0 0 100% 100%;
+    z-index: 2;
+}
+
+.wack_cat {
+    position: absolute;
+    right: 4%;
+    bottom: 14%;
+    left: 4%;
+    height: 90%;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+    transform: translateY(130%);   /* ふだんは穴の中にかくれている */
+    transition: transform 0.18s ease-out;
+    z-index: 1;
+}
+
+.wack_cat.is_up {
+    transform: translateY(0);
+}
+
+/* タッチされたら、にっこりして、少しはねる */
+.wack_cat.is_hit {
+    transform: translateY(-6%);
+}
+
+.wack_svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.wack_field.is_playing .wack_hole {
+    cursor: crosshair;
+}
+
+.wack_bottom {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+.wack_msg {
+    font-size: 15px;
+    font-weight: 700;
+    text-align: center;
+}
+
+.wack_bottom .app_btn {
+    min-width: 180px;
+}
+
+@media (max-width: 900px) {
+    .wack {
+        gap: 10px;
+    }
+
+    .wack_field {
+        width: min(100%, 340px, max(210px, 100vh - 420px));
+        width: min(100%, 340px, max(210px, 100svh - 420px));
+    }
+
+    .wack_msg {
+        font-size: 14px;
+    }
+}

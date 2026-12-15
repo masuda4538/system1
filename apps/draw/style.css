@@ -1,0 +1,80 @@
+/* ---------- お絵かき ---------- */
+.draw {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.draw_tools {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.draw .app_btn {
+    min-height: 40px;
+    padding: 0 12px;
+    font-size: 14px;
+}
+
+.draw_swatch {
+    width: 14px;
+    height: 14px;
+    border: 2px solid currentColor;
+    border-radius: 50%;
+    background-color: var(--c);
+}
+
+.draw_size {
+    width: 44px;
+}
+
+.draw_dot {
+    width: var(--s);
+    height: var(--s);
+    border-radius: 50%;
+    background-color: currentColor;
+}
+
+/* 絵をかく紙：黒モードでも白い紙のまま（保存した画像と同じ見た目にする） */
+.draw_canvas {
+    display: block;
+    width: 100%;
+    height: clamp(200px, 100vh - 330px, 560px);
+    height: clamp(200px, 100svh - 330px, 560px);
+    border: 2px solid var(--text);
+    border-radius: 12px;
+    background-color: #FFFFFF;
+    cursor: crosshair;
+    touch-action: none;   /* スマホで、かいている時に画面がスクロールしないようにする */
+}
+
+.draw_actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+}
+
+@media (max-width: 900px) {
+    .draw_canvas {
+        height: clamp(180px, 100vh - 470px, 520px);
+        height: clamp(180px, 100svh - 470px, 520px);
+    }
+
+    .draw_tools {
+        justify-content: center;
+    }
+
+    .draw .app_btn {
+        padding: 0 10px;
+        font-size: 13px;
+    }
+
+    .draw_actions .app_btn {
+        flex: 1;
+        min-width: 0;
+        padding: 0 6px;
+    }
+}

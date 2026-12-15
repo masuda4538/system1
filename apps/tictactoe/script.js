@@ -1,5 +1,7 @@
 // =========================================================
-// ○×ゲーム（あなた：○ ／ 猫：肉球）
+// ○×ゲーム（あなた・1P：○ ／ 猫・2P：肉球）
+//  ・猫と：あなたが打ったら、猫が考えて打つ
+//  ・ふたりで：○ と 肉球 を、交代で打つ
 //  board は 9マスの配列。'o' / 'x' / null が入る
 //    0 | 1 | 2
 //    3 | 4 | 5
@@ -12,6 +14,8 @@ const cat = document.getElementById('ox_cat');
 const levelButtons = document.querySelectorAll('.ox_level');
 const resetButton = document.getElementById('ox_reset');
 const marks = document.getElementById('ox_marks');
+const vsButtons = document.querySelectorAll('.app_vs_btn');
+const levelBox = document.getElementById('ox_levels');
 
 // そろったら勝ちになる8本の線
 const LINES = [
@@ -24,6 +28,8 @@ let board = [];
 let level = 'normal';
 let playing = false;
 let youFirst = true;      // 先に打つ人（1回ごとに入れかえる）
+let vs = 'cat';           // 'cat'（猫と）か 'two'（ふたりで）
+let turn = 'o';           // ふたりのとき：今の番（'o' = 1P、'x' = 2P）
 let round = 0;            // 何回目の勝負か（猫が考えている間に「もう一回」を押されたときのため）
 const score = { win: 0, draw: 0, lose: 0 };
 
@@ -102,7 +108,7 @@ function put(i, mark) {
   const svg = marks.content.querySelector('[data-mark="' + mark + '"]').cloneNode(true);
   cells[i].appendChild(svg);
   cells[i].disabled = true;
-  cells[i].setAttribute('aria-label', (i + 1) + '番目のマス：' + (mark === 'o' ? 'あなた' : '猫'));
+  cells[i].setAttribute('aria-label', (i + 1) + '番目のマス：' + (mark === 'o' ? '○' : '肉球'));
 }
 
 function setFace(face) {
@@ -124,13 +130,14 @@ function checkEnd() {
   cells.forEach(function (c) { c.disabled = true; });
   result.line.forEach(function (i) { cells[i].classList.add('is_line'); });
 
+  const two = vs === 'two';
   if (result.winner === 'o') {
     score.win++;
-    message.textContent = 'あなたの勝ち！';
-    setFace('sad');
+    message.textContent = two ? '1P（○）の勝ち！' : 'あなたの勝ち！';
+    setFace(two ? 'happy' : 'sad');
   } else if (result.winner === 'x') {
     score.lose++;
-    message.textContent = '猫の勝ち…！';
+    message.textContent = two ? '2P（肉球）の勝ち！' : '猫の勝ち…！';
     setFace('happy');
   } else {
     score.draw++;
@@ -165,7 +172,10 @@ function start() {
     c.classList.remove('is_line');
     c.setAttribute('aria-label', (i + 1) + '番目のマス');
   });
-  if (youFirst) {
+  if (vs === 'two') {
+    turn = youFirst ? 'o' : 'x';
+    showTurn();
+  } else if (youFirst) {
     message.textContent = 'あなたが先です（○）';
   } else {
     catTurn();
@@ -175,6 +185,14 @@ function start() {
 cells.forEach(function (cell, i) {
   cell.addEventListener('click', function () {
     if (!playing || board[i] !== null) { return; }
+    if (vs === 'two') {
+      // ふたりで：今の番の人のしるしを置いて、番を交代する
+      put(i, turn);
+      if (checkEnd()) { return; }
+      turn = turn === 'o' ? 'x' : 'o';
+      showTurn();
+      return;
+    }
     put(i, 'o');
     if (checkEnd()) { return; }
     catTurn();
@@ -185,6 +203,29 @@ levelButtons.forEach(function (button) {
   button.addEventListener('click', function () {
     level = button.dataset.level;
     levelButtons.forEach(function (b) { b.setAttribute('aria-pressed', String(b === button)); });
+  });
+});
+
+// ふたりのとき：今の番を表示する
+function showTurn() {
+  message.textContent = turn === 'o' ? '1Pの番です（○）' : '2Pの番です（肉球）';
+}
+
+// あそび方の切りかえ（成績もリセット）
+vsButtons.forEach(function (button) {
+  button.addEventListener('click', function () {
+    vs = button.dataset.vs;
+    vsButtons.forEach(function (b) { b.setAttribute('aria-pressed', String(b === button)); });
+    const two = vs === 'two';
+    levelBox.hidden = two;   // ふたりのときは、猫の強さはいらない
+    document.getElementById('ox_win_label').textContent = two ? '1Pの勝ち' : 'かち';
+    document.getElementById('ox_lose_label').textContent = two ? '2Pの勝ち' : 'まけ';
+    score.win = 0;
+    score.draw = 0;
+    score.lose = 0;
+    drawScore();
+    youFirst = true;
+    start();
   });
 });
 

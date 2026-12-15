@@ -378,3 +378,90 @@ body.dark .app_cat .ac_cat {
     background-color: var(--text);
     color: var(--bg);
 }
+
+/* ---------- あそび方の切りかえ（猫と・ひとりで／ふたりで） ---------- */
+.app_vs {
+    flex-shrink: 0;
+}
+
+.app_vs .app_btn {
+    min-height: 34px;
+    padding: 0 14px;
+    border-radius: 999px;
+    font-size: 13px;
+}
+
+/* ふたりであそぶとき：今の番の人の名前を黒くぬる */
+.app_turn {
+    display: inline-block;
+    padding: 2px 10px;
+    border: 2px solid var(--text);
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 800;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.app_turn.is_now {
+    background-color: var(--text);
+    color: var(--bg);
+}
+
+/* hidden をつけたものは、display を指定していても、かならずかくす */
+.app_box [hidden] {
+    display: none !important;
+}
+
+/* ふたりのとき：1P・2P の記録をならべる */
+.app_players {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+}
+
+.app_players strong {
+    margin-left: 4px;
+    font-size: 15px;
+}
+
+/* スマホで画面が低いとき：上の「WORK 〇〇」をかくして、すき間もつめる（アプリが1画面に入るように） */
+@media (max-width: 900px) and (max-height: 760px) {
+    .app_head .eyebrow {
+        display: none;
+    }
+
+    .app_main {
+        gap: 10px;
+        padding-top: 8px;
+    }
+
+    .app_head h1 {
+        margin-top: 0;
+        font-size: 22px;
+    }
+
+    .app_box {
+        padding: 12px;
+    }
+}
+
+/* PCで画面が低いとき：左の説明の文字を少し小さくする */
+@media (min-width: 901px) and (max-height: 800px) {
+    .app_about li {
+        font-size: 12px;
+        line-height: 1.6;
+    }
+
+    .app_about section {
+        margin-top: 10px;
+    }
+}
+
+/* スマホで「この作品について」の中に入れた説明文 */
+.app_about > p {
+    margin-top: 10px;
+    color: var(--text-soft);
+    font-size: 13px;
+    line-height: 1.8;
+}

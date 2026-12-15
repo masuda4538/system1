@@ -271,3 +271,8 @@
     font-size: 11px;
     letter-spacing: 0.05em;
 }
+
+/* 将棋の駒アイコンの「王」 */
+.works_icon_kanji {
+    font-size: 26px;
+}

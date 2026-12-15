@@ -26,8 +26,8 @@
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     gap: clamp(6px, 1.2vw, 12px);
-    width: min(100%, 400px, max(220px, 100vh - 340px));
-    width: min(100%, 400px, max(220px, 100svh - 340px));
+    width: min(100%, 400px, max(220px, 100vh - 380px));
+    width: min(100%, 400px, max(220px, 100svh - 380px));
     aspect-ratio: 1 / 1;
     perspective: 800px;   /* 立体的にめくれるように */
 }
@@ -139,8 +139,8 @@
     }
 
     .mm_grid {
-        width: min(100%, 360px, max(210px, 100vh - 400px));
-        width: min(100%, 360px, max(210px, 100svh - 400px));
+        width: min(100%, 360px, max(200px, 100vh - 420px));
+        width: min(100%, 360px, max(200px, 100svh - 420px));
     }
 
     .mm_status {
@@ -151,4 +151,15 @@
         flex-direction: column;
         gap: 8px;
     }
+}
+
+/* ふたりのとき：1P・2P の組の数 */
+.mm_players {
+    display: flex;
+    gap: 10px;
+}
+
+.mm_players strong {
+    margin: 0 2px;
+    font-size: 15px;
 }

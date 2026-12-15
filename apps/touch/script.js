@@ -107,6 +107,9 @@ function end() {
   showBest();
   startButton.disabled = false;
   startButton.textContent = 'もう一回';
+  if (vs === 'two') {
+    message.textContent = twoPlayerEnd(score);
+  }
 }
 
 function start() {
@@ -115,7 +118,11 @@ function start() {
   playing = true;
   scoreText.textContent = '0';
   timeText.textContent = left;
-  message.textContent = '顔を出した猫にタッチ！';
+  message.textContent = (vs === 'two' ? (player + 1) + 'P：' : '') + '顔を出した猫にタッチ！';
+  if (vs === 'two') {
+    if (player === 0) { results = [null, null]; }   // 1Pから始めるときは、前の記録を消す
+    drawPlayers();
+  }
   startButton.disabled = true;
   field.classList.add('is_playing');
 
@@ -127,6 +134,59 @@ function start() {
 
   nextTimer = setTimeout(popUp, 500);
 }
+
+
+// ---------- ふたりで：1P → 2P の順に遊んで、くらべる ----------
+let vs = 'solo';        // 'solo'（ひとりで）か 'two'（ふたりで）
+let player = 0;         // 今遊んでいる人（0 = 1P、1 = 2P）
+let results = [null, null];
+const vsButtons = document.querySelectorAll('.app_vs_btn');
+const playersBox = document.getElementById('wack_players');
+const playerTags = [document.getElementById('wack_p1'), document.getElementById('wack_p2')];
+const bestBox = document.getElementById('wack_best_box');
+
+function drawPlayers() {
+  playerTags.forEach(function (tag, i) {
+    tag.querySelector('strong').textContent = results[i] === null ? '-' : results[i];
+    tag.classList.toggle('is_now', i === player);
+  });
+}
+
+// 1人分が終わったときに呼ぶ。ふたりの結果がそろったら、勝ち負けの文を返す
+function twoPlayerEnd(value) {
+  results[player] = value;
+  let text = '';
+  if (player === 0) {
+    player = 1;
+    text = '1Pは ' + value + '匹！ 次は2Pの番です';
+    startButton.textContent = '2Pスタート';
+  } else {
+    if (results[0] === results[1]) {
+      text = 'ひきわけ！（' + results[0] + '匹 ずつ）';
+    } else {
+      text = (results[0] > results[1] ? '1P' : '2P') + 'の勝ち！（' + results[0] + ' 対 ' + results[1] + '）';
+    }
+    player = 0;
+    startButton.textContent = 'もう一回（1Pから）';
+  }
+  drawPlayers();
+  return text;
+}
+
+vsButtons.forEach(function (button) {
+  button.addEventListener('click', function () {
+    if (playing) { return; }   // 遊んでいる最中は切りかえない
+    vs = button.dataset.vs;
+    vsButtons.forEach(function (b) { b.setAttribute('aria-pressed', String(b === button)); });
+    const two = vs === 'two';
+    playersBox.hidden = !two;
+    bestBox.hidden = two;
+    player = 0;
+    results = [null, null];
+    drawPlayers();
+    startButton.textContent = two ? '1Pスタート' : 'スタート';
+  });
+});
 
 startButton.addEventListener('click', start);
 

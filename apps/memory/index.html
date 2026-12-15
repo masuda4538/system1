@@ -79,7 +79,7 @@
             <div class="app_head">
                 <span class="eyebrow">WORK 13</span>
                 <h1>神経衰弱</h1>
-                <p>カードを2枚ずつめくって、同じ絵をそろえるゲームです。少ない手数でクリアをめざそう。</p>
+                <p>カードを2枚ずつめくって、同じ絵をそろえるゲームです。「ふたりで」にすると、交代でめくって、そろえた組の数で勝負できます。</p>
             </div>
 
             <!-- 使った技術・工夫したところ（スマホでは、押すとひらく） -->
@@ -96,6 +96,7 @@
                         <li>CSS の transform: rotateY() で、カードがくるっとめくれるようにした</li>
                         <li>2枚がちがったときは、少し見せてから裏にもどし、そのあいだは押せないようにした</li>
                         <li>いちばん少ない手数をおぼえておき、ベスト記録として出すようにした</li>
+                        <li>ふたりのときは、そろえたらもう一回、はずれたら交代、というルールにした</li>
                     </ul>
                 </section>
             </details>
@@ -104,10 +105,17 @@
         <!-- ===== アプリの本体 ===== -->
         <div class="app_box">
             <div class="mm">
-                <div class="mm_status">
+                <div class="app_choice app_vs" role="group" aria-label="あそび方"><button type="button" class="app_btn app_vs_btn" data-vs="solo" aria-pressed="true">ひとりで</button><button type="button" class="app_btn app_vs_btn" data-vs="two" aria-pressed="false">ふたりで</button></div>
+
+                <div class="mm_status" id="mm_status">
                     <p>手数 <strong id="mm_moves">0</strong></p>
                     <p>時間 <strong id="mm_time">0:00</strong></p>
                     <p>ベスト <strong id="mm_best">--</strong></p>
+                </div>
+                <!-- ふたりのとき：それぞれ何組そろえたか（今の番の人を黒くぬる） -->
+                <div class="mm_players" id="mm_players" hidden>
+                    <span class="app_turn is_now" id="mm_p1">1P <strong>0</strong>組</span>
+                    <span class="app_turn" id="mm_p2">2P <strong>0</strong>組</span>
                 </div>
 
                 <!-- カードは script.js で16枚ならべる -->
@@ -133,10 +141,12 @@
         </div>
     </main>
 
-    <!-- スマホでは「この作品について」をたたんでおく（アプリが1画面に入るように） -->
+    <!-- スマホでは「この作品について」をたたんでおき、説明文もその中に入れる（アプリが1画面に入るように） -->
     <script>
         if (window.matchMedia('(max-width: 900px)').matches) {
-            document.querySelector('.app_about').open = false;
+            const about = document.querySelector('.app_about');
+            about.open = false;
+            about.querySelector('summary').after(document.querySelector('.app_head p'));
         }
     </script>
 

@@ -8,7 +8,9 @@
 
 .wack_status {
     display: flex;
-    gap: 24px;
+    align-items: center;
+    gap: 20px;
+    white-space: nowrap;
     color: var(--text-soft);
     font-size: 13px;
     font-weight: 700;
@@ -26,8 +28,8 @@
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: clamp(8px, 1.5vw, 16px);
-    width: min(100%, 420px, max(220px, 100vh - 350px));
-    width: min(100%, 420px, max(220px, 100svh - 350px));
+    width: min(100%, 420px, max(220px, 100vh - 410px));
+    width: min(100%, 420px, max(220px, 100svh - 410px));
     aspect-ratio: 1 / 1;
 }
 
@@ -120,11 +122,22 @@
     }
 
     .wack_field {
-        width: min(100%, 340px, max(210px, 100vh - 420px));
-        width: min(100%, 340px, max(210px, 100svh - 420px));
+        width: min(100%, 340px, max(200px, 100vh - 450px));
+        width: min(100%, 340px, max(200px, 100svh - 450px));
     }
 
     .wack_msg {
         font-size: 14px;
+    }
+}
+
+.wack_status .app_players {
+    flex-wrap: nowrap;
+    gap: 6px;
+}
+
+@media (max-width: 900px) {
+    .wack_status {
+        gap: 12px;
     }
 }

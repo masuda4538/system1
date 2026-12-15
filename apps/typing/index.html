@@ -79,7 +79,7 @@
             <div class="app_head">
                 <span class="eyebrow">WORK 15</span>
                 <h1>タイピング練習</h1>
-                <p>プログラミングでよく使う英語（function・const など）を、30秒でどれだけ打てるかためします。意味も出ます。</p>
+                <p>プログラミングでよく使う英語（function・const など）を、30秒でどれだけ打てるかためします。「ふたりで」にすると、交代で打って勝負できます。</p>
             </div>
 
             <!-- 使った技術・工夫したところ（スマホでは、押すとひらく） -->
@@ -96,6 +96,7 @@
                         <li>まちがえた文字は入らないようにして、ミスの数だけ数えるようにした</li>
                         <li>打ち終わった文字と、まだの文字の色を分けて、どこまで打ったか分かるようにした</li>
                         <li>ベスト記録をこえたら、メッセージで教えるようにした</li>
+                        <li>ふたりのときは、1P → 2P の順に30秒ずつ打って、文字数でくらべるようにした</li>
                     </ul>
                 </section>
             </details>
@@ -104,6 +105,8 @@
         <!-- ===== アプリの本体 ===== -->
         <div class="app_box">
             <div class="type">
+                <div class="app_choice app_vs" role="group" aria-label="あそび方"><button type="button" class="app_btn app_vs_btn" data-vs="solo" aria-pressed="true">ひとりで</button><button type="button" class="app_btn app_vs_btn" data-vs="two" aria-pressed="false">ふたりで</button></div>
+
                 <div class="type_status">
                     <p>のこり <strong id="type_time">30</strong> 秒</p>
                     <p>正しく打った <strong id="type_count">0</strong> 文字</p>
@@ -120,16 +123,23 @@
 
                 <div class="type_bottom">
                     <button type="button" class="app_btn is_primary" id="type_start">スタート</button>
-                    <p class="type_best">ベスト <strong id="type_best">0</strong> 文字</p>
+                    <p class="type_best" id="type_best_box">ベスト <strong id="type_best">0</strong> 文字</p>
+                    <!-- ふたりのとき：それぞれの文字数 -->
+                    <div class="app_players" id="type_players" hidden>
+                        <span class="app_turn is_now" id="type_p1">1P <strong>-</strong></span>
+                        <span class="app_turn" id="type_p2">2P <strong>-</strong></span>
+                    </div>
                 </div>
             </div>
         </div>
     </main>
 
-    <!-- スマホでは「この作品について」をたたんでおく（アプリが1画面に入るように） -->
+    <!-- スマホでは「この作品について」をたたんでおき、説明文もその中に入れる（アプリが1画面に入るように） -->
     <script>
         if (window.matchMedia('(max-width: 900px)').matches) {
-            document.querySelector('.app_about').open = false;
+            const about = document.querySelector('.app_about');
+            about.open = false;
+            about.querySelector('summary').after(document.querySelector('.app_head p'));
         }
     </script>
 

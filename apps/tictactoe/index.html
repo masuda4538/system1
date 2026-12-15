@@ -79,7 +79,7 @@
             <div class="app_head">
                 <span class="eyebrow">WORK 12</span>
                 <h1>○×ゲーム</h1>
-                <p>黒猫と○×ゲームで勝負！ たて・よこ・ななめに3つそろえたら勝ちです。猫のしるしは肉球です。</p>
+                <p>黒猫と○×ゲームで勝負！ たて・よこ・ななめに3つそろえたら勝ちです。「ふたりで」にすると、2人で交代に打てます。</p>
             </div>
 
             <!-- 使った技術・工夫したところ（スマホでは、押すとひらく） -->
@@ -96,6 +96,7 @@
                         <li>「つよい」の猫は、ミニマックス法（先の手を全部ためす考え方）で、ぜったいに負けないようにした</li>
                         <li>「ふつう」は、ときどきわざと間ちがえるようにして、勝てるチャンスを作った</li>
                         <li>先に打つ人を、1回ごとに入れかえるようにした</li>
+                        <li>ふたりのときは、猫の考える部分を使わずに、○と肉球を交代で置くようにした</li>
                     </ul>
                 </section>
             </details>
@@ -104,6 +105,8 @@
         <!-- ===== アプリの本体 ===== -->
         <div class="app_box">
             <div class="ox">
+                <div class="app_choice app_vs" role="group" aria-label="あそび方"><button type="button" class="app_btn app_vs_btn" data-vs="cat" aria-pressed="true">猫と</button><button type="button" class="app_btn app_vs_btn" data-vs="two" aria-pressed="false">ふたりで</button></div>
+
                 <div class="ox_top">
                     <svg class="app_cat ox_cat" id="ox_cat" data-face="normal" viewBox="0 0 110 110" aria-hidden="true"><g transform="translate(0 -8)"><path class="ac_cat" d="M22 60 Q25 38 29 25 Q31 17 37 20 L53 34 Z"></path><path class="ac_cat" d="M88 60 Q85 38 81 25 Q79 17 73 20 L57 34 Z"></path><path class="ac_cat" d="M55 29 C78 29 91 47 93 68 C95 88 95 104 90 114 C84 124 70 128 55 128 C40 128 26 124 20 114 C15 104 15 88 17 68 C19 47 32 29 55 29 Z"></path><g class="app_face app_face_normal"><circle class="ac_eye" cx="40" cy="58" r="6.2"></circle><circle class="ac_eye" cx="64" cy="58" r="6.2"></circle></g><g class="app_face app_face_happy"><path class="ac_happy" d="M34 60 Q40 52 46 60 M58 60 Q64 52 70 60"></path></g><g class="app_face app_face_sad"><path class="ac_happy" d="M34 56 Q40 64 46 56 M58 56 Q64 64 70 56"></path><path class="app_tear" d="M72 64 q3 6 0 9 q-3 -3 0 -9 Z"></path></g></g></svg>
                     <p class="ox_msg" id="ox_msg" aria-live="polite">あなたの番です（○）</p>
@@ -122,7 +125,7 @@
                     <button type="button" class="ox_cell" data-i="8" aria-label="9番目のマス"></button>
                 </div>
 
-                <div class="app_choice" role="group" aria-label="猫の強さ">
+                <div class="app_choice ox_levels" id="ox_levels" role="group" aria-label="猫の強さ">
                     <button type="button" class="app_btn ox_level" data-level="easy" aria-pressed="false">よわい</button>
                     <button type="button" class="app_btn ox_level" data-level="normal" aria-pressed="true">ふつう</button>
                     <button type="button" class="app_btn ox_level" data-level="hard" aria-pressed="false">つよい</button>
@@ -130,9 +133,9 @@
 
                 <div class="ox_bottom">
                     <dl class="app_score">
-                        <div><dt>かち</dt><dd id="ox_win">0</dd></div>
+                        <div><dt id="ox_win_label">かち</dt><dd id="ox_win">0</dd></div>
                         <div><dt>ひきわけ</dt><dd id="ox_draw">0</dd></div>
-                        <div><dt>まけ</dt><dd id="ox_lose">0</dd></div>
+                        <div><dt id="ox_lose_label">まけ</dt><dd id="ox_lose">0</dd></div>
                     </dl>
                     <button type="button" class="app_btn" id="ox_reset">もう一回</button>
                 </div>
@@ -146,10 +149,12 @@
         </div>
     </main>
 
-    <!-- スマホでは「この作品について」をたたんでおく（アプリが1画面に入るように） -->
+    <!-- スマホでは「この作品について」をたたんでおき、説明文もその中に入れる（アプリが1画面に入るように） -->
     <script>
         if (window.matchMedia('(max-width: 900px)').matches) {
-            document.querySelector('.app_about').open = false;
+            const about = document.querySelector('.app_about');
+            about.open = false;
+            about.querySelector('summary').after(document.querySelector('.app_head p'));
         }
     </script>
 

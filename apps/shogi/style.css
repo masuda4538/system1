@@ -1,0 +1,260 @@
+/* ---------- 将棋 ---------- */
+.sg {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+/* 持ち駒の段 */
+.sg_hand_row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: min(100%, 540px, max(260px, 100vh - 420px));
+    width: min(100%, 540px, max(260px, 100svh - 420px));
+    min-height: 40px;
+}
+
+.sg_hand_row .app_turn {
+    flex-shrink: 0;
+    font-size: 12px;
+}
+
+.sg_hand {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    min-width: 0;
+}
+
+.sg_none {
+    color: var(--text-soft);
+    font-size: 12px;
+}
+
+.sg_hand_piece {
+    position: relative;
+    width: 34px;
+    height: 38px;
+    padding: 0;
+    border: 2px solid transparent;
+    border-radius: 6px;
+    background: none;
+    color: var(--text);
+    cursor: pointer;
+}
+
+.sg_hand_piece:hover,
+.sg_hand_piece.is_selected {
+    border-color: var(--text);
+}
+
+.sg_hand_piece small {
+    position: absolute;
+    right: -4px;
+    bottom: -4px;
+    min-width: 16px;
+    height: 16px;
+    border-radius: 999px;
+    background-color: var(--text);
+    color: var(--bg);
+    font-size: 10px;
+    font-weight: 800;
+    line-height: 16px;
+}
+
+/* 盤：9×9。大きさは画面の高さに合わせる */
+.sg_board {
+    display: grid;
+    grid-template-columns: repeat(9, minmax(0, 1fr));
+    grid-template-rows: repeat(9, minmax(0, 1fr));
+    flex-shrink: 0;
+    width: min(100%, 540px, max(260px, 100vh - 420px));
+    width: min(100%, 540px, max(260px, 100svh - 420px));
+    aspect-ratio: 1 / 1;
+    border: 3px solid var(--text);
+    background-color: var(--bg-soft);
+}
+
+.sg_cell {
+    position: relative;
+    min-width: 0;
+    min-height: 0;
+    padding: 0;
+    border: 0;
+    border-right: 1px solid var(--text);
+    border-bottom: 1px solid var(--text);
+    background: none;
+    color: var(--text);
+    cursor: pointer;
+}
+
+.sg_cell:nth-child(9n) {
+    border-right: 0;
+}
+
+.sg_cell:nth-child(n + 73) {
+    border-bottom: 0;
+}
+
+/* 最後に指したマス・えらんだ駒・動けるマス */
+.sg_cell.is_last {
+    background-color: var(--border);
+}
+
+.sg_cell.is_selected {
+    background-color: var(--text-soft);
+}
+
+.sg_cell.is_target::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 26%;
+    height: 26%;
+    border-radius: 50%;
+    background-color: var(--text);
+    opacity: 0.45;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+}
+
+.sg_cell.is_target:has(.sg_piece)::after {
+    width: 86%;
+    height: 86%;
+    border: 3px solid var(--text);
+    border-radius: 6px;
+    background: none;
+    opacity: 0.6;
+}
+
+/* 駒：五角形（ふちは文字の色、中は背景の色） */
+.sg_piece {
+    position: absolute;
+    inset: 7% 12% 5%;
+    display: grid;
+    place-items: center;
+    padding-top: 12%;
+    background-color: var(--text);
+    clip-path: polygon(50% 0, 86% 16%, 100% 100%, 0 100%, 14% 16%);
+    color: var(--text);
+    font-size: clamp(12px, 1.9vw, 24px);
+    font-weight: 800;
+    line-height: 1;
+}
+
+.sg_piece::before {
+    content: "";
+    position: absolute;
+    inset: 2px;
+    background-color: var(--bg);
+    clip-path: polygon(50% 0, 86% 16%, 100% 100%, 0 100%, 14% 16%);
+    z-index: -1;
+}
+
+.sg_piece {
+    isolation: isolate;   /* ::before を駒の後ろ（文字の下）に置くため */
+}
+
+/* 後手の駒は、さかさま */
+.sg_piece.is_gote {
+    transform: rotate(180deg);
+}
+
+/* 成った駒は、白黒を反対にして目立たせる */
+.sg_piece.is_promoted {
+    color: var(--bg);
+}
+
+.sg_piece.is_promoted::before {
+    display: none;
+}
+
+/* 持ち駒の中の駒 */
+.sg_hand_piece .sg_piece {
+    inset: 2px 3px 1px;
+    font-size: 16px;
+}
+
+.sg_bottom {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 8px 10px;
+}
+
+.sg_msg {
+    min-width: 12em;
+    font-size: 14px;
+    font-weight: 800;
+    text-align: center;
+}
+
+.sg_bottom .app_btn {
+    min-height: 36px;
+    padding: 0 12px;
+    font-size: 13px;
+}
+
+/* 「成りますか？」：盤の上にうかべる */
+.sg_promote {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 16px 20px;
+    border: 3px solid var(--text);
+    border-radius: 14px;
+    background-color: var(--bg);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+    transform: translate(-50%, -50%);
+    z-index: 5;
+}
+
+.sg_promote p {
+    font-weight: 800;
+}
+
+.sg_promote .app_btn {
+    min-height: 40px;
+}
+
+@media (max-width: 900px) {
+    .sg {
+        gap: 6px;
+    }
+
+    .sg_board,
+    .sg_hand_row {
+        width: min(100%, 460px, max(280px, 100vh - 406px));
+        width: min(100%, 460px, max(280px, 100svh - 406px));
+    }
+
+    .sg_piece {
+        font-size: clamp(11px, 3.6vw, 20px);
+    }
+
+    .sg_hand_row {
+        min-height: 34px;
+    }
+
+    .sg_hand_piece {
+        width: 28px;
+        height: 32px;
+    }
+
+    .sg_hand_piece .sg_piece {
+        font-size: 13px;
+    }
+
+    .sg_msg {
+        width: 100%;
+        font-size: 13px;
+    }
+}

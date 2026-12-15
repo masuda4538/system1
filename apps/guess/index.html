@@ -79,7 +79,7 @@
             <div class="app_head">
                 <span class="eyebrow">WORK 14</span>
                 <h1>数当てゲーム</h1>
-                <p>猫が思いうかべた1〜100の数を、7回以内で当てるゲームです。「もっと大きい」「もっと小さい」がヒントです。</p>
+                <p>猫が思いうかべた1〜100の数を、7回以内で当てるゲームです。「ふたりで」にすると、1人が数を決めて、もう1人が当てます。</p>
             </div>
 
             <!-- 使った技術・工夫したところ（スマホでは、押すとひらく） -->
@@ -96,6 +96,7 @@
                         <li>答えがありそうな範囲をバーで見せて、だんだんせまくなるのが分かるようにした</li>
                         <li>範囲の外の数や、同じ数を入れたときは、回数をへらさずに教えるようにした</li>
                         <li>7回あれば、まん中の数をえらび続けるとかならず当たる（二分探索の考え方）</li>
+                        <li>ふたりのときは、数を決める人の入力を ●●● でかくして、相手に見えないようにした</li>
                     </ul>
                 </section>
             </details>
@@ -104,6 +105,8 @@
         <!-- ===== アプリの本体 ===== -->
         <div class="app_box">
             <div class="guess">
+                <div class="app_choice app_vs" role="group" aria-label="あそび方"><button type="button" class="app_btn app_vs_btn" data-vs="cat" aria-pressed="true">猫と</button><button type="button" class="app_btn app_vs_btn" data-vs="two" aria-pressed="false">ふたりで</button></div>
+
                 <!-- 猫と、ふきだし -->
                 <div class="guess_talk">
                     <svg class="app_cat guess_cat" id="guess_cat" data-face="normal" viewBox="0 0 110 110" aria-hidden="true"><g transform="translate(0 -8)"><path class="ac_cat" d="M22 60 Q25 38 29 25 Q31 17 37 20 L53 34 Z"></path><path class="ac_cat" d="M88 60 Q85 38 81 25 Q79 17 73 20 L57 34 Z"></path><path class="ac_cat" d="M55 29 C78 29 91 47 93 68 C95 88 95 104 90 114 C84 124 70 128 55 128 C40 128 26 124 20 114 C15 104 15 88 17 68 C19 47 32 29 55 29 Z"></path><g class="app_face app_face_normal"><circle class="ac_eye" cx="40" cy="58" r="6.2"></circle><circle class="ac_eye" cx="64" cy="58" r="6.2"></circle></g><g class="app_face app_face_happy"><path class="ac_happy" d="M34 60 Q40 52 46 60 M58 60 Q64 52 70 60"></path></g><g class="app_face app_face_sad"><path class="ac_happy" d="M34 56 Q40 64 46 56 M58 56 Q64 64 70 56"></path><path class="app_tear" d="M72 64 q3 6 0 9 q-3 -3 0 -9 Z"></path></g></g></svg>
@@ -129,10 +132,12 @@
         </div>
     </main>
 
-    <!-- スマホでは「この作品について」をたたんでおく（アプリが1画面に入るように） -->
+    <!-- スマホでは「この作品について」をたたんでおき、説明文もその中に入れる（アプリが1画面に入るように） -->
     <script>
         if (window.matchMedia('(max-width: 900px)').matches) {
-            document.querySelector('.app_about').open = false;
+            const about = document.querySelector('.app_about');
+            about.open = false;
+            about.querySelector('summary').after(document.querySelector('.app_head p'));
         }
     </script>
 

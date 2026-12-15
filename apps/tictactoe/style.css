@@ -29,8 +29,8 @@
     grid-template-columns: repeat(3, minmax(0, 1fr));
     grid-template-rows: repeat(3, minmax(0, 1fr));
     flex-shrink: 0;
-    width: min(100%, 330px, max(180px, 100vh - 440px));
-    width: min(100%, 330px, max(180px, 100svh - 440px));
+    width: min(100%, 330px, max(180px, 100vh - 490px));
+    width: min(100%, 330px, max(180px, 100svh - 490px));
     aspect-ratio: 1 / 1;
     border: 3px solid var(--text);
     border-radius: 16px;
@@ -134,8 +134,8 @@
     }
 
     .ox_board {
-        width: min(100%, 300px, max(170px, 100vh - 480px));
-        width: min(100%, 300px, max(170px, 100svh - 480px));
+        width: min(100%, 300px, max(160px, 100vh - 510px));
+        width: min(100%, 300px, max(160px, 100svh - 510px));
     }
 
     .ox_cat {

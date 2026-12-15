@@ -137,10 +137,12 @@
         </div>
     </main>
 
-    <!-- スマホでは「この作品について」をたたんでおく（アプリが1画面に入るように） -->
+    <!-- スマホでは「この作品について」をたたんでおき、説明文もその中に入れる（アプリが1画面に入るように） -->
     <script>
         if (window.matchMedia('(max-width: 900px)').matches) {
-            document.querySelector('.app_about').open = false;
+            const about = document.querySelector('.app_about');
+            about.open = false;
+            about.querySelector('summary').after(document.querySelector('.app_head p'));
         }
     </script>
 

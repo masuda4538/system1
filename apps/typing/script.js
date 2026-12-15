@@ -3,6 +3,7 @@
 //  1. スタートを押すと、30秒はかり始める
 //  2. 出てきたことばを打つ。まちがえた文字は入らず、ミスとして数える
 //  3. 打ち終わったら、次のことばへ。時間が終わったら結果を出す
+//  ふたりで：1P が30秒 → 2P が30秒。正しく打った文字数でくらべる
 // =========================================================
 
 const timeText = document.getElementById('type_time');
@@ -130,6 +131,11 @@ function end() {
 
   doneText.textContent = count + '文字';
   restText.textContent = '';
+  if (vs === 'two') {
+    meaningText.textContent = twoPlayerEnd(count);
+    startButton.focus();
+    return;
+  }
   if (count > best) {
     best = count;
     meaningText.textContent = 'ベスト記録！ ミスは ' + miss + ' 回でした';
@@ -151,7 +157,11 @@ function start() {
   playing = true;
   input.disabled = false;
   input.value = '';
-  input.placeholder = 'ここに打ってください（半角の英字で）';
+  input.placeholder = (vs === 'two' ? (player + 1) + 'P：' : '') + 'ここに打ってください（半角の英字で）';
+  if (vs === 'two') {
+    if (player === 0) { results = [null, null]; }   // 1Pから始めるときは、前の記録を消す
+    drawPlayers();
+  }
   input.focus();
   startButton.disabled = true;
   nextWord();
@@ -162,6 +172,59 @@ function start() {
     if (left <= 0) { end(); }
   }, 1000);
 }
+
+
+// ---------- ふたりで：1P → 2P の順に遊んで、くらべる ----------
+let vs = 'solo';        // 'solo'（ひとりで）か 'two'（ふたりで）
+let player = 0;         // 今遊んでいる人（0 = 1P、1 = 2P）
+let results = [null, null];
+const vsButtons = document.querySelectorAll('.app_vs_btn');
+const playersBox = document.getElementById('type_players');
+const playerTags = [document.getElementById('type_p1'), document.getElementById('type_p2')];
+const bestBox = document.getElementById('type_best_box');
+
+function drawPlayers() {
+  playerTags.forEach(function (tag, i) {
+    tag.querySelector('strong').textContent = results[i] === null ? '-' : results[i];
+    tag.classList.toggle('is_now', i === player);
+  });
+}
+
+// 1人分が終わったときに呼ぶ。ふたりの結果がそろったら、勝ち負けの文を返す
+function twoPlayerEnd(value) {
+  results[player] = value;
+  let text = '';
+  if (player === 0) {
+    player = 1;
+    text = '1Pは ' + value + '文字！ 次は2Pの番です';
+    startButton.textContent = '2Pスタート';
+  } else {
+    if (results[0] === results[1]) {
+      text = 'ひきわけ！（' + results[0] + '文字 ずつ）';
+    } else {
+      text = (results[0] > results[1] ? '1P' : '2P') + 'の勝ち！（' + results[0] + ' 対 ' + results[1] + '）';
+    }
+    player = 0;
+    startButton.textContent = 'もう一回（1Pから）';
+  }
+  drawPlayers();
+  return text;
+}
+
+vsButtons.forEach(function (button) {
+  button.addEventListener('click', function () {
+    if (playing) { return; }   // 遊んでいる最中は切りかえない
+    vs = button.dataset.vs;
+    vsButtons.forEach(function (b) { b.setAttribute('aria-pressed', String(b === button)); });
+    const two = vs === 'two';
+    playersBox.hidden = !two;
+    bestBox.hidden = two;
+    player = 0;
+    results = [null, null];
+    drawPlayers();
+    startButton.textContent = two ? '1Pスタート' : 'スタート';
+  });
+});
 
 startButton.addEventListener('click', start);
 

@@ -79,7 +79,7 @@
             <div class="app_head">
                 <span class="eyebrow">WORK 06</span>
                 <h1>じゃんけん</h1>
-                <p>黒猫とじゃんけんで勝負！グー・チョキ・パーをえらんでください。</p>
+                <p>黒猫とじゃんけんで勝負！「ふたりで」にすると、2人で順番に手をえらんで勝負できます。</p>
             </div>
 
             <!-- 使った技術・工夫したところ（スマホでは、押すとひらく） -->
@@ -96,6 +96,7 @@
                         <li>勝ち負けの決め方を、表（オブジェクト）にまとめて、if 文を少なくした</li>
                         <li>「じゃん・けん・ぽん！」の間をつくって、結果が出るまでドキドキするようにした</li>
                         <li>勝ち負けで、猫の顔（にっこり・しょんぼり）が変わるようにした</li>
+                        <li>ふたりのときは、1Pの手をかくしておき、2Pがえらんでから同時に出すようにした</li>
                     </ul>
                 </section>
             </details>
@@ -104,15 +105,18 @@
         <!-- ===== アプリの本体 ===== -->
         <div class="app_box">
             <div class="jk">
-                <!-- 対戦：左が自分、右が猫 -->
+                <!-- あそび方：猫と／ふたりで -->
+                <div class="app_choice app_vs" role="group" aria-label="あそび方"><button type="button" class="app_btn app_vs_btn" data-vs="cat" aria-pressed="true">猫と</button><button type="button" class="app_btn app_vs_btn" data-vs="two" aria-pressed="false">ふたりで</button></div>
+
+                <!-- 対戦：左が自分、右が猫（ふたりのときは 1P と 2P） -->
                 <div class="jk_stage">
                     <div class="jk_side">
-                        <p class="jk_who">あなた</p>
+                        <p class="jk_who" id="jk_who_you">あなた</p>
                         <div class="jk_hand" id="jk_you"><span class="jk_q">?</span></div>
                     </div>
                     <p class="jk_vs">VS</p>
                     <div class="jk_side">
-                        <p class="jk_who">黒猫</p>
+                        <p class="jk_who" id="jk_who_cat">黒猫</p>
                         <div class="jk_hand jk_hand_cat" id="jk_cat"><svg class="jk_cat" viewBox="0 0 110 110" aria-hidden="true"><g transform="translate(0 -8)"><path class="ac_cat" d="M22 60 Q25 38 29 25 Q31 17 37 20 L53 34 Z"></path><path class="ac_cat" d="M88 60 Q85 38 81 25 Q79 17 73 20 L57 34 Z"></path><path class="ac_cat" d="M55 29 C78 29 91 47 93 68 C95 88 95 104 90 114 C84 124 70 128 55 128 C40 128 26 124 20 114 C15 104 15 88 17 68 C19 47 32 29 55 29 Z"></path><g class="jk_face jk_face_normal"><circle class="ac_eye" cx="40" cy="58" r="6.2"></circle><circle class="ac_eye" cx="64" cy="58" r="6.2"></circle></g><g class="jk_face jk_face_happy"><path class="ac_happy" d="M34 60 Q40 52 46 60 M58 60 Q64 52 70 60"></path></g><g class="jk_face jk_face_sad"><path class="ac_happy" d="M34 56 Q40 64 46 56 M58 56 Q64 64 70 56"></path><path class="jk_tear" d="M72 64 q3 6 0 9 q-3 -3 0 -9 Z"></path></g></g></svg></div>
                     </div>
                 </div>
@@ -128,9 +132,9 @@
 
                 <!-- 成績 -->
                 <dl class="jk_score">
-                    <div><dt>かち</dt><dd id="jk_win">0</dd></div>
+                    <div><dt id="jk_win_label">かち</dt><dd id="jk_win">0</dd></div>
                     <div><dt>あいこ</dt><dd id="jk_draw">0</dd></div>
-                    <div><dt>まけ</dt><dd id="jk_lose">0</dd></div>
+                    <div><dt id="jk_lose_label">まけ</dt><dd id="jk_lose">0</dd></div>
                 </dl>
                 <button type="button" class="jk_reset" id="jk_reset">成績をリセット</button>
 
@@ -144,10 +148,12 @@
         </div>
     </main>
 
-    <!-- スマホでは「この作品について」をたたんでおく（アプリが1画面に入るように） -->
+    <!-- スマホでは「この作品について」をたたんでおき、説明文もその中に入れる（アプリが1画面に入るように） -->
     <script>
         if (window.matchMedia('(max-width: 900px)').matches) {
-            document.querySelector('.app_about').open = false;
+            const about = document.querySelector('.app_about');
+            about.open = false;
+            about.querySelector('summary').after(document.querySelector('.app_head p'));
         }
     </script>
 

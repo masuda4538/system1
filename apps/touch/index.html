@@ -79,7 +79,7 @@
             <div class="app_head">
                 <span class="eyebrow">WORK 16</span>
                 <h1>ねこタッチ</h1>
-                <p>穴から顔を出した猫に、すばやくタッチするゲームです。30秒で何匹タッチできるかな？</p>
+                <p>穴から顔を出した猫に、すばやくタッチするゲームです。30秒で何匹タッチできるかな？「ふたりで」にすると、交代でスコアを競えます。</p>
             </div>
 
             <!-- 使った技術・工夫したところ（スマホでは、押すとひらく） -->
@@ -96,6 +96,7 @@
                         <li>時間がたつほど、猫が出てくる間かくを短くして、だんだんむずかしくした</li>
                         <li>猫が出たり入ったりする動きは、CSS の transform と transition で作った</li>
                         <li>ベスト記録をこえたら、メッセージで教えるようにした</li>
+                        <li>ふたりのときは、1P → 2P の順に30秒ずつ遊んで、スコアでくらべるようにした</li>
                     </ul>
                 </section>
             </details>
@@ -104,10 +105,17 @@
         <!-- ===== アプリの本体 ===== -->
         <div class="app_box">
             <div class="wack">
+                <div class="app_choice app_vs" role="group" aria-label="あそび方"><button type="button" class="app_btn app_vs_btn" data-vs="solo" aria-pressed="true">ひとりで</button><button type="button" class="app_btn app_vs_btn" data-vs="two" aria-pressed="false">ふたりで</button></div>
+
                 <div class="wack_status">
                     <p>のこり <strong id="wack_time">30</strong> 秒</p>
                     <p>スコア <strong id="wack_score">0</strong></p>
-                    <p>ベスト <strong id="wack_best">0</strong></p>
+                    <p id="wack_best_box">ベスト <strong id="wack_best">0</strong></p>
+                    <!-- ふたりのとき：ベストのかわりに、それぞれのスコア -->
+                    <div class="app_players" id="wack_players" hidden>
+                        <span class="app_turn is_now" id="wack_p1">1P <strong>-</strong></span>
+                        <span class="app_turn" id="wack_p2">2P <strong>-</strong></span>
+                    </div>
                 </div>
 
                 <!-- 9つの穴。猫がランダムに顔を出す -->
@@ -131,10 +139,12 @@
         </div>
     </main>
 
-    <!-- スマホでは「この作品について」をたたんでおく（アプリが1画面に入るように） -->
+    <!-- スマホでは「この作品について」をたたんでおき、説明文もその中に入れる（アプリが1画面に入るように） -->
     <script>
         if (window.matchMedia('(max-width: 900px)').matches) {
-            document.querySelector('.app_about').open = false;
+            const about = document.querySelector('.app_about');
+            about.open = false;
+            about.querySelector('summary').after(document.querySelector('.app_head p'));
         }
     </script>
 

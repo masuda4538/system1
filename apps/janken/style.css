@@ -298,3 +298,19 @@ body.dark .jk_cat .ac_cat {
         font-size: 18px;
     }
 }
+
+/* スマホで画面が低いとき：手の絵を少し小さくする */
+@media (max-width: 900px) and (max-height: 760px) {
+    .jk_hand {
+        width: 84px;
+    }
+
+    .jk_q {
+        font-size: 40px;
+    }
+
+    .jk_message {
+        margin: 8px 0;
+        font-size: 15px;
+    }
+}

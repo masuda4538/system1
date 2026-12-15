@@ -103,6 +103,21 @@
 
         <!-- ===== アプリの本体 ===== -->
         <div class="app_box">
+            <!-- 遊び方：右上の「？」でいつでも見られる（動きは ../help.js） -->
+            <button type="button" class="app_help_btn" id="app_help_open" aria-label="遊び方を見る" aria-expanded="false" aria-controls="app_help">？</button>
+            <div class="app_help" id="app_help" hidden>
+                <div class="app_help_card" role="dialog" aria-modal="false" aria-labelledby="app_help_title">
+                    <p class="app_help_title" id="app_help_title">遊び方</p>
+                    <ul class="app_help_list">
+                    <li><span class="app_key">駒を押す</span><span>自分の駒を押すと、動けるマスに点が出る → 点のマスを押して動かす</span></li>
+                    <li><span class="app_key">持ち駒</span><span>取った駒は横にならぶ。押してから、置きたいマスを押すと打てる</span></li>
+                    <li><span class="app_key">成り</span><span>敵陣（相手側の3段）に入ると「成りますか？」と聞かれる</span></li>
+                    <li><span class="app_key">待った</span><span>1手もどせる（猫と遊んでいるときは、猫の手といっしょに2手）</span></li>
+                    <li><span class="app_key">勝ち</span><span>相手の王（玉）を詰ませたら勝ち</span></li>
+                    </ul>
+                    <button type="button" class="app_btn is_primary app_help_close">わかった！</button>
+                </div>
+            </div>
             <div class="sg">
                 <div class="app_choice app_vs" role="group" aria-label="あそび方"><button type="button" class="app_btn app_vs_btn" data-vs="cat" aria-pressed="true">猫と</button><button type="button" class="app_btn app_vs_btn" data-vs="two" aria-pressed="false">ふたりで</button></div>
 
@@ -152,5 +167,6 @@
     <script>setupModeButton();</script>
     <!-- このアプリの動き -->
     <script src="script.js"></script>
+    <script src="../help.js"></script>
 </body>
 </html>

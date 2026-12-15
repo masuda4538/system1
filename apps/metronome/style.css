@@ -1,0 +1,149 @@
+/* ---------- メトロノーム ---------- */
+.mt {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+}
+
+/* ふりこの絵：大きさは画面の高さに合わせる */
+.mt_art {
+    width: min(100%, 260px, max(130px, 100vh - 560px));
+    width: min(100%, 260px, max(130px, 100svh - 560px));
+    height: auto;
+    overflow: visible;
+}
+
+.mt_arm {
+    transform-origin: 100px 150px;
+    transform: rotate(0deg);
+    transition-property: transform;
+    transition-timing-function: ease-in-out;
+}
+
+.mt_rod {
+    stroke: var(--text);
+    stroke-width: 5;
+    stroke-linecap: round;
+}
+
+.mt_weight,
+.mt_base,
+.mt_pin {
+    fill: var(--text);
+}
+
+.mt_pin {
+    stroke: var(--bg);
+    stroke-width: 2;
+}
+
+.mt_bpm {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    line-height: 1;
+}
+
+.mt_bpm strong {
+    font-size: clamp(48px, 5vw, 64px);
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+}
+
+.mt_bpm span {
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+}
+
+.mt_bpm small {
+    margin-left: 6px;
+    color: var(--text-soft);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.mt_tempo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: min(100%, 420px);
+}
+
+.mt_tempo input {
+    flex: 1;
+    accent-color: var(--text);
+}
+
+.mt_tempo .app_btn {
+    width: 42px;
+    min-height: 42px;
+    padding: 0;
+    font-size: 20px;
+}
+
+/* 拍の点：今の拍が光る（1拍目は大きい） */
+.mt_beats {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 24px;
+}
+
+.mt_dot {
+    width: 14px;
+    height: 14px;
+    border: 2px solid var(--text);
+    border-radius: 50%;
+    transition: background-color 0.08s, transform 0.08s;
+}
+
+.mt_dot.is_first {
+    width: 20px;
+    height: 20px;
+}
+
+.mt_dot.is_now {
+    background-color: var(--text);
+    transform: scale(1.2);
+}
+
+.mt .app_choice .app_btn {
+    min-height: 36px;
+    padding: 0 12px;
+    font-size: 13px;
+}
+
+.mt_buttons {
+    display: flex;
+    gap: 10px;
+}
+
+.mt_buttons .app_btn {
+    min-width: 140px;
+}
+
+@media (max-width: 900px) {
+    .mt {
+        gap: 10px;
+    }
+
+    .mt_art {
+        width: min(100%, 220px, max(110px, 100vh - 600px));
+        width: min(100%, 220px, max(110px, 100svh - 600px));
+    }
+
+    .mt_bpm strong {
+        font-size: 44px;
+    }
+
+    .mt_buttons .app_btn {
+        min-width: 0;
+        flex: 1;
+    }
+
+    .mt_buttons {
+        width: 100%;
+    }
+}

@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2048 | miffy の作成物</title>
+    <meta name="description" content="miffy が HTML・CSS・JavaScript で作った「2048」です。">
+
+    <!-- ページ移動のアニメーション：前のページでクリックした場所を読みこんで、そこから画面が開くように準備する -->
+    <script>
+        (function () {
+            var data = sessionStorage.getItem('page_wipe');
+            if (data === null) { return; }
+            sessionStorage.removeItem('page_wipe');
+            var p = JSON.parse(data);
+            var root = document.documentElement;
+            root.style.setProperty('--wipe-x', p.x + 'px');
+            root.style.setProperty('--wipe-y', p.y + 'px');
+            root.style.setProperty('--wipe-r', p.r + 'px');
+            if (typeof p.title === 'string') {
+                root.style.setProperty('--wipe-label', JSON.stringify(p.title));   // 移動先の名前（円が小さくなるまで表示）
+            }
+            root.classList.add('page_enter');
+        })();
+    </script>
+
+    <!-- Googleフォントの読み込み -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;800&display=swap" rel="stylesheet">
+
+    <!-- サイト共通の色・ボタン（白黒・黒モード） -->
+    <link rel="stylesheet" href="../../common_css/body.css">
+    <!-- アプリ共通の見た目 -->
+    <link rel="stylesheet" href="../app.css">
+    <!-- モード切り替えボタン（サイトと同じもの） -->
+    <link rel="stylesheet" href="../../common_css/mode_button.css">
+    <!-- このアプリだけの見た目 -->
+    <link rel="stylesheet" href="style.css">    <script src="../two_player.js"></script>
+
+</head>
+<body>
+    <!-- 黒モードを、表示される前に反映する（サイトで選んだモードと同じにする） -->
+    <script>
+        if (localStorage.getItem('mode') === 'dark') {
+            document.body.classList.add('dark');
+        }
+    </script>
+
+    <!-- 上の帯：左に「作成物にもどる」、まんなかに名前、右にモード切り替え（サイトのヘッダーと同じ場所） -->
+    <header class="app_header">
+        <a class="app_back" href="../../works.html#works" data-page-name="作成物">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+            <span>作成物にもどる</span>
+        </a>
+        <span class="app_brand">MIFFY'S WORKS</span>
+        <button id="mode_button" class="mode_button" aria-label="背景を黒にする">
+            <!-- 三日月アイコン -->
+            <svg class="icon_moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+            <!-- 太陽アイコン -->
+            <svg class="icon_sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="5"></circle>
+                <line x1="12" y1="1" x2="12" y2="3"></line>
+                <line x1="12" y1="21" x2="12" y2="23"></line>
+                <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                <line x1="1" y1="12" x2="3" y2="12"></line>
+                <line x1="21" y1="12" x2="23" y2="12"></line>
+                <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+            </svg>
+        </button>
+    </header>
+
+    <!-- PC：左に説明、右にアプリ（1画面におさまる）／スマホ：上に説明、下にアプリ -->
+    <main class="app_main">
+        <div class="app_info">
+            <div class="app_head">
+                <span class="eyebrow">WORK 24</span>
+                <h1>2048</h1>
+                <p>同じ数のタイルをぶつけて合体させ、2048 を目指すパズルです。「ふたりで」なら、60秒ずつ交代してスコアで勝負できます。</p>
+            </div>
+
+            <!-- 使った技術・工夫したところ（スマホでは、押すとひらく） -->
+            <details class="app_about" open>
+                <summary>この作品について</summary>
+                <section>
+                    <h2>使った技術</h2>
+                    <ul class="app_tags"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Pointer Events</li></ul>
+                </section>
+                <section>
+                    <h2>工夫したところ</h2>
+                    <ul>
+                        <li>どの向きに動かすときも、盤を回して「左に動かす」1つの関数で計算するようにした</li>
+                        <li>1回の動きで、合体したタイルが2回合体しないようにした</li>
+                        <li>スマホでは、指でなぞった向き（スワイプ）で動かせるようにした</li>
+                        <li>タイルの色は color-mix() で、数が大きいほど濃くなるようにした</li>
+                    </ul>
+                </section>
+            </details>
+        </div>
+
+        <!-- ===== アプリの本体 ===== -->
+        <div class="app_box">
+            <!-- 遊び方：右上の「？」でいつでも見られる（動きは ../help.js） -->
+            <button type="button" class="app_help_btn" id="app_help_open" aria-label="遊び方を見る" aria-expanded="false" aria-controls="app_help">？</button>
+            <div class="app_help" id="app_help" hidden>
+                <div class="app_help_card" role="dialog" aria-modal="false" aria-labelledby="app_help_title">
+                    <p class="app_help_title" id="app_help_title">遊び方</p>
+                    <ul class="app_help_list">
+                    <li><span class="app_key">← ↑ → ↓</span><span>矢印キー（WASD）で、全部のタイルが動く。スマホはスワイプ</span></li>
+                    <li><span class="app_key">合体</span><span>同じ数どうしがぶつかると、合体して2倍になる</span></li>
+                    <li><span class="app_key">目標</span><span>2048 を作ろう。動かせなくなったら終わり</span></li>
+                    <li><span class="app_key">ふたりで</span><span>60秒ずつ交代して、スコアで勝負</span></li>
+                    </ul>
+                    <button type="button" class="app_btn is_primary app_help_close">わかった！</button>
+                </div>
+            </div>
+            <div class="g2">
+                <div class="app_choice app_vs" role="group" aria-label="あそび方"><button type="button" class="app_btn app_vs_btn" data-vs="solo" aria-pressed="true">ひとりで</button><button type="button" class="app_btn app_vs_btn" data-vs="two" aria-pressed="false">ふたりで</button></div>
+
+                <div class="g2_status">
+                    <p>スコア <strong id="g2_score">0</strong></p>
+                    <p id="g2_best_box">ベスト <strong id="g2_best">0</strong></p>
+                    <p id="g2_time_box" hidden>のこり <strong id="g2_time">60</strong> 秒</p>
+                    <div class="app_players" id="g2_players" hidden>
+                        <span class="app_turn is_now">1P <strong>-</strong></span>
+                        <span class="app_turn">2P <strong>-</strong></span>
+                    </div>
+                </div>
+
+                <!-- 4×4 の盤 -->
+                <div class="g2_board" id="g2_board" aria-label="2048の盤" tabindex="0"></div>
+
+                <div class="g2_bottom">
+                    <p class="g2_msg" id="g2_msg" aria-live="polite">矢印キーかスワイプで、タイルを動かそう</p>
+                    <button type="button" class="app_btn" id="g2_start">はじめから</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- スマホでは「この作品について」をたたんでおき、説明文もその中に入れる（アプリが1画面に入るように） -->
+    <script>
+        if (window.matchMedia('(max-width: 900px)').matches) {
+            const about = document.querySelector('.app_about');
+            about.open = false;
+            about.querySelector('summary').after(document.querySelector('.app_head p'));
+        }
+    </script>
+
+    <!-- ページ移動のアニメーション・モード切り替え（サイトと同じもの） -->
+    <script src="../../js/page_transition.js"></script>
+    <script src="../../js/mode_button.js"></script>
+    <script>setupModeButton();</script>
+    <!-- このアプリの動き -->
+    <script src="script.js"></script>
+    <script src="../help.js"></script>
+</body>
+</html>

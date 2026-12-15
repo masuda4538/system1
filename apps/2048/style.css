@@ -1,0 +1,146 @@
+/* ---------- 2048 ---------- */
+.g2 {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+}
+
+.g2_status {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    color: var(--text-soft);
+    font-size: 13px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.g2_status strong {
+    margin-left: 4px;
+    color: var(--text);
+    font-size: 20px;
+    font-variant-numeric: tabular-nums;
+}
+
+.g2_status .app_players strong {
+    font-size: 14px;
+}
+
+/* 盤：4×4 */
+.g2_board {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-rows: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+    flex-shrink: 0;
+    width: min(100%, 420px, max(220px, 100vh - 400px));
+    width: min(100%, 420px, max(220px, 100svh - 400px));
+    aspect-ratio: 1 / 1;
+    padding: 8px;
+    border: 3px solid var(--text);
+    border-radius: 14px;
+    background-color: var(--bg-soft);
+    touch-action: none;   /* スワイプしたときに、画面がスクロールしないようにする */
+    user-select: none;
+}
+
+.g2_board:focus-visible {
+    outline: 3px solid var(--text);
+    outline-offset: 3px;
+}
+
+.g2_cell {
+    display: grid;
+    place-items: center;
+    min-width: 0;
+    min-height: 0;
+    border-radius: 8px;
+    background-color: var(--bg);
+    font-size: clamp(16px, 2.6vw, 34px);
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+}
+
+/* タイル：数が大きいほど、文字の色をまぜて濃くする（--level は 1〜11） */
+.g2_cell.has_tile {
+    border: 2px solid var(--text);
+    background-color: color-mix(in srgb, var(--text) calc(var(--level) * 8%), var(--bg));
+    color: var(--text);
+}
+
+/* 濃くなったら、文字は白（ダークモードでは黒）にする */
+.g2_cell.is_dark {
+    color: var(--bg);
+}
+
+.g2_cell.is_small {
+    font-size: clamp(13px, 2vw, 26px);
+}
+
+.g2_cell.is_new {
+    animation: g2_new 0.18s ease-out;
+}
+
+.g2_cell.is_merged {
+    animation: g2_merge 0.2s ease-out;
+}
+
+@keyframes g2_new {
+    from { transform: scale(0.3); }
+}
+
+@keyframes g2_merge {
+    50% { transform: scale(1.15); }
+}
+
+.g2_bottom {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.g2_msg {
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.g2_bottom .app_btn {
+    flex-shrink: 0;
+    min-width: 120px;
+}
+
+@media (max-width: 900px) {
+    .g2 {
+        gap: 10px;
+    }
+
+    .g2_board {
+        width: min(100%, 380px, max(220px, 100vh - 430px));
+        width: min(100%, 380px, max(220px, 100svh - 430px));
+        gap: 6px;
+        padding: 6px;
+    }
+
+    .g2_cell {
+        font-size: clamp(16px, 7vw, 30px);
+    }
+
+    .g2_cell.is_small {
+        font-size: clamp(12px, 5vw, 22px);
+    }
+
+    .g2_status {
+        gap: 12px;
+    }
+
+    .g2_bottom {
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .g2_msg {
+        font-size: 13px;
+        text-align: center;
+    }
+}

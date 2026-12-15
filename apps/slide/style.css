@@ -1,0 +1,127 @@
+/* ---------- スライドパズル ---------- */
+.sl {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+}
+
+.sl_status {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    color: var(--text-soft);
+    font-size: 13px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.sl_status strong {
+    margin-left: 4px;
+    color: var(--text);
+    font-size: 20px;
+    font-variant-numeric: tabular-nums;
+}
+
+.sl_status .app_players strong {
+    font-size: 14px;
+}
+
+/* 盤：タイルは中に絶対配置して、--x・--y で場所を決める */
+.sl_board {
+    position: relative;
+    flex-shrink: 0;
+    width: min(100%, 400px, max(220px, 100vh - 420px));
+    width: min(100%, 400px, max(220px, 100svh - 420px));
+    aspect-ratio: 1 / 1;
+    border: 3px solid var(--text);
+    border-radius: 14px;
+    background-color: var(--bg-soft);
+    --size: 3;
+    --gap: 6px;
+}
+
+.sl_tile {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: calc((100% - var(--gap) * (var(--size) + 1)) / var(--size));
+    height: calc((100% - var(--gap) * (var(--size) + 1)) / var(--size));
+    padding: 0;
+    border: 2px solid var(--text);
+    border-radius: 10px;
+    background-color: var(--bg);
+    color: var(--text);
+    font: inherit;
+    font-size: calc(min(100vw, 400px) / var(--size) / 3);
+    font-weight: 800;
+    cursor: pointer;
+    /* 1マスの大きさ + すき間 ずつ、ずらして置く */
+    transform: translate(
+        calc(var(--gap) + var(--x) * (100% + var(--gap))),
+        calc(var(--gap) + var(--y) * (100% + var(--gap)))
+    );
+    transition: transform 0.13s ease-out, background-color 0.2s;
+}
+
+.sl_tile:hover:not(:disabled) {
+    background-color: var(--bg-soft);
+}
+
+/* 正しい場所にあるタイルは、黒くぬる */
+.sl_tile.is_right {
+    background-color: var(--text);
+    color: var(--bg);
+}
+
+.sl_tile:disabled {
+    cursor: default;
+}
+
+.sl .app_choice .app_btn {
+    min-height: 34px;
+    padding: 0 14px;
+    font-size: 13px;
+}
+
+.sl_bottom {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.sl_msg {
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.sl_bottom .app_btn {
+    flex-shrink: 0;
+    min-width: 120px;
+}
+
+@media (max-width: 900px) {
+    .sl {
+        gap: 10px;
+    }
+
+    .sl_board {
+        width: min(100%, 360px, max(210px, 100vh - 470px));
+        width: min(100%, 360px, max(210px, 100svh - 470px));
+        --gap: 4px;
+    }
+
+    .sl_status {
+        gap: 12px;
+    }
+
+    .sl_bottom {
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .sl_msg {
+        font-size: 13px;
+        text-align: center;
+    }
+}

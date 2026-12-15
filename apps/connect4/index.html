@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>四目並べ | miffy の作成物</title>
+    <meta name="description" content="miffy が HTML・CSS・JavaScript で作った「四目並べ」です。">
+
+    <!-- ページ移動のアニメーション：前のページでクリックした場所を読みこんで、そこから画面が開くように準備する -->
+    <script>
+        (function () {
+            var data = sessionStorage.getItem('page_wipe');
+            if (data === null) { return; }
+            sessionStorage.removeItem('page_wipe');
+            var p = JSON.parse(data);
+            var root = document.documentElement;
+            root.style.setProperty('--wipe-x', p.x + 'px');
+            root.style.setProperty('--wipe-y', p.y + 'px');
+            root.style.setProperty('--wipe-r', p.r + 'px');
+            if (typeof p.title === 'string') {
+                root.style.setProperty('--wipe-label', JSON.stringify(p.title));   // 移動先の名前（円が小さくなるまで表示）
+            }
+            root.classList.add('page_enter');
+        })();
+    </script>
+
+    <!-- Googleフォントの読み込み -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;800&display=swap" rel="stylesheet">
+
+    <!-- サイト共通の色・ボタン（白黒・黒モード） -->
+    <link rel="stylesheet" href="../../common_css/body.css">
+    <!-- アプリ共通の見た目 -->
+    <link rel="stylesheet" href="../app.css">
+    <!-- モード切り替えボタン（サイトと同じもの） -->
+    <link rel="stylesheet" href="../../common_css/mode_button.css">
+    <!-- このアプリだけの見た目 -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- 黒モードを、表示される前に反映する（サイトで選んだモードと同じにする） -->
+    <script>
+        if (localStorage.getItem('mode') === 'dark') {
+            document.body.classList.add('dark');
+        }
+    </script>
+
+    <!-- 上の帯：左に「作成物にもどる」、まんなかに名前、右にモード切り替え（サイトのヘッダーと同じ場所） -->
+    <header class="app_header">
+        <a class="app_back" href="../../works.html#works" data-page-name="作成物">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+            <span>作成物にもどる</span>
+        </a>
+        <span class="app_brand">MIFFY'S WORKS</span>
+        <button id="mode_button" class="mode_button" aria-label="背景を黒にする">
+            <!-- 三日月アイコン -->
+            <svg class="icon_moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+            <!-- 太陽アイコン -->
+            <svg class="icon_sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="5"></circle>
+                <line x1="12" y1="1" x2="12" y2="3"></line>
+                <line x1="12" y1="21" x2="12" y2="23"></line>
+                <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                <line x1="1" y1="12" x2="3" y2="12"></line>
+                <line x1="21" y1="12" x2="23" y2="12"></line>
+                <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+            </svg>
+        </button>
+    </header>
+
+    <!-- PC：左に説明、右にアプリ（1画面におさまる）／スマホ：上に説明、下にアプリ -->
+    <main class="app_main">
+        <div class="app_info">
+            <div class="app_head">
+                <span class="eyebrow">WORK 26</span>
+                <h1>四目並べ</h1>
+                <p>石を上から落として、たて・よこ・ななめに4つならべたら勝ち。黒猫と勝負できます。「ふたりで」なら2人で対戦できます。</p>
+            </div>
+
+            <!-- 使った技術・工夫したところ（スマホでは、押すとひらく） -->
+            <details class="app_about" open>
+                <summary>この作品について</summary>
+                <section>
+                    <h2>使った技術</h2>
+                    <ul class="app_tags"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
+                </section>
+                <section>
+                    <h2>工夫したところ</h2>
+                    <ul>
+                        <li>石が下まで落ちる動きを、CSS のアニメーションで作った</li>
+                        <li>猫は、まん中の列ほど点数が高い考え方と、ミニマックス法（アルファベータ法）で先を読む</li>
+                        <li>「つよい」は7手先まで読むので、かなり強い</li>
+                        <li>4つならんだ石は、黒くふちどりして分かるようにした</li>
+                    </ul>
+                </section>
+            </details>
+        </div>
+
+        <!-- ===== アプリの本体 ===== -->
+        <div class="app_box">
+            <!-- 遊び方：右上の「？」でいつでも見られる（動きは ../help.js） -->
+            <button type="button" class="app_help_btn" id="app_help_open" aria-label="遊び方を見る" aria-expanded="false" aria-controls="app_help">？</button>
+            <div class="app_help" id="app_help" hidden>
+                <div class="app_help_card" role="dialog" aria-modal="false" aria-labelledby="app_help_title">
+                    <p class="app_help_title" id="app_help_title">遊び方</p>
+                    <ul class="app_help_list">
+                    <li><span class="app_key">クリック</span><span>列を押すと、その列のいちばん下まで石が落ちる</span></li>
+                    <li><span class="app_key">勝ち</span><span>たて・よこ・ななめに4つならべたら勝ち</span></li>
+                    <li><span class="app_key">強さ</span><span>「よわい・ふつう・つよい」で猫の強さを変えられる</span></li>
+                    <li><span class="app_key">ふたりで</span><span>黒（1P）と白（2P）が、交代で落とす</span></li>
+                    </ul>
+                    <button type="button" class="app_btn is_primary app_help_close">わかった！</button>
+                </div>
+            </div>
+            <div class="c4">
+                <div class="app_choice app_vs" role="group" aria-label="あそび方"><button type="button" class="app_btn app_vs_btn" data-vs="cat" aria-pressed="true">猫と</button><button type="button" class="app_btn app_vs_btn" data-vs="two" aria-pressed="false">ふたりで</button></div>
+
+                <div class="c4_top">
+                    <span class="app_turn is_now" id="c4_p1"><span class="c4_mini is_black"></span><span id="c4_name1">あなた</span></span>
+                    <p class="c4_msg" id="c4_msg" aria-live="polite">あなたの番です（黒）</p>
+                    <span class="app_turn" id="c4_p2"><span class="c4_mini is_white"></span><span id="c4_name2">猫</span></span>
+                </div>
+
+                <!-- 7列 × 6段。列を押すと、いちばん下まで落ちる -->
+                <div class="c4_board" id="c4_board">
+                    <div class="c4_cells" id="c4_cells"></div>
+                    <div class="c4_cols"><button type="button" class="c4_col" data-col="0" aria-label="1列目に落とす"></button><button type="button" class="c4_col" data-col="1" aria-label="2列目に落とす"></button><button type="button" class="c4_col" data-col="2" aria-label="3列目に落とす"></button><button type="button" class="c4_col" data-col="3" aria-label="4列目に落とす"></button><button type="button" class="c4_col" data-col="4" aria-label="5列目に落とす"></button><button type="button" class="c4_col" data-col="5" aria-label="6列目に落とす"></button><button type="button" class="c4_col" data-col="6" aria-label="7列目に落とす"></button></div>
+                </div>
+
+                <div class="c4_bottom">
+                    <div class="app_choice" role="group" aria-label="猫の強さ" id="c4_levels">
+                        <button type="button" class="app_btn c4_level" data-depth="2" aria-pressed="false">よわい</button>
+                        <button type="button" class="app_btn c4_level" data-depth="4" aria-pressed="true">ふつう</button>
+                        <button type="button" class="app_btn c4_level" data-depth="7" aria-pressed="false">つよい</button>
+                    </div>
+                    <button type="button" class="app_btn" id="c4_reset">はじめから</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- スマホでは「この作品について」をたたんでおき、説明文もその中に入れる（アプリが1画面に入るように） -->
+    <script>
+        if (window.matchMedia('(max-width: 900px)').matches) {
+            const about = document.querySelector('.app_about');
+            about.open = false;
+            about.querySelector('summary').after(document.querySelector('.app_head p'));
+        }
+    </script>
+
+    <!-- ページ移動のアニメーション・モード切り替え（サイトと同じもの） -->
+    <script src="../../js/page_transition.js"></script>
+    <script src="../../js/mode_button.js"></script>
+    <script>setupModeButton();</script>
+    <!-- このアプリの動き -->
+    <script src="script.js"></script>
+    <script src="../help.js"></script>
+</body>
+</html>

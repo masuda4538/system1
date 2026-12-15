@@ -206,3 +206,11 @@ body.dark .toc_page.is_other {
 .toc.has_active .toc_paw {
     opacity: 1;
 }
+
+/* 作成物の項目の右に出す、作品の数 */
+.toc_count {
+    margin-left: auto;
+    font-size: 11px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}

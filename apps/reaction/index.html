@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>反射神経テスト | miffy の作成物</title>
+    <meta name="description" content="miffy が HTML・CSS・JavaScript で作った「反射神経テスト」です。">
+
+    <!-- ページ移動のアニメーション：前のページでクリックした場所を読みこんで、そこから画面が開くように準備する -->
+    <script>
+        (function () {
+            var data = sessionStorage.getItem('page_wipe');
+            if (data === null) { return; }
+            sessionStorage.removeItem('page_wipe');
+            var p = JSON.parse(data);
+            var root = document.documentElement;
+            root.style.setProperty('--wipe-x', p.x + 'px');
+            root.style.setProperty('--wipe-y', p.y + 'px');
+            root.style.setProperty('--wipe-r', p.r + 'px');
+            if (typeof p.title === 'string') {
+                root.style.setProperty('--wipe-label', JSON.stringify(p.title));   // 移動先の名前（円が小さくなるまで表示）
+            }
+            root.classList.add('page_enter');
+        })();
+    </script>
+
+    <!-- Googleフォントの読み込み -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;800&display=swap" rel="stylesheet">
+
+    <!-- サイト共通の色・ボタン（白黒・黒モード） -->
+    <link rel="stylesheet" href="../../common_css/body.css">
+    <!-- アプリ共通の見た目 -->
+    <link rel="stylesheet" href="../app.css">
+    <!-- モード切り替えボタン（サイトと同じもの） -->
+    <link rel="stylesheet" href="../../common_css/mode_button.css">
+    <!-- このアプリだけの見た目 -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- 黒モードを、表示される前に反映する（サイトで選んだモードと同じにする） -->
+    <script>
+        if (localStorage.getItem('mode') === 'dark') {
+            document.body.classList.add('dark');
+        }
+    </script>
+
+    <!-- 上の帯：左に「作成物にもどる」、まんなかに名前、右にモード切り替え（サイトのヘッダーと同じ場所） -->
+    <header class="app_header">
+        <a class="app_back" href="../../works.html#works" data-page-name="作成物">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+            <span>作成物にもどる</span>
+        </a>
+        <span class="app_brand">MIFFY'S WORKS</span>
+        <button id="mode_button" class="mode_button" aria-label="背景を黒にする">
+            <!-- 三日月アイコン -->
+            <svg class="icon_moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+            <!-- 太陽アイコン -->
+            <svg class="icon_sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="5"></circle>
+                <line x1="12" y1="1" x2="12" y2="3"></line>
+                <line x1="12" y1="21" x2="12" y2="23"></line>
+                <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                <line x1="1" y1="12" x2="3" y2="12"></line>
+                <line x1="21" y1="12" x2="23" y2="12"></line>
+                <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+            </svg>
+        </button>
+    </header>
+
+    <!-- PC：左に説明、右にアプリ（1画面におさまる）／スマホ：上に説明、下にアプリ -->
+    <main class="app_main">
+        <div class="app_info">
+            <div class="app_head">
+                <span class="eyebrow">WORK 28</span>
+                <h1>反射神経テスト</h1>
+                <p>画面が黒くなったら、できるだけ速く押すテストです。5回の平均をはかります。「ふたりで」なら、左右に分かれて早押し勝負ができます。</p>
+            </div>
+
+            <!-- 使った技術・工夫したところ（スマホでは、押すとひらく） -->
+            <details class="app_about" open>
+                <summary>この作品について</summary>
+                <section>
+                    <h2>使った技術</h2>
+                    <ul class="app_tags"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>performance.now()</li></ul>
+                </section>
+                <section>
+                    <h2>工夫したところ</h2>
+                    <ul>
+                        <li>黒くなるまでの時間を毎回ランダムにして、タイミングを読まれないようにした</li>
+                        <li>時間は performance.now() で、1000分の1秒より細かくはかった</li>
+                        <li>黒くなる前に押したら「フライング」にした</li>
+                        <li>ふたりのときは、キーボード（A と L）でも、画面の左右のタッチでも押せるようにした</li>
+                    </ul>
+                </section>
+            </details>
+        </div>
+
+        <!-- ===== アプリの本体 ===== -->
+        <div class="app_box">
+            <!-- 遊び方：右上の「？」でいつでも見られる（動きは ../help.js） -->
+            <button type="button" class="app_help_btn" id="app_help_open" aria-label="遊び方を見る" aria-expanded="false" aria-controls="app_help">？</button>
+            <div class="app_help" id="app_help" hidden>
+                <div class="app_help_card" role="dialog" aria-modal="false" aria-labelledby="app_help_title">
+                    <p class="app_help_title" id="app_help_title">遊び方</p>
+                    <ul class="app_help_list">
+                    <li><span class="app_key">押す</span><span>画面を押すとスタート。グレーの間は待つ</span></li>
+                    <li><span class="app_key">黒くなったら</span><span>すぐに押す！ 早すぎるとフライング</span></li>
+                    <li><span class="app_key">記録</span><span>5回の平均と、いちばん速い記録が出る</span></li>
+                    <li><span class="app_key">ふたりで</span><span>1Pは A キーか左側、2Pは L キーか右側。先に3勝した方の勝ち</span></li>
+                    </ul>
+                    <button type="button" class="app_btn is_primary app_help_close">わかった！</button>
+                </div>
+            </div>
+            <div class="rx">
+                <div class="app_choice app_vs" role="group" aria-label="あそび方"><button type="button" class="app_btn app_vs_btn" data-vs="solo" aria-pressed="true">ひとりで</button><button type="button" class="app_btn app_vs_btn" data-vs="two" aria-pressed="false">ふたりで</button></div>
+
+                <div class="rx_status" id="rx_solo_status">
+                    <p>回数 <strong id="rx_round">0</strong> / 5</p>
+                    <p>平均 <strong id="rx_avg">-</strong></p>
+                    <p>いちばん速い <strong id="rx_best">-</strong></p>
+                </div>
+                <div class="rx_status" id="rx_two_status" hidden>
+                    <p>1P <strong id="rx_win1">0</strong> 勝</p>
+                    <p>先に3勝した方の勝ち</p>
+                    <p>2P <strong id="rx_win2">0</strong> 勝</p>
+                </div>
+
+                <!-- 押す場所（ふたりのときは、左が1P・右が2P） -->
+                <div class="rx_panel" id="rx_panel">
+                    <button type="button" class="rx_side" id="rx_side1">
+                        <strong class="rx_big" id="rx_big1">押してスタート</strong>
+                        <span class="rx_small" id="rx_small1">画面が黒くなったら、すぐに押そう</span>
+                    </button>
+                    <button type="button" class="rx_side" id="rx_side2" hidden>
+                        <strong class="rx_big" id="rx_big2">2P</strong>
+                        <span class="rx_small" id="rx_small2">L キー / ここをタッチ</span>
+                    </button>
+                </div>
+
+                <ol class="rx_log" id="rx_log" aria-label="記録"></ol>
+            </div>
+        </div>
+    </main>
+
+    <!-- スマホでは「この作品について」をたたんでおき、説明文もその中に入れる（アプリが1画面に入るように） -->
+    <script>
+        if (window.matchMedia('(max-width: 900px)').matches) {
+            const about = document.querySelector('.app_about');
+            about.open = false;
+            about.querySelector('summary').after(document.querySelector('.app_head p'));
+        }
+    </script>
+
+    <!-- ページ移動のアニメーション・モード切り替え（サイトと同じもの） -->
+    <script src="../../js/page_transition.js"></script>
+    <script src="../../js/mode_button.js"></script>
+    <script>setupModeButton();</script>
+    <!-- このアプリの動き -->
+    <script src="script.js"></script>
+    <script src="../help.js"></script>
+</body>
+</html>

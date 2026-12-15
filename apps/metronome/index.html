@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>メトロノーム | miffy の作成物</title>
+    <meta name="description" content="miffy が HTML・CSS・JavaScript で作った「メトロノーム」です。">
+
+    <!-- ページ移動のアニメーション：前のページでクリックした場所を読みこんで、そこから画面が開くように準備する -->
+    <script>
+        (function () {
+            var data = sessionStorage.getItem('page_wipe');
+            if (data === null) { return; }
+            sessionStorage.removeItem('page_wipe');
+            var p = JSON.parse(data);
+            var root = document.documentElement;
+            root.style.setProperty('--wipe-x', p.x + 'px');
+            root.style.setProperty('--wipe-y', p.y + 'px');
+            root.style.setProperty('--wipe-r', p.r + 'px');
+            if (typeof p.title === 'string') {
+                root.style.setProperty('--wipe-label', JSON.stringify(p.title));   // 移動先の名前（円が小さくなるまで表示）
+            }
+            root.classList.add('page_enter');
+        })();
+    </script>
+
+    <!-- Googleフォントの読み込み -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;800&display=swap" rel="stylesheet">
+
+    <!-- サイト共通の色・ボタン（白黒・黒モード） -->
+    <link rel="stylesheet" href="../../common_css/body.css">
+    <!-- アプリ共通の見た目 -->
+    <link rel="stylesheet" href="../app.css">
+    <!-- モード切り替えボタン（サイトと同じもの） -->
+    <link rel="stylesheet" href="../../common_css/mode_button.css">
+    <!-- このアプリだけの見た目 -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- 黒モードを、表示される前に反映する（サイトで選んだモードと同じにする） -->
+    <script>
+        if (localStorage.getItem('mode') === 'dark') {
+            document.body.classList.add('dark');
+        }
+    </script>
+
+    <!-- 上の帯：左に「作成物にもどる」、まんなかに名前、右にモード切り替え（サイトのヘッダーと同じ場所） -->
+    <header class="app_header">
+        <a class="app_back" href="../../works.html#works" data-page-name="作成物">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+            <span>作成物にもどる</span>
+        </a>
+        <span class="app_brand">MIFFY'S WORKS</span>
+        <button id="mode_button" class="mode_button" aria-label="背景を黒にする">
+            <!-- 三日月アイコン -->
+            <svg class="icon_moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+            <!-- 太陽アイコン -->
+            <svg class="icon_sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="5"></circle>
+                <line x1="12" y1="1" x2="12" y2="3"></line>
+                <line x1="12" y1="21" x2="12" y2="23"></line>
+                <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                <line x1="1" y1="12" x2="3" y2="12"></line>
+                <line x1="21" y1="12" x2="23" y2="12"></line>
+                <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+            </svg>
+        </button>
+    </header>
+
+    <!-- PC：左に説明、右にアプリ（1画面におさまる）／スマホ：上に説明、下にアプリ -->
+    <main class="app_main">
+        <div class="app_info">
+            <div class="app_head">
+                <span class="eyebrow">WORK 22</span>
+                <h1>メトロノーム</h1>
+                <p>一定のテンポで音を鳴らします。拍子も変えられ、1拍目だけ高い音になります。タップしてテンポを合わせることもできます。</p>
+            </div>
+
+            <!-- 使った技術・工夫したところ（スマホでは、押すとひらく） -->
+            <details class="app_about" open>
+                <summary>この作品について</summary>
+                <section>
+                    <h2>使った技術</h2>
+                    <ul class="app_tags"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Web Audio API</li></ul>
+                </section>
+                <section>
+                    <h2>工夫したところ</h2>
+                    <ul>
+                        <li>音は Web Audio API で作り、少し先の時刻を予約して鳴らすことで、テンポがずれないようにした</li>
+                        <li>ふりこの動きと光る点は、音の時刻に合わせて動かした</li>
+                        <li>タップした間かくの平均から、BPM（1分間に何拍か）を計算した</li>
+                        <li>テンポに合わせて、アレグロ・アンダンテなどの名前を出すようにした</li>
+                    </ul>
+                </section>
+            </details>
+        </div>
+
+        <!-- ===== アプリの本体 ===== -->
+        <div class="app_box">
+            <div class="mt">
+                <!-- ふりこ（猫のしっぽの先に、おもり） -->
+                <svg class="mt_art" viewBox="0 0 200 170" aria-hidden="true">
+                    <g class="mt_arm" id="mt_arm">
+                        <path class="mt_rod" d="M100 150 V30"></path>
+                        <circle class="mt_weight" cx="100" cy="52" r="11"></circle>
+                    </g>
+                    <path class="mt_base" d="M60 165 L76 138 H124 L140 165 Z"></path>
+                    <circle class="mt_pin" cx="100" cy="150" r="5"></circle>
+                </svg>
+
+                <p class="mt_bpm"><strong id="mt_bpm">120</strong><span>BPM</span><small id="mt_name">アレグロ</small></p>
+
+                <div class="mt_tempo">
+                    <button type="button" class="app_btn" id="mt_minus" aria-label="1へらす">−</button>
+                    <input type="range" id="mt_range" min="40" max="208" value="120" aria-label="テンポ">
+                    <button type="button" class="app_btn" id="mt_plus" aria-label="1ふやす">＋</button>
+                </div>
+
+                <div class="mt_beats" id="mt_beats" aria-hidden="true"></div>
+
+                <div class="app_choice" role="group" aria-label="拍子">
+                    <button type="button" class="app_btn mt_meter" data-beats="2" aria-pressed="false">2拍子</button>
+                    <button type="button" class="app_btn mt_meter" data-beats="3" aria-pressed="false">3拍子</button>
+                    <button type="button" class="app_btn mt_meter" data-beats="4" aria-pressed="true">4拍子</button>
+                    <button type="button" class="app_btn mt_meter" data-beats="6" aria-pressed="false">6拍子</button>
+                </div>
+
+                <div class="mt_buttons">
+                    <button type="button" class="app_btn" id="mt_tap">タップ</button>
+                    <button type="button" class="app_btn is_primary" id="mt_start">スタート</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- スマホでは「この作品について」をたたんでおき、説明文もその中に入れる（アプリが1画面に入るように） -->
+    <script>
+        if (window.matchMedia('(max-width: 900px)').matches) {
+            const about = document.querySelector('.app_about');
+            about.open = false;
+            about.querySelector('summary').after(document.querySelector('.app_head p'));
+        }
+    </script>
+
+    <!-- ページ移動のアニメーション・モード切り替え（サイトと同じもの） -->
+    <script src="../../js/page_transition.js"></script>
+    <script src="../../js/mode_button.js"></script>
+    <script>setupModeButton();</script>
+    <!-- このアプリの動き -->
+    <script src="script.js"></script>
+</body>
+</html>

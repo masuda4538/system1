@@ -1,0 +1,111 @@
+/* ---------- ヘビゲーム ---------- */
+.sn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+.sn_status {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    color: var(--text-soft);
+    font-size: 13px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.sn_status strong {
+    margin-left: 4px;
+    color: var(--text);
+    font-size: 20px;
+    font-variant-numeric: tabular-nums;
+}
+
+.sn_status .app_players strong {
+    font-size: 14px;
+}
+
+/* 画面：大きさは画面の高さに合わせる（中身は script.js がかく） */
+.sn_canvas {
+    display: block;
+    flex-shrink: 0;
+    width: min(100%, 420px, max(220px, 100vh - 390px));
+    width: min(100%, 420px, max(220px, 100svh - 390px));
+    aspect-ratio: 1 / 1;
+    border: 3px solid var(--text);
+    border-radius: 12px;
+    background-color: var(--bg-soft);
+    touch-action: none;
+}
+
+/* 向きのボタン：PCでは出さない（タッチできる画面だけ） */
+.sn_pad {
+    display: none;
+    grid-template-columns: repeat(3, 52px);
+    grid-template-rows: repeat(2, 40px);
+    gap: 4px;
+}
+
+.sn_pad .app_btn {
+    min-height: 0;
+    padding: 0;
+    font-size: 16px;
+}
+
+.sn_dir[data-dir="up"] { grid-column: 2; grid-row: 1; }
+.sn_dir[data-dir="left"] { grid-column: 1; grid-row: 2; }
+.sn_dir[data-dir="down"] { grid-column: 2; grid-row: 2; }
+.sn_dir[data-dir="right"] { grid-column: 3; grid-row: 2; }
+
+@media (pointer: coarse) {
+    .sn_pad {
+        display: grid;
+    }
+}
+
+.sn_bottom {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.sn_msg {
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.sn_bottom .app_btn {
+    flex-shrink: 0;
+    min-width: 120px;
+}
+
+@media (max-width: 900px) {
+    .sn_canvas {
+        width: min(100%, 380px, max(200px, 100vh - 480px));
+        width: min(100%, 380px, max(200px, 100svh - 480px));
+    }
+
+    .sn_status {
+        gap: 12px;
+    }
+
+    .sn_bottom {
+        flex-direction: column;
+        gap: 6px;
+    }
+
+    .sn_msg {
+        font-size: 13px;
+        text-align: center;
+    }
+}
+
+/* 向きのボタンが出るスマホでは、そのぶん画面を小さくする */
+@media (max-width: 900px) and (pointer: coarse) {
+    .sn_canvas {
+        width: min(100%, 360px, max(190px, 100vh - 520px));
+        width: min(100%, 360px, max(190px, 100svh - 520px));
+    }
+}

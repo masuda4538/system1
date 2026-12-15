@@ -60,7 +60,9 @@ function setupToc() {
     link.addEventListener('click', function (event) {
       event.preventDefault();
       pinned = i;
-      targets[i].scrollIntoView({ block: 'start' });   // なめらかさは CSS の scroll-behavior: smooth
+      // 作成物の項目のように、タブでかくれている所なら、そのタブにしてから動く（js/works_filter.js）
+      const goTo = (window.showTocTarget && window.showTocTarget(targets[i])) || targets[i];
+      goTo.scrollIntoView({ block: 'start' });   // なめらかさは CSS の scroll-behavior: smooth
       history.replaceState(null, '', link.hash);        // アドレスの最後を #roadmap などにする
       requestUpdate();
     });
@@ -103,6 +105,9 @@ function setupToc() {
     // 1. いま読んでいる項目：頭が「読んでいる線」より上に来ている、いちばん下の項目
     let current = 0;
     targets.forEach(function (target, i) {
+      if (target.hidden) {
+        return;   // タブでかくれている項目は、くらべない
+      }
       if (target.getBoundingClientRect().top <= line) {
         current = i;
       }

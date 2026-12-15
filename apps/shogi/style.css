@@ -232,8 +232,8 @@
 
     .sg_board,
     .sg_hand_row {
-        width: min(100%, 460px, max(280px, 100vh - 406px));
-        width: min(100%, 460px, max(280px, 100svh - 406px));
+        width: min(100%, 460px, max(270px, 100vh - 412px));
+        width: min(100%, 460px, max(270px, 100svh - 412px));
     }
 
     .sg_piece {

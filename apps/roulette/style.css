@@ -1,0 +1,136 @@
+/* ---------- ルーレット ---------- */
+.rl {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+}
+
+/* ルーレットの大きさは、画面の高さに合わせる */
+.rl_wheel_box {
+    position: relative;
+    width: min(100%, 360px, max(190px, 100vh - 440px));
+    width: min(100%, 360px, max(190px, 100svh - 440px));
+    aspect-ratio: 1 / 1;
+    padding-top: 14px;
+}
+
+.rl_wheel {
+    display: block;
+    width: 100%;
+    height: 100%;
+    transition: transform 4.2s cubic-bezier(0.12, 0.7, 0.1, 1);   /* だんだんゆっくり止まる */
+}
+
+.rl_slice {
+    stroke: var(--text);
+    stroke-width: 2;
+}
+
+.rl_slice.is_a { fill: var(--bg); }
+.rl_slice.is_b { fill: var(--bg-soft); }
+
+.rl_slice.is_hit {
+    fill: var(--text);
+}
+
+.rl_text {
+    fill: var(--text);
+    font-size: 11px;
+    font-weight: 800;
+    dominant-baseline: middle;
+}
+
+.rl_text.is_hit {
+    fill: var(--bg);
+}
+
+.rl_rim {
+    fill: none;
+    stroke: var(--text);
+    stroke-width: 5;
+}
+
+/* 上の▼ */
+.rl_pointer {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 30px;
+    transform: translateX(-50%);
+    z-index: 2;
+}
+
+.rl_pointer path {
+    fill: var(--text);
+    stroke: var(--bg);
+    stroke-width: 2;
+}
+
+/* まん中の「回す」ボタン */
+.rl_center {
+    position: absolute;
+    top: calc(50% + 7px);
+    left: 50%;
+    width: 26%;
+    aspect-ratio: 1 / 1;
+    border: 3px solid var(--bg);
+    border-radius: 50%;
+    background-color: var(--text);
+    color: var(--bg);
+    font: inherit;
+    font-size: clamp(13px, 1.4vw, 16px);
+    font-weight: 800;
+    cursor: pointer;
+    transform: translate(-50%, -50%);
+    box-shadow: 0 0 0 3px var(--text);
+    transition: transform 0.15s;
+}
+
+.rl_center:hover:not(:disabled) {
+    transform: translate(-50%, -50%) scale(1.06);
+}
+
+.rl_center:disabled {
+    cursor: default;
+    opacity: 0.8;
+}
+
+.rl_result {
+    min-height: 1.5em;
+    font-size: 20px;
+    font-weight: 800;
+    text-align: center;
+}
+
+.rl_edit {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    width: min(100%, 420px);
+}
+
+.rl_label {
+    color: var(--text-soft);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.rl_items {
+    width: 100%;
+    min-height: 0;
+    resize: none;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+@media (max-width: 900px) {
+    .rl_wheel_box {
+        width: min(100%, 320px, max(190px, 100vh - 470px));
+        width: min(100%, 320px, max(190px, 100svh - 470px));
+    }
+
+    .rl_result {
+        font-size: 17px;
+    }
+}

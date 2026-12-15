@@ -103,6 +103,20 @@
 
         <!-- ===== アプリの本体 ===== -->
         <div class="app_box">
+            <!-- 遊び方：右上の「？」でいつでも見られる（動きは ../help.js） -->
+            <button type="button" class="app_help_btn" id="app_help_open" aria-label="遊び方を見る" aria-expanded="false" aria-controls="app_help">？</button>
+            <div class="app_help" id="app_help" hidden>
+                <div class="app_help_card" role="dialog" aria-modal="false" aria-labelledby="app_help_title">
+                    <p class="app_help_title" id="app_help_title">遊び方</p>
+                    <ul class="app_help_list">
+                    <li><span class="app_key">クリック</span><span>点が出ているマスに置ける。はさんだ石が、自分の色になる</span></li>
+                    <li><span class="app_key">パス</span><span>置ける所がないときは、自動でパス</span></li>
+                    <li><span class="app_key">勝ち</span><span>最後に、石が多い方の勝ち</span></li>
+                    <li><span class="app_key">ふたりで</span><span>黒（1P）と白（2P）が、交代で置く</span></li>
+                    </ul>
+                    <button type="button" class="app_btn is_primary app_help_close">わかった！</button>
+                </div>
+            </div>
             <div class="ot">
                 <div class="app_choice app_vs" role="group" aria-label="あそび方"><button type="button" class="app_btn app_vs_btn" data-vs="cat" aria-pressed="true">猫と</button><button type="button" class="app_btn app_vs_btn" data-vs="two" aria-pressed="false">ふたりで</button></div>
 
@@ -139,5 +153,6 @@
     <script>setupModeButton();</script>
     <!-- このアプリの動き -->
     <script src="script.js"></script>
+    <script src="../help.js"></script>
 </body>
 </html>

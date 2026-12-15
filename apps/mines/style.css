@@ -1,0 +1,133 @@
+/* ---------- マインスイーパー ---------- */
+.ms {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+.ms_status {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    color: var(--text-soft);
+    font-size: 13px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.ms_status strong {
+    margin: 0 2px 0 4px;
+    color: var(--text);
+    font-size: 20px;
+    font-variant-numeric: tabular-nums;
+}
+
+.ms_cat {
+    width: 38px;
+    height: 38px;
+}
+
+/* 盤：大きさは画面の高さに合わせる（マスの数は script.js が --n に入れる） */
+.ms_board {
+    display: grid;
+    grid-template-columns: repeat(var(--n, 9), minmax(0, 1fr));
+    grid-template-rows: repeat(var(--n, 9), minmax(0, 1fr));
+    gap: 2px;
+    flex-shrink: 0;
+    width: min(100%, 440px, max(230px, 100vh - 420px));
+    width: min(100%, 440px, max(230px, 100svh - 420px));
+    aspect-ratio: 1 / 1;
+    padding: 4px;
+    border: 3px solid var(--text);
+    border-radius: 10px;
+    background-color: var(--text);
+    user-select: none;
+}
+
+.ms_cell {
+    display: grid;
+    place-items: center;
+    min-width: 0;
+    min-height: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 3px;
+    background-color: var(--bg-soft);
+    color: var(--text);
+    font: inherit;
+    font-size: clamp(11px, 1.6vw, 20px);
+    font-weight: 800;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.ms_cell:hover:not(.is_open) {
+    background-color: var(--border);
+}
+
+/* 開いたマス */
+.ms_cell.is_open {
+    background-color: var(--bg);
+    cursor: default;
+}
+
+/* 数が大きいほど、線を太くして目立たせる */
+.ms_cell[data-n="1"] { font-weight: 600; }
+.ms_cell[data-n="3"],
+.ms_cell[data-n="4"],
+.ms_cell[data-n="5"],
+.ms_cell[data-n="6"],
+.ms_cell[data-n="7"],
+.ms_cell[data-n="8"] {
+    text-decoration: underline;
+}
+
+.ms_cell.is_mine {
+    background-color: var(--bg);
+}
+
+.ms_cell.is_boom {
+    background-color: var(--text-soft);
+}
+
+.ms_bottom {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.ms_bottom .app_btn {
+    min-height: 36px;
+    padding: 0 12px;
+    font-size: 13px;
+}
+
+.ms_msg {
+    min-height: 1.5em;
+    font-size: 13px;
+    font-weight: 700;
+    text-align: center;
+}
+
+@media (max-width: 900px) {
+    .ms_board {
+        width: min(100%, 400px, max(230px, 100vh - 460px));
+        width: min(100%, 400px, max(230px, 100svh - 460px));
+    }
+
+    .ms_cell {
+        font-size: clamp(10px, 3.4vw, 18px);
+    }
+
+    .ms_status {
+        gap: 10px;
+    }
+
+    .ms_cat {
+        width: 30px;
+        height: 30px;
+    }
+}

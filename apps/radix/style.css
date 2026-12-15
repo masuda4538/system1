@@ -1,0 +1,146 @@
+/* ---------- 進数変換 ---------- */
+.radix {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    width: min(100%, 560px);
+    margin: 0 auto;
+}
+
+.radix_fields {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.radix_field {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.radix_name {
+    display: flex;
+    flex-direction: column;
+    width: 5.5em;
+    flex-shrink: 0;
+    font-size: 14px;
+    font-weight: 800;
+    line-height: 1.2;
+}
+
+.radix_name small {
+    color: var(--text-soft);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+}
+
+.radix_input {
+    flex: 1;
+    min-width: 0;
+    font-family: "SFMono-Regular", Consolas, "Courier New", monospace;
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;   /* 16進数の a〜f は大文字で見せる */
+}
+
+.radix_input.is_error {
+    border-style: dashed;
+}
+
+.radix_error {
+    min-height: 1.4em;
+    margin-top: -6px;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+/* ビットのスイッチ：4つずつ、少しすき間をあける */
+.radix_bits_label {
+    margin-bottom: 6px;
+    color: var(--text-soft);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.radix_bits {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+}
+
+/* 4ビットずつのまとまり（下に、何ビット目かの番号） */
+.radix_group {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 3px;
+}
+
+.radix_group small {
+    grid-column: 1 / -1;
+    color: var(--text-soft);
+    font-size: 10px;
+    font-weight: 700;
+    text-align: center;
+}
+
+.radix_bit {
+    aspect-ratio: 3 / 4;
+    padding: 0;
+    border: 2px solid var(--text);
+    border-radius: 6px;
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: "SFMono-Regular", Consolas, "Courier New", monospace;
+    font-size: 15px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: background-color 0.15s, color 0.15s;
+}
+
+.radix_bit.is_on {
+    background-color: var(--text);
+    color: var(--bg);
+}
+
+.radix_bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.radix_char {
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.radix_char strong {
+    margin-left: 4px;
+    font-size: 20px;
+}
+
+@media (max-width: 900px) {
+    .radix {
+        gap: 10px;
+    }
+
+    .radix_input {
+        font-size: 17px;
+    }
+
+    .radix_bit {
+        font-size: 12px;
+        border-width: 1.5px;
+        border-radius: 4px;
+    }
+
+    .radix_bits {
+        gap: 5px;
+    }
+
+    .radix_group {
+        gap: 2px;
+    }
+}

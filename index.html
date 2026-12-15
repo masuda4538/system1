@@ -17,6 +17,9 @@
             root.style.setProperty('--wipe-x', p.x + 'px');
             root.style.setProperty('--wipe-y', p.y + 'px');
             root.style.setProperty('--wipe-r', p.r + 'px');
+            if (typeof p.title === 'string') {
+                root.style.setProperty('--wipe-label', JSON.stringify(p.title));   // 移動先の名前（円が小さくなるまで表示）
+            }
             root.classList.add('page_enter');
         })();
     </script>
@@ -35,10 +38,11 @@
     <link rel="stylesheet" href="./common_css/footer.css">
     <link rel="stylesheet" href="./common_css/mobile.css">
     <link rel="stylesheet" href="./common_css/mode_button.css">
-    <!-- 画面の端から顔を出す黒猫（ねこフレンズ） -->
-    <link rel="stylesheet" href="./common_css/neko-friends.css">
+    <!-- 目次とプロフィール -->
     <link rel="stylesheet" href="./common_css/toc.css">
     <link rel="stylesheet" href="./common_css/profile.css">
+    <!-- 最初の画面（3ページ共通） -->
+    <link rel="stylesheet" href="./common_css/hero.css">
     <!-- このページ専用のCSS -->
     <link rel="stylesheet" href="./page_css/home.css">
 </head>
@@ -58,7 +62,7 @@
         <aside id="site_toc" class="site_toc"></aside>
 
         <div class="main_body">
-            <!-- ===== ヒーロー ===== -->
+            <!-- ===== 最初の画面（3ページ共通の形：common_css/hero.css） ===== -->
             <section id="top" class="hero">
                 <div class="container hero_inner">
                     <span class="eyebrow hero_anim" style="--delay: 0.1s">MIFFY'S LEARNING NOTE</span>
@@ -68,7 +72,7 @@
                     <!-- 左：プログラムを書く黒猫のイラスト／右：実行結果（スマホでは縦に並ぶ） -->
                     <div class="hero_stage">
                         <!-- がんばってプログラムを書いている黒猫（白黒のイラスト） -->
-                        <svg class="work_scene hero_anim" style="--delay: 0.25s" viewBox="0 0 1000 420" preserveAspectRatio="xMidYMax slice" role="img" aria-label="はちまきを巻いた黒猫が、パソコンでプログラムを書いているイラスト">
+                        <svg class="work_scene hero_art hero_anim" style="--delay: 0.25s" viewBox="0 0 1000 420" preserveAspectRatio="xMidYMax slice" role="img" aria-label="はちまきを巻いた黒猫が、パソコンでプログラムを書いているイラスト">
                             <defs>
                                 <!-- はちまきを、猫の頭の形の中だけに描くための型 -->
                                 <clipPath id="work_cat_clip"><path d="M55 29 C78 29 91 47 93 68 C95 88 95 104 90 114 C84 124 70 128 55 128 C40 128 26 124 20 114 C15 104 15 88 17 68 C19 47 32 29 55 29 Z"></path></clipPath>
@@ -196,7 +200,7 @@
                                 </a>
                                 <a href="about.html" class="btn btn_ghost">自己紹介</a>
                             </div>
-                            <!-- 使える言語 -->
+                            <!-- 使える言語・技術 -->
                             <ul class="hero_tech">
                                 <li>Java</li>
                                 <li>C++</li>
@@ -206,6 +210,7 @@
                                 <li>Rust</li>
                                 <li>Python</li>
                                 <li>React</li>
+                                <li>Linux</li>
                             </ul>
                         </div>
                     </div>
@@ -218,7 +223,7 @@
                 </div>
             </section>
 
-            <!-- ===== 最近の学習の道のり ===== -->
+            <!-- ===== 最近の学習の道のり（上から新しい順） ===== -->
             <section id="roadmap" class="section roadmap_section">
                 <div class="container">
                     <div class="section_head reveal">
@@ -230,17 +235,17 @@
                     </div>
 
                     <ol class="roadmap">
-                        <li class="roadmap_item reveal" style="--delay: 0s">
+                        <li class="roadmap_item is_now reveal" style="--delay: 0s">
                             <span class="roadmap_dot" aria-hidden="true"></span>
-                            <span class="roadmap_period">小学5年生 — 高校3年生</span>
-                            <h3><span class="nowrap">ロボカップジュニア</span><span class="nowrap">に出場</span></h3>
-                            <p>C言語・CAD・KiCad を使ってロボットを作り、競技に出場。</p>
+                            <span class="roadmap_period">2026.10 — 現在<span class="now_badge">NOW</span></span>
+                            <h3>学習支援システムの作成</h3>
+                            <p>学習をサポートするシステムを開発中。</p>
                         </li>
                         <li class="roadmap_item reveal" style="--delay: 0.08s">
                             <span class="roadmap_dot" aria-hidden="true"></span>
-                            <span class="roadmap_period">2025.10 — 2026.03</span>
-                            <h3>Java アプリ開発</h3>
-                            <p>Java を使ったアプリケーションを開発。</p>
+                            <span class="roadmap_period">2026.08 — 2026.10</span>
+                            <h3>ハッカソンに参加</h3>
+                            <p>限られた期間での開発に挑戦。</p>
                         </li>
                         <li class="roadmap_item reveal" style="--delay: 0.16s">
                             <span class="roadmap_dot" aria-hidden="true"></span>
@@ -250,15 +255,15 @@
                         </li>
                         <li class="roadmap_item reveal" style="--delay: 0.24s">
                             <span class="roadmap_dot" aria-hidden="true"></span>
-                            <span class="roadmap_period">2026.08 — 2026.10</span>
-                            <h3>ハッカソンに参加</h3>
-                            <p>限られた期間での開発に挑戦。</p>
+                            <span class="roadmap_period">2025.10 — 2026.03</span>
+                            <h3>Java アプリ開発</h3>
+                            <p>Java を使ったアプリケーションを開発。</p>
                         </li>
-                        <li class="roadmap_item is_now reveal" style="--delay: 0.32s">
+                        <li class="roadmap_item reveal" style="--delay: 0.32s">
                             <span class="roadmap_dot" aria-hidden="true"></span>
-                            <span class="roadmap_period">2026.10 — 現在<span class="now_badge">NOW</span></span>
-                            <h3>学習支援システムの作成</h3>
-                            <p>学習をサポートするシステムを開発中。</p>
+                            <span class="roadmap_period">小学5年生 — 高校3年生</span>
+                            <h3><span class="nowrap">ロボカップジュニア</span><span class="nowrap">に出場</span></h3>
+                            <p>C言語・CAD・KiCad を使ってロボットを作り、競技に出場。</p>
                         </li>
                     </ol>
                 </div>
@@ -405,8 +410,6 @@
     <script src="js/mode_button.js"></script>
     <script src="js/menu.js"></script>
     <script src="js/animation.js"></script>
-    <script src="js/neko-friends.js"></script>
-    <script src="js/neko.js"></script>
     <script src="js/page_transition.js"></script>
     <script src="js/toc.js"></script>
     <script src="js/include.js"></script>

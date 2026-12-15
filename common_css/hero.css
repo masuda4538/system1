@@ -1,0 +1,367 @@
+/* =========================================================
+   最初の画面（ヒーロー）：3ページ共通
+   ホーム・自己紹介・エンジニアとして で、同じ形にそろえる
+
+   ┌ 小さいラベル（MIFFY'S LEARNING NOTE / ABOUT / AS AN ENGINEER）
+   ├ 猫のイラスト（.hero_art：横長 1000×420 の箱）と、となりの窓（.terminal）
+   ├ 下の段：左に説明文、右にボタン2つ
+   └ 「SCROLL」
+   ========================================================= */
+
+/* PCでは画面の高さいっぱいに広げる */
+.hero {
+    position: relative;
+    min-height: calc(100vh - var(--header-height));
+    min-height: calc(100svh - var(--header-height));
+    display: flex;
+    align-items: center;
+    padding: 48px 0 96px;
+}
+
+.hero_inner {
+    display: flex;
+    flex-direction: column;
+}
+
+/* 自己紹介・エンジニアのページ（main 自体が .container）では、横いっぱいに広げる */
+.hero_inner:not(.container) {
+    width: 100%;
+}
+
+/* ページを開いたときに、順番にふわっと出てくる */
+.hero_anim {
+    opacity: 0;
+    animation: fade_up 1s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+    animation-delay: var(--delay, 0s);
+}
+
+@keyframes fade_up {
+    from {
+        opacity: 0;
+        transform: translateY(24px);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+/* ---------- イラストを置く段 ---------- */
+.hero_stage {
+    display: flex;
+    align-items: center;
+    gap: clamp(20px, 3vw, 48px);
+    margin-top: 24px;
+}
+
+/* 猫のイラスト：どのページも同じ横長（1000×420）の箱 */
+.hero_art {
+    display: block;
+    flex: 1 1 auto;
+    min-width: 0;
+    max-width: 880px;
+    aspect-ratio: 1000 / 420;
+    height: auto;
+    overflow: visible;
+}
+
+/* ---------- 下の段：左に説明文、右にボタン ---------- */
+.hero_bottom {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: end;
+    gap: 40px;
+    margin-top: 0;                   /* イラストの地面のすぐ下が線になるように */
+    padding-top: 32px;
+    border-top: 1px solid var(--border);
+}
+
+.hero_side {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+}
+
+.hero_text {
+    max-width: 640px;
+    color: var(--text-soft);
+    font-size: clamp(15px, 1.2vw, 18px);
+}
+
+.hero_buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+/* ---------- 「SCROLL」の表示と、流れる線 ---------- */
+.scroll_hint {
+    position: absolute;
+    left: var(--side);
+    bottom: 28px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    color: var(--text-soft);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.3em;
+}
+
+.scroll_line {
+    position: relative;
+    width: 64px;
+    height: 1px;
+    overflow: hidden;
+    background-color: var(--border);
+}
+
+.scroll_line::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-color: var(--text);
+    animation: scroll_move 2s cubic-bezier(0.6, 0, 0.2, 1) infinite;
+}
+
+@keyframes scroll_move {
+    0%   { transform: translateX(-100%); }
+    100% { transform: translateX(100%); }
+}
+
+/* ---------- 猫のとなりの「窓」（ホーム：実行結果／自己紹介：プロフィール／エンジニア：目標） ----------
+   モニターと同じ白黒の見た目 */
+.terminal {
+    flex: 0 0 340px;
+    align-self: flex-start;
+    margin-top: clamp(16px, 3.9vw, 56px);   /* イラストの上のほうにそろえる */
+    border: 3px solid var(--text);
+    border-radius: 14px;
+    background-color: var(--bg);
+    overflow: hidden;
+    transition: background-color 0.4s, border-color 0.4s;
+}
+
+.terminal_bar {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 10px 14px;
+    border-bottom: 2px solid var(--text);
+}
+
+.terminal_dot {
+    width: 10px;
+    height: 10px;
+    border: 2px solid var(--text);
+    border-radius: 50%;
+}
+
+.terminal_dot.is_filled {
+    background-color: var(--text);
+}
+
+.terminal_title {
+    margin-left: auto;
+    color: var(--text-soft);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+}
+
+.terminal_body {
+    padding: 14px 18px 18px;
+    font-family: Consolas, "Courier New", "Noto Sans JP", monospace;
+    font-size: 15px;
+    line-height: 1.75;
+}
+
+.term_line {
+    margin: 0;
+    white-space: nowrap;
+}
+
+.term_prompt {
+    font-weight: 700;
+}
+
+/* カーソル（点滅） */
+.term_cursor {
+    display: inline-block;
+    width: 0.6em;
+    height: 2px;
+    margin-left: 2px;
+    background-color: var(--text);
+    vertical-align: baseline;
+    animation: cursor_blink 1s steps(1) infinite;
+}
+
+@keyframes cursor_blink {
+    50% { opacity: 0; }
+}
+
+.term_ok {
+    font-weight: 700;
+}
+
+.term_strong {
+    margin-top: 4px;
+    font-weight: 700;
+}
+
+/* 自己紹介・エンジニアの窓：ページを開くと、コマンドを打って、1行ずつ表示（1回だけ） */
+.win_type {
+    display: inline-block;
+    vertical-align: bottom;
+    overflow: hidden;
+    width: 0;
+    animation: win_type 1.2s steps(var(--chars)) 0.9s forwards;   /* --chars ＝ コマンドの文字数 */
+}
+
+@keyframes win_type {
+    to { width: calc(var(--chars) * 1ch); }
+}
+
+.win_out {
+    opacity: 0;
+    animation: win_out 0.5s ease forwards;
+    animation-delay: calc(2.3s + var(--i) * 0.35s);   /* --i ＝ 何行目か（順番に出る） */
+}
+
+@keyframes win_out {
+    from { opacity: 0; transform: translateY(4px); }
+    to   { opacity: 1; transform: none; }
+}
+
+/* ---------- PC（1101px以上）：画面が広いほど、イラストも大きくする ---------- */
+@media (min-width: 1101px) {
+    .hero_inner {
+        container-type: inline-size;    /* この箱の幅（cqw）を基準にする */
+    }
+
+    .hero_stage {
+        gap: 48px;
+    }
+
+    .hero_art {
+        max-width: none;                /* 幅の上限をなくす */
+    }
+
+    .terminal {
+        flex-basis: clamp(340px, 24cqw, 560px);
+        /* イラストの上のほうにそろえる（イラストの幅 × 0.0636） */
+        margin-top: calc((100cqw - clamp(340px, 24cqw, 560px) - 48px) * 0.0636);
+    }
+
+    .terminal_body {
+        font-size: clamp(15px, 0.85cqw, 19px);
+    }
+}
+
+/* ---------- PCで、まんなかの列がせまいとき（左右に目次とプロフィールがあるため） ---------- */
+@container (max-width: 900px) {
+    .hero_stage {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 16px;
+    }
+
+    .hero_art {
+        width: 100%;
+    }
+
+    /* 窓はイラストの下に、横いっぱいで */
+    .terminal {
+        flex: none;
+        align-self: stretch;
+        margin-top: 0;
+    }
+
+    .terminal_body {
+        font-size: 14px;
+    }
+
+    /* 説明文とボタンも、たてに並べる */
+    .with_toc .hero_bottom {
+        grid-template-columns: 1fr;
+        gap: 24px;
+    }
+
+    .hero_side {
+        align-items: flex-start;
+    }
+}
+
+/* ---------- タブレット（769px〜1100px） ---------- */
+@media (max-width: 1100px) {
+    .terminal {
+        flex-basis: 280px;
+    }
+
+    .terminal_body {
+        font-size: 13px;
+    }
+}
+
+/* ---------- スマホ（768px以下） ---------- */
+@media (max-width: 768px) {
+    .hero {
+        min-height: auto;
+        padding: 48px 0 56px;
+    }
+
+    .scroll_hint {
+        display: none;    /* スマホでは隠す */
+    }
+
+    .hero_stage {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 14px;
+        margin-top: 16px;
+    }
+
+    /* イラストは横いっぱいにして、まんなか（猫のまわり）を見せる */
+    .hero_art {
+        width: 100%;
+        max-width: none;
+        aspect-ratio: auto;
+        height: 200px;
+    }
+
+    .terminal {
+        flex: none;
+        align-self: stretch;   /* 横いっぱいに */
+        margin-top: 0;
+    }
+
+    .terminal_body {
+        font-size: 13px;
+        padding: 10px 14px 14px;
+    }
+
+    .hero_bottom {
+        grid-template-columns: 1fr;   /* 縦に並べる */
+        gap: 0;
+        padding-top: 24px;
+    }
+
+    .hero_side {
+        align-items: stretch;
+    }
+
+    /* ボタンを2つ横に、同じ幅で並べる */
+    .hero_buttons {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+        margin-top: 28px;
+    }
+
+    /* ボタンの文字が2行にならないように、左右の余白を少しせまく */
+    .hero_buttons .btn {
+        padding-inline: 12px;
+        white-space: nowrap;
+    }
+}

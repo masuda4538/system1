@@ -64,11 +64,6 @@ main [id] {
         font-size: clamp(28px, 3.2vw, 52px);   /* 列がせまくなった分、少し小さく */
     }
 
-    /* 道のり（横並びのとき）：列がせまくなった分、タイトルを少し小さく */
-    .with_toc .roadmap_item h3 {
-        font-size: clamp(16px, 1.25vw, 19px);
-    }
-
     /* スクロールしても、ヘッダーの下にくっついてくる */
     .site_toc .toc {
         position: sticky;
@@ -142,6 +137,11 @@ main [id] {
     opacity: 1;
 }
 
+/* 黒モードでは、うすくしすぎると読めないので少しだけ */
+body.dark .toc_page.is_other {
+    opacity: 0.75;
+}
+
 /* 項目 */
 .toc_link {
     display: flex;
@@ -156,7 +156,7 @@ main [id] {
     transition: color 0.3s, transform 0.3s;
 }
 
-/* ページの名前（ホーム／自己紹介）は大きく・左に */
+/* ページの名前（ホーム／自己紹介／エンジニアとして）は大きく・左に */
 .toc_page_link {
     padding-left: 28px;
     color: var(--text);

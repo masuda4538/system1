@@ -21,11 +21,11 @@
 
 /* ---------- 色の変数（黒モード） ---------- */
 body.dark {
-    --bg: #0E0E0E;
-    --bg-soft: #181818;
+    --bg: #1E1E1E;          /* まっ黒ではなく、こいグレー（黒い猫が背景にとけこまないように） */
+    --bg-soft: #2A2A2A;     /* 少し明るいグレー（ボタン・帯などの面） */
     --text: #F2F2F2;
-    --text-soft: #9A9A9A;
-    --border: #2A2A2A;
+    --text-soft: #B8B8B8;   /* うすい文字も、暗い背景で読めるくらいの明るさに */
+    --border: #444444;      /* 線も見えるように少し明るく */
 }
 
 /* ---------- 基本 ---------- */
@@ -225,7 +225,7 @@ p {
 
 /* 黒モード：ねこフレンズの夜と同じように、ふちをうっすら白く光らせる */
 body.dark .cat_icon {
-    filter: drop-shadow(0 0 1.2px rgba(255, 255, 255, 0.75));
+    filter: drop-shadow(0 0 1.2px rgba(255, 255, 255, 0.9));
 }
 
 /* ---------- 肉球の足あと ---------- */
@@ -318,10 +318,63 @@ body.dark .bg_paw {
     clip-path: circle(0px at var(--wipe-x) var(--wipe-y));
     transition: clip-path 0.55s cubic-bezier(0.7, 0, 0.3, 1);
     pointer-events: none;
+    display: grid;               /* まんなかに移動先の名前を出す */
+    place-items: center;
+    color: var(--bg);
 }
 
 .page_wipe.is_open {
     clip-path: circle(var(--wipe-r) at var(--wipe-x) var(--wipe-y));
+}
+
+/* 円のまんなかに出す、移動先の名前 */
+/* ページの名前が、いつも画面のまんなかに来るようにする（英語は上、場所の名前は下に、はみ出して置く）
+   → 次のページで名前が残るときと、位置がぴったりそろう */
+.page_wipe_label {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    opacity: 0;
+    transform: translateY(14px);
+    transition: opacity 0.35s ease 0.25s, transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) 0.25s;
+}
+
+.page_wipe.is_open .page_wipe_label {
+    opacity: 1;
+    transform: none;
+}
+
+.page_wipe_sub {
+    position: absolute;
+    bottom: 100%;
+    margin-bottom: 10px;
+    white-space: nowrap;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.3em;
+    opacity: 0.6;
+}
+
+.page_wipe_title {
+    white-space: nowrap;
+    font-size: clamp(30px, 5vw, 52px);
+    font-weight: 800;
+    letter-spacing: 0.04em;
+}
+
+.page_wipe_section {
+    position: absolute;
+    top: 100%;
+    margin-top: 10px;
+    white-space: nowrap;
+    font-size: 15px;
+    font-weight: 700;
+    opacity: 0.8;
+}
+
+.page_wipe_section:empty {
+    display: none;
 }
 
 /* 次のページ：画面をおおった円が、同じ場所へ向かって小さくなり、中身が見えてくる */
@@ -331,6 +384,22 @@ html.page_enter body::after {
     inset: 0;
     z-index: 9999;
     background-color: var(--text);
+    pointer-events: none;
+    animation: page_reveal 0.6s cubic-bezier(0.7, 0, 0.3, 1) 0.05s both;
+}
+
+/* 次のページでも、移動先の名前を少しのあいだ出しておく（円といっしょに小さくなって消える） */
+html.page_enter body::before {
+    content: var(--wipe-label, "");
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    display: grid;
+    place-items: center;
+    color: var(--bg);
+    font-size: clamp(30px, 5vw, 52px);
+    font-weight: 800;
+    letter-spacing: 0.04em;
     pointer-events: none;
     animation: page_reveal 0.6s cubic-bezier(0.7, 0, 0.3, 1) 0.05s both;
 }

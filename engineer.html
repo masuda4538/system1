@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>エンジニアとして | miffy</title>
+    <meta name="description" content="フルスタックエンジニアを目指す miffy の、将来の夢・最近の目標・使える言語や技術のページです。">
+
+    <!-- ページ移動のアニメーション：前のページでクリックした場所を読みこんで、そこから画面が開くように準備する -->
+    <script>
+        (function () {
+            var data = sessionStorage.getItem('page_wipe');
+            if (data === null) { return; }
+            sessionStorage.removeItem('page_wipe');
+            var p = JSON.parse(data);
+            var root = document.documentElement;
+            root.style.setProperty('--wipe-x', p.x + 'px');
+            root.style.setProperty('--wipe-y', p.y + 'px');
+            root.style.setProperty('--wipe-r', p.r + 'px');
+            if (typeof p.title === 'string') {
+                root.style.setProperty('--wipe-label', JSON.stringify(p.title));   // 移動先の名前（円が小さくなるまで表示）
+            }
+            root.classList.add('page_enter');
+        })();
+    </script>
+
+    <!-- JavaScript が動いていることを CSS に知らせる（アニメーション用） -->
+    <script>document.documentElement.classList.add('js');</script>
+
+    <!-- Googleフォントの読み込み -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;800&display=swap" rel="stylesheet">
+
+    <!-- 共通のCSS -->
+    <link rel="stylesheet" href="./common_css/body.css">
+    <link rel="stylesheet" href="./common_css/header.css">
+    <link rel="stylesheet" href="./common_css/footer.css">
+    <link rel="stylesheet" href="./common_css/mobile.css">
+    <link rel="stylesheet" href="./common_css/mode_button.css">
+    <!-- 目次とプロフィール -->
+    <link rel="stylesheet" href="./common_css/toc.css">
+    <link rel="stylesheet" href="./common_css/profile.css">
+    <!-- 最初の画面（3ページ共通） -->
+    <link rel="stylesheet" href="./common_css/hero.css">
+    <!-- このページ専用のCSS（自己紹介ページと同じ部品を使う） -->
+    <link rel="stylesheet" href="./page_css/about.css">
+</head>
+<body>
+    <!-- 黒モードを、表示される前に反映する（白く一瞬光るのを防ぐ） -->
+    <script>
+        if (localStorage.getItem('mode') === 'dark') {
+            document.body.classList.add('dark');
+        }
+    </script>
+
+    <!-- ヘッダー（中身は parts/header.html から読み込む） -->
+    <header id="site_header"></header>
+
+    <main class="container with_toc with_profile">
+        <!-- 目次（PCだけ表示。中身は parts/toc.html から読み込む） -->
+        <aside id="site_toc" class="site_toc"></aside>
+
+        <div class="main_body">
+            <!-- ===== 最初の画面（3ページ共通の形：common_css/hero.css） ===== -->
+            <section id="top" class="hero">
+                <div class="hero_inner">
+                    <span class="eyebrow hero_anim" style="--delay: 0.1s">AS AN ENGINEER</span>
+                    <!-- ページの見出し（画面には出さず、読み上げソフトや検索エンジン向けに残す） -->
+                    <h1 class="visually_hidden">エンジニアとして</h1>
+
+                    <!-- 左：猫のイラスト／右：窓（スマホでは縦に並ぶ） -->
+                    <div class="hero_stage">
+                        <svg class="hero_art hero_anim" style="--delay: 0.25s" viewBox="0 0 1000 420" preserveAspectRatio="xMidYMax slice" role="img" aria-label="はちまきをした黒猫が、HTML・CSS・JavaScript・Java・Python の階段をのぼって、FULL STACK の旗をめざしているイラスト"><g transform="translate(-33 0)"><path class="ac_line" d="M73 400 H993"></path><path class="ac_ink sign_star sign_star_1" d="M170 238 Q170 250 182 250 Q170 250 170 262 Q170 250 158 250 Q170 250 170 238 Z"></path><path class="ac_ink sign_star sign_star_2" d="M880 140 Q880 150 890 150 Q880 150 880 160 Q880 150 870 150 Q880 150 880 140 Z"></path><path class="ac_ink sign_star sign_star_3" d="M700 61 Q700 70 709 70 Q700 70 700 79 Q700 70 691 70 Q700 70 700 61 Z"></path><rect class="ac_line ac_paper" x="210" y="350" width="110" height="50"></rect><text class="eng_step_text" x="265" y="382" text-anchor="middle">HTML</text><rect class="ac_line ac_paper" x="320" y="300" width="110" height="100"></rect><text class="eng_step_text" x="375" y="332" text-anchor="middle">CSS</text><rect class="ac_line ac_paper" x="430" y="250" width="110" height="150"></rect><text class="eng_step_text" x="485" y="282" text-anchor="middle">JavaScript</text><rect class="ac_line ac_paper" x="540" y="200" width="110" height="200"></rect><text class="eng_step_text" x="595" y="232" text-anchor="middle">Java</text><rect class="ac_line ac_paper" x="650" y="150" width="110" height="250"></rect><text class="eng_step_text" x="705" y="182" text-anchor="middle">Python</text><g class="eng_flag_group"><path class="ac_line" d="M735 150 V30"></path><g class="eng_flag"><path class="ac_ink" d="M737 32 H857 L841 56 L857 80 H737 Z"></path><text class="eng_flag_text" x="789" y="61" text-anchor="middle">FULL STACK</text></g></g><g class="eng_cat"><g transform="translate(424.5 109.2) scale(1.1)"><path class="ac_tail_glow" d="M22 118 C2 122 -4 100 6 86"></path><path class="ac_tail" d="M22 118 C2 122 -4 100 6 86"></path><path class="ac_cat" d="M22 60 Q25 38 29 25 Q31 17 37 20 L53 34 Z"></path><path class="ac_cat" d="M88 60 Q85 38 81 25 Q79 17 73 20 L57 34 Z"></path><path class="ac_cat" d="M55 29 C78 29 91 47 93 68 C95 88 95 104 90 114 C84 124 70 128 55 128 C40 128 26 124 20 114 C15 104 15 88 17 68 C19 47 32 29 55 29 Z"></path><clipPath id="eng_cat_clip"><path d="M55 29 C78 29 91 47 93 68 C95 88 95 104 90 114 C84 124 70 128 55 128 C40 128 26 124 20 114 C15 104 15 88 17 68 C19 47 32 29 55 29 Z"></path></clipPath><path class="ac_band" clip-path="url(#eng_cat_clip)" d="M10 46 Q55 32 100 46"></path><path class="eng_ribbon" d="M88 40 q12 -6 18 -16 M90 44 q14 0 22 -8"></path><g class="ac_eyes "><circle class="ac_eye" cx="45" cy="55" r="6.2"></circle><circle class="ac_eye" cx="69" cy="55" r="6.2"></circle></g></g></g><text class="ac_text ac_say" x="300" y="220">めざせ！</text></g></svg>
+
+                        <!-- 右側の窓（ホームの「実行結果」と同じ形） -->
+                        <div class="terminal hero_anim" style="--delay: 0.4s" role="img" aria-label="目標：フルスタックエンジニア。フロントエンドとバックエンド、就活とシステム開発をがんばる">
+                            <div class="terminal_bar" aria-hidden="true">
+                                <span class="terminal_dot"></span><span class="terminal_dot"></span><span class="terminal_dot is_filled"></span>
+                                <span class="terminal_title">目標</span>
+                            </div>
+                            <div class="terminal_body" aria-hidden="true">
+                                <p class="term_line"><span class="term_prompt">$</span> <span class="win_type" style="--chars: 12">miffy --goal</span><span class="term_cursor"></span></p>
+                                <p class="term_line win_out" style="--i: 0">めざすもの：</p>
+                                <p class="term_line win_out" style="--i: 1">→ フルスタックエンジニア</p>
+                                <p class="term_line win_out" style="--i: 2"><span class="term_ok">✓</span> フロントエンド（画面）</p>
+                                <p class="term_line win_out" style="--i: 3"><span class="term_ok">✓</span> バックエンド（しくみ）</p>
+                                <p class="term_line win_out" style="--i: 4"><span class="term_ok">✓</span> 就活・システム開発</p>
+                                <p class="term_line win_out term_strong" style="--i: 5">一段ずつ、のぼっていく！</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 下の段：左に説明文、右にボタン（スマホでは縦に並ぶ） -->
+                    <div class="hero_bottom hero_anim" style="--delay: 0.5s">
+                        <p class="hero_text">エンジニアを目指すわたしの、<br>夢・目標・使える言語や技術です。</p>
+                        <div class="hero_side">
+                            <div class="hero_buttons">
+                                <a href="#dream" class="btn btn_primary">
+                                    将来の夢
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                                </a>
+                                <a href="index.html#roadmap" class="btn btn_ghost">学習の道のり</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            <div class="scroll_hint" aria-hidden="true">
+                SCROLL
+                <span class="scroll_line"></span>
+            </div>
+            </section>
+
+            <div class="about_layout">
+                <!-- ===== 中身（PCでは左側） ===== -->
+                <div class="about_content">
+                    <section id="dream" class="about_block reveal">
+                        <h2>将来の夢 <span>DREAM</span></h2>
+                        <p class="dream_text"><span class="nowrap">フルスタックエンジニアに</span><span class="nowrap">なること。</span></p>
+                    </section>
+
+                    <section id="goals" class="about_block reveal">
+                        <h2>最近の目標 <span>GOALS</span></h2>
+                        <ul class="goal_list">
+                            <li>
+                                <span class="goal_no">01</span>
+                                <span>就活をがんばる</span>
+                                <span class="goal_status">進行中</span>
+                            </li>
+                            <li>
+                                <span class="goal_no">02</span>
+                                <span>システム開発をがんばる</span>
+                                <span class="goal_status">進行中</span>
+                            </li>
+                        </ul>
+                    </section>
+
+                    <section id="skills" class="about_block skills_block reveal">
+                        <h2>使える言語・技術 <span>SKILLS</span></h2>
+
+                        <!-- 使う場面ごとに分けて表示 -->
+                        <div class="skill_groups">
+                            <div class="skill_group">
+                                <div class="skill_head">
+                                    <span class="skill_no">01</span>
+                                    <h3>フロントエンド</h3>
+                                    <p>画面や見た目をつくる</p>
+                                </div>
+                                <ul class="skill_list">
+                                <li>HTML</li>
+                                <li>CSS</li>
+                                <li>JavaScript</li>
+                                <li>React</li>
+                                </ul>
+                            </div>
+                            <div class="skill_group">
+                                <div class="skill_head">
+                                    <span class="skill_no">02</span>
+                                    <h3>バックエンド</h3>
+                                    <p>サーバーやデータのしくみをつくる</p>
+                                </div>
+                                <ul class="skill_list">
+                                <li>Java</li>
+                                <li>Python</li>
+                                </ul>
+                            </div>
+                            <div class="skill_group">
+                                <div class="skill_head">
+                                    <span class="skill_no">03</span>
+                                    <h3>システム</h3>
+                                    <p>速さが大事なプログラムをつくる</p>
+                                </div>
+                                <ul class="skill_list">
+                                <li>C++</li>
+                                <li>Rust</li>
+                                </ul>
+                            </div>
+                            <div class="skill_group">
+                                <div class="skill_head">
+                                    <span class="skill_no">04</span>
+                                    <h3>OS・開発環境</h3>
+                                    <p>開発するための場所・道具</p>
+                                </div>
+                                <ul class="skill_list">
+                                <li>Linux</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            </div>
+        </div>
+
+        <!-- プロフィール（PCでは右側にいつも表示。中身は parts/profile.html から読み込む） -->
+        <aside id="site_profile" class="profile_side"></aside>
+    </main>
+
+    <!-- フッター（中身は parts/footer.html から読み込む） -->
+    <footer id="site_footer"></footer>
+
+    <!-- 上に戻るボタン -->
+    <button id="to_top" class="to_top" aria-label="ページの上に戻る">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="18 15 12 9 6 15"></polyline></svg>
+    </button>
+
+    <!-- JavaScript（include.js は必ず最後） -->
+    <script src="js/mode_button.js"></script>
+    <script src="js/menu.js"></script>
+    <script src="js/animation.js"></script>
+    <script src="js/page_transition.js"></script>
+    <script src="js/toc.js"></script>
+    <script src="js/include.js"></script>
+</body>
+</html>

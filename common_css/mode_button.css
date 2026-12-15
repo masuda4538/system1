@@ -2,6 +2,7 @@
    モード切替ボタン（四角の中にアイコン）
    ========================================================= */
 .mode_button {
+    position: relative;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -9,7 +10,7 @@
     height: 40px;
     flex-shrink: 0;
     padding: 0;
-    background-color: transparent;
+    background-color: var(--bg);
     color: var(--text);
     border: 1px solid var(--border);
     border-radius: 10px;
@@ -17,45 +18,130 @@
     transition: border-color 0.3s, background-color 0.3s, color 0.3s;
 }
 
+/* 黒モードでは、ボタンを少し明るいグレーにして、まわりから浮かせる */
+body.dark .mode_button {
+    background-color: var(--bg-soft);
+    border-color: #666666;
+}
+
 /* マウスを乗せると白黒が反転 */
-.mode_button:hover {
+.mode_button:hover,
+body.dark .mode_button:hover {
     border-color: var(--text);
     background-color: var(--text);
     color: var(--bg);
 }
 
+/* 三日月と太陽は、いつも両方ボタンの中に重ねて置いておき、
+   見せる方だけ opacity: 1 にする（display を切り替えないので、消えたままになることがない） */
 .mode_button svg {
+    position: absolute;
+    inset: 0;
     width: 18px;
     height: 18px;
+    margin: auto;
+    stroke: currentColor;
+    transition: opacity 0.35s ease, transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
 /* 白モード：三日月を表示して、太陽は隠す */
 .icon_sun {
-    display: none;
+    opacity: 0;
+    transform: rotate(-90deg) scale(0.5);
 }
 
-/* 黒モード：太陽を表示して、三日月は隠す */
+/* 黒モード：太陽を表示して、三日月は隠す（くるっと回って入れかわる） */
 body.dark .icon_moon {
-    display: none;
+    opacity: 0;
+    transform: rotate(90deg) scale(0.5);
 }
 
 body.dark .icon_sun {
+    opacity: 1;
+    transform: none;
+}
+
+/* =========================================================
+   モード切り替えのアニメーション（mode_button.js の playModeWipe）
+   ボタンから円が広がって、中央に「ダークモード」などを表示する
+   ========================================================= */
+.mode_wipe {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    display: grid;
+    place-items: center;
+    pointer-events: none;
+    clip-path: circle(0px at var(--wipe-x) var(--wipe-y));
+    transition: clip-path 0.6s cubic-bezier(0.7, 0, 0.3, 1), opacity 0.45s ease;
+}
+
+/* 広がった状態 */
+.mode_wipe.is_open {
+    clip-path: circle(var(--wipe-r) at var(--wipe-x) var(--wipe-y));
+}
+
+/* 最後にふわっと消える */
+.mode_wipe.is_closing {
+    opacity: 0;
+}
+
+/* 次のモードの色（ダーク＝黒、ライト＝白） */
+.mode_wipe_dark {
+    background-color: #1E1E1E;      /* 黒モードの背景（body.css の --bg）と同じ色 */
+    color: #F2F2F2;
+}
+
+.mode_wipe_light {
+    background-color: #FFFFFF;
+    color: #111111;
+}
+
+/* 中央の文字とアイコン：円が広がるのに少し遅れて、下からふわっと出る */
+.mode_wipe_label {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    opacity: 0;
+    transform: translateY(16px) scale(0.92);
+    transition: opacity 0.4s ease 0.3s, transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) 0.3s;
+}
+
+.mode_wipe.is_open .mode_wipe_label {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+}
+
+.mode_wipe.is_closing .mode_wipe_label {
+    transform: translateY(-8px) scale(1);
+}
+
+.mode_wipe_icon svg {
     display: block;
+    width: 64px;
+    height: 64px;
 }
 
-/* アイコンが切り替わるとき、くるっと回って出てくる */
-.icon_moon,
-.icon_sun {
-    animation: icon_spin_in 0.5s ease;
+/* アイコンが少し回りながら出てくる */
+.mode_wipe_icon {
+    transform: rotate(-30deg);
+    transition: transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) 0.3s;
 }
 
-@keyframes icon_spin_in {
-    from {
-        opacity: 0;
-        transform: rotate(-90deg) scale(0.5);
-    }
-    to {
-        opacity: 1;
-        transform: none;
-    }
+.mode_wipe.is_open .mode_wipe_icon {
+    transform: rotate(0deg);
+}
+
+.mode_wipe_title {
+    font-size: clamp(28px, 4vw, 44px);
+    font-weight: 800;
+    letter-spacing: 0.04em;
+}
+
+.mode_wipe_sub {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.3em;
+    opacity: 0.6;
 }

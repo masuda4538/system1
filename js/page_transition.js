@@ -9,7 +9,8 @@
 const PAGE_NAMES = {
   'index.html': ['ホーム', 'HOME'],
   'about.html': ['自己紹介', 'ABOUT'],
-  'engineer.html': ['エンジニアとして', 'AS AN ENGINEER']
+  'engineer.html': ['エンジニアとして', 'AS AN ENGINEER'],
+  'works.html': ['作成物', 'WORKS']
 };
 
 // リンクから「どこへ移動するか」を調べる
@@ -22,14 +23,18 @@ function getDestination(link) {
 
   let title = link.textContent.trim();
   let sub = '';
-  if (PAGE_NAMES[file] !== undefined) {
+  if (link.dataset.pageName !== undefined) {
+    // リンクに data-page-name="電卓" のように書いてあれば、その名前を使う（作成物のアプリなど）
+    title = link.dataset.pageName;
+    sub = link.dataset.pageSub || '';
+  } else if (PAGE_NAMES[file] !== undefined) {
     title = PAGE_NAMES[file][0];
     sub = PAGE_NAMES[file][1];
   }
 
   // #roadmap のように、ページの中の場所まで決まっているリンクは、その場所の名前も出す
   let section = '';
-  if (link.hash !== '' && link.hash !== '#top') {
+  if (link.hash !== '' && link.hash !== '#top' && link.dataset.pageName === undefined) {
     const copy = link.cloneNode(true);
     copy.querySelectorAll('.toc_no, svg').forEach(function (el) {
       el.remove();                 // 目次の番号（01 など）や矢印のアイコンは除く

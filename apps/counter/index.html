@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>文字数カウンター | miffy の作成物</title>
+    <meta name="description" content="miffy が HTML・CSS・JavaScript で作った「文字数カウンター」です。">
+
+    <!-- ページ移動のアニメーション：前のページでクリックした場所を読みこんで、そこから画面が開くように準備する -->
+    <script>
+        (function () {
+            var data = sessionStorage.getItem('page_wipe');
+            if (data === null) { return; }
+            sessionStorage.removeItem('page_wipe');
+            var p = JSON.parse(data);
+            var root = document.documentElement;
+            root.style.setProperty('--wipe-x', p.x + 'px');
+            root.style.setProperty('--wipe-y', p.y + 'px');
+            root.style.setProperty('--wipe-r', p.r + 'px');
+            if (typeof p.title === 'string') {
+                root.style.setProperty('--wipe-label', JSON.stringify(p.title));   // 移動先の名前（円が小さくなるまで表示）
+            }
+            root.classList.add('page_enter');
+        })();
+    </script>
+
+    <!-- Googleフォントの読み込み -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;800&display=swap" rel="stylesheet">
+
+    <!-- サイト共通の色・ボタン（白黒・黒モード） -->
+    <link rel="stylesheet" href="../../common_css/body.css">
+    <!-- アプリ共通の見た目 -->
+    <link rel="stylesheet" href="../app.css">
+    <!-- モード切り替えボタン（サイトと同じもの） -->
+    <link rel="stylesheet" href="../../common_css/mode_button.css">
+    <!-- このアプリだけの見た目 -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- 黒モードを、表示される前に反映する（サイトで選んだモードと同じにする） -->
+    <script>
+        if (localStorage.getItem('mode') === 'dark') {
+            document.body.classList.add('dark');
+        }
+    </script>
+
+    <!-- 上の帯：左に「作成物にもどる」、まんなかに名前、右にモード切り替え（サイトのヘッダーと同じ場所） -->
+    <header class="app_header">
+        <a class="app_back" href="../../works.html#works" data-page-name="作成物">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+            <span>作成物にもどる</span>
+        </a>
+        <span class="app_brand">MIFFY'S WORKS</span>
+        <button id="mode_button" class="mode_button" aria-label="背景を黒にする">
+            <!-- 三日月アイコン -->
+            <svg class="icon_moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+            <!-- 太陽アイコン -->
+            <svg class="icon_sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="5"></circle>
+                <line x1="12" y1="1" x2="12" y2="3"></line>
+                <line x1="12" y1="21" x2="12" y2="23"></line>
+                <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                <line x1="1" y1="12" x2="3" y2="12"></line>
+                <line x1="21" y1="12" x2="23" y2="12"></line>
+                <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+            </svg>
+        </button>
+    </header>
+
+    <!-- PC：左に説明、右にアプリ（1画面におさまる）／スマホ：上に説明、下にアプリ -->
+    <main class="app_main">
+        <div class="app_info">
+            <div class="app_head">
+                <span class="eyebrow">WORK 05</span>
+                <h1>文字数カウンター</h1>
+                <p>書いた文章の文字数を数えます。就活のES（エントリーシート）の「〇〇字以内」の確認に使えます。</p>
+            </div>
+
+            <!-- 使った技術・工夫したところ（スマホでは、押すとひらく） -->
+            <details class="app_about" open>
+                <summary>この作品について</summary>
+                <section>
+                    <h2>使った技術</h2>
+                    <ul class="app_tags"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
+                </section>
+                <section>
+                    <h2>工夫したところ</h2>
+                    <ul>
+                        <li>文字を入れるたびに、すぐ数えなおすようにした（input イベント）</li>
+                        <li>絵文字など、2文字分として数えられてしまう文字も、1文字として数えるようにした</li>
+                        <li>上限をこえたら、バーと文字で分かるようにした</li>
+                    </ul>
+                </section>
+            </details>
+        </div>
+
+        <!-- ===== アプリの本体 ===== -->
+        <div class="app_box">
+            <div class="counter">
+                <!-- 上限（ESの「400字以内」など） -->
+                <div class="counter_limit">
+                    <label for="counter_max">上限</label>
+                    <input class="app_input" id="counter_max" type="number" min="1" max="10000" value="400">
+                    <span>字</span>
+                    <div class="counter_presets">
+                        <button type="button" class="app_btn counter_preset" data-max="200">200</button>
+                        <button type="button" class="app_btn counter_preset" data-max="400">400</button>
+                        <button type="button" class="app_btn counter_preset" data-max="800">800</button>
+                    </div>
+                </div>
+
+                <textarea class="counter_text" id="counter_text" placeholder="ここに文章を書くか、はりつけてください。" aria-label="数える文章"></textarea>
+
+                <!-- 上限まで、どれくらいか -->
+                <div class="counter_progress" aria-hidden="true"><span id="counter_bar"></span></div>
+                <div class="counter_row">
+                    <button type="button" class="counter_clear" id="counter_clear">文章を消す</button>
+                    <p class="counter_left" id="counter_left" aria-live="polite">あと 400 字</p>
+                </div>
+
+                <!-- 数えた結果 -->
+                <dl class="counter_stats">
+                    <div><dt>文字数</dt><dd id="stat_all">0</dd></div>
+                    <div><dt>空白なし</dt><dd id="stat_nospace">0</dd></div>
+                    <div><dt>行数</dt><dd id="stat_lines">0</dd></div>
+                    <div><dt>原稿用紙</dt><dd id="stat_paper">0 枚</dd></div>
+                </dl>
+            </div>
+        </div>
+    </main>
+
+    <!-- スマホでは「この作品について」をたたんでおく（アプリが1画面に入るように） -->
+    <script>
+        if (window.matchMedia('(max-width: 900px)').matches) {
+            document.querySelector('.app_about').open = false;
+        }
+    </script>
+
+    <!-- ページ移動のアニメーション・モード切り替え（サイトと同じもの） -->
+    <script src="../../js/page_transition.js"></script>
+    <script src="../../js/mode_button.js"></script>
+    <script>setupModeButton();</script>
+    <!-- このアプリの動き -->
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,298 @@
+/* =========================================================
+   作成物のアプリ（apps/ の中）で共通の見た目
+   ・色やボタンの基本は ../common_css/body.css を使う（白黒・黒モードもそのまま）
+   ・それぞれのアプリだけの見た目は、各フォルダの style.css に書く
+   ========================================================= */
+
+/* ---------- 上の帯：サイトのヘッダーと同じ高さ・同じ並び ----------
+   左：作成物にもどる／まんなか：名前／右：モード切り替え */
+.app_header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 12px;
+    height: var(--header-height);
+    padding: 0 var(--side);
+    background-color: var(--bg);
+    border-bottom: 1px solid var(--border);
+    transition: background-color 0.4s, border-color 0.4s;
+}
+
+.app_back {
+    justify-self: start;
+    white-space: nowrap;   /* 「作成物にもどる」の途中で改行しない */
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--text);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.app_back svg {
+    width: 18px;
+    height: 18px;
+    transition: transform 0.3s;
+}
+
+.app_back:hover svg {
+    transform: translateX(-4px);
+}
+
+.app_brand {
+    color: var(--text-soft);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+}
+
+.app_header .mode_button {
+    grid-column: 3;          /* まんなかの名前を消したときも、いちばん右に置く */
+    justify-self: end;
+}
+
+/* ---------- 中身：PCでは左に説明、右にアプリ。画面の高さにおさめる ---------- */
+.app_main {
+    display: grid;
+    grid-template-columns: minmax(260px, 360px) minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(32px, 5vw, 72px);
+    width: min(1240px, 100% - var(--gutter) * 2);
+    min-height: calc(100vh - var(--header-height));
+    min-height: calc(100svh - var(--header-height));
+    margin: 0 auto;
+    padding: 24px 0;
+}
+
+.app_head h1 {
+    margin-top: 12px;
+    font-size: clamp(28px, 2.7vw, 44px);
+    text-wrap: balance;      /* 2行になるときは、1行目と2行目の長さをそろえる（1文字だけ次の行、を防ぐ） */
+    font-weight: 800;
+    line-height: 1.2;
+}
+
+.app_head p {
+    margin-top: 10px;
+    color: var(--text-soft);
+    font-size: 15px;
+}
+
+/* アプリの本体を入れる箱（モニターのような太い線）
+   画面の高さより大きくならないようにして、もし入りきらないときは箱の中だけスクロール */
+.app_box {
+    max-height: calc(100vh - var(--header-height) - 48px);
+    max-height: calc(100svh - var(--header-height) - 48px);
+    padding: clamp(20px, 3vw, 36px);
+    border: 3px solid var(--text);
+    border-radius: 16px;
+    background-color: var(--bg);
+    overflow: auto;
+}
+
+/* ---------- この作品について（使った技術・工夫したところ） ---------- */
+.app_about {
+    margin-top: 28px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+}
+
+.app_about summary {
+    color: var(--text-soft);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    cursor: pointer;
+}
+
+.app_about section {
+    margin-top: 16px;
+}
+
+.app_about h2 {
+    color: var(--text-soft);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+}
+
+.app_about ul {
+    margin: 8px 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.app_about li {
+    position: relative;
+    padding-left: 16px;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.app_about li + li {
+    margin-top: 4px;
+}
+
+.app_about li::before {
+    content: "";
+    position: absolute;
+    top: 0.8em;
+    left: 0;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background-color: var(--text);
+}
+
+/* 使った技術のチップ */
+.app_tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.app_about .app_tags li {
+    padding: 2px 12px;
+    border: 1px solid var(--text);
+    border-radius: 999px;
+    font-weight: 700;
+}
+
+.app_about .app_tags li + li {
+    margin-top: 0;
+}
+
+.app_about .app_tags li::before {
+    display: none;
+}
+
+/* ---------- アプリの中で使う、ふつうのボタン ---------- */
+.app_btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 48px;
+    padding: 0 20px;
+    border: 2px solid var(--text);
+    border-radius: 10px;
+    background-color: var(--bg);
+    color: var(--text);
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s, transform 0.1s;
+}
+
+.app_btn:hover {
+    background-color: var(--text);
+    color: var(--bg);
+}
+
+/* 押したとき、少しへこむ */
+.app_btn:active {
+    transform: scale(0.96);
+}
+
+/* 黒くぬったボタン（大事なボタン） */
+.app_btn.is_primary {
+    background-color: var(--text);
+    color: var(--bg);
+}
+
+.app_btn.is_primary:hover {
+    background-color: var(--bg);
+    color: var(--text);
+}
+
+.app_btn:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+}
+
+.app_btn:disabled:hover {
+    background-color: var(--bg);
+    color: var(--text);
+}
+
+/* 数字を入れる欄・文字を入れる欄 */
+.app_input {
+    min-height: 48px;
+    padding: 0 14px;
+    border: 2px solid var(--text);
+    border-radius: 10px;
+    background-color: var(--bg);
+    color: var(--text);
+    font: inherit;
+    font-weight: 700;
+}
+
+.app_input:focus {
+    outline: 3px solid var(--text-soft);
+    outline-offset: 2px;
+}
+
+/* ---------- タブレット・スマホ（900px以下）：上に説明、下にアプリ ---------- */
+@media (max-width: 900px) {
+    .app_main {
+        grid-template-columns: 1fr;
+        align-content: start;
+        gap: 16px;
+        min-height: 0;
+        padding: 12px 0 16px;
+    }
+
+    .app_head h1 {
+        margin-top: 4px;
+        font-size: 26px;
+    }
+
+    .app_head p {
+        margin-top: 4px;
+        font-size: 13px;
+    }
+
+    /* 「この作品について」は、押すとひらく（アプリの下に置く） */
+    .app_info {
+        display: contents;
+    }
+
+    .app_head    { order: 1; }
+    .app_box     { order: 2; }
+    .app_about   { order: 3; }
+
+    .app_about {
+        margin-top: 0;
+        padding-top: 12px;
+    }
+
+    .app_about summary::after {
+        content: " ＋";
+    }
+
+    .app_about[open] summary::after {
+        content: " −";
+    }
+
+    .app_box {
+        max-height: none;
+        padding: 16px;
+        border-radius: 14px;
+    }
+}
+
+@media (max-width: 768px) {
+    .app_brand {
+        display: none;
+    }
+}
+
+/* スマホで画面が低いとき：タイトルの下の説明文は消す（「この作品について」で読める） */
+@media (max-width: 900px) and (max-height: 760px) {
+    .app_head p {
+        display: none;
+    }
+}

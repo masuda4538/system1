@@ -1,0 +1,107 @@
+/* ---------- ストップウォッチ ---------- */
+.sw {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.sw_time {
+    font-size: clamp(56px, 16vw, 112px);
+    font-weight: 800;
+    line-height: 1.1;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.02em;
+}
+
+.sw_small {
+    font-size: 0.5em;
+    color: var(--text-soft);
+}
+
+.sw_controls {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 24px;
+}
+
+.sw_controls .app_btn {
+    min-width: 120px;
+}
+
+/* ラップの記録 */
+.sw_laps {
+    width: min(100%, 480px);
+    margin: 28px 0 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--border);
+}
+
+.sw_laps li {
+    display: grid;
+    grid-template-columns: 80px 1fr 1fr;
+    align-items: center;
+    padding: 10px 4px;
+    border-bottom: 1px solid var(--border);
+    font-variant-numeric: tabular-nums;
+    animation: sw_in 0.3s ease;
+}
+
+@keyframes sw_in {
+    from { opacity: 0; transform: translateY(-6px); }
+    to   { opacity: 1; transform: none; }
+}
+
+.sw_lap_no {
+    color: var(--text-soft);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.sw_lap_time {
+    font-weight: 800;
+}
+
+.sw_lap_total {
+    color: var(--text-soft);
+    font-size: 13px;
+    text-align: right;
+}
+
+/* いちばん速い・おそいラップの印 */
+.sw_mark {
+    display: inline-block;
+    margin-left: 8px;
+    padding: 0 6px;
+    border: 1px solid var(--text);
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.sw_laps li.is_best .sw_mark {
+    background-color: var(--text);
+    color: var(--bg);
+}
+
+.sw_empty {
+    margin-top: 20px;
+    color: var(--text-soft);
+    font-size: 13px;
+}
+
+/* スマホ：3つのボタンが1列にならぶように、少し小さく */
+@media (max-width: 768px) {
+    .sw_controls {
+        flex-wrap: nowrap;
+        gap: 6px;
+        width: 100%;
+    }
+
+    .sw_controls .app_btn {
+        min-width: 0;
+        flex: 1;
+        padding: 0 8px;
+    }
+}

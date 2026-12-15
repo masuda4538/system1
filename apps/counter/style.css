@@ -1,0 +1,178 @@
+/* ---------- 文字数カウンター ---------- */
+.counter_limit {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 10px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.counter_limit .app_input {
+    width: 110px;
+    text-align: center;
+}
+
+.counter_presets {
+    display: flex;
+    gap: 6px;
+    margin-left: auto;
+}
+
+.counter_presets .app_btn {
+    min-height: 40px;
+    padding: 0 14px;
+}
+
+.counter_text {
+    display: block;
+    width: 100%;
+    margin-top: 16px;
+    padding: 16px;
+    border: 2px solid var(--text);
+    border-radius: 12px;
+    background-color: var(--bg);
+    color: var(--text);
+    font: inherit;
+    font-size: 16px;
+    line-height: 1.9;
+    resize: vertical;
+    /* 高さは、画面の高さに合わせる（低い画面でも1画面におさまるように） */
+    height: clamp(96px, 100vh - 500px, 300px);
+    height: clamp(96px, 100svh - 500px, 300px);
+}
+
+.counter_text:focus {
+    outline: 3px solid var(--text-soft);
+    outline-offset: 2px;
+}
+
+.counter_text::placeholder {
+    color: var(--text-soft);
+}
+
+/* 上限までのバー */
+.counter_progress {
+    height: 8px;
+    margin-top: 16px;
+    border: 1px solid var(--text);
+    border-radius: 999px;
+    overflow: hidden;
+}
+
+.counter_progress span {
+    display: block;
+    width: 0;
+    height: 100%;
+    background-color: var(--text);
+    transition: width 0.2s;
+}
+
+/* 「文章を消す」と「あと〇字」を、1行に */
+.counter_row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 8px;
+}
+
+.counter_clear {
+    padding: 0;
+    border: none;
+    background: none;
+    color: var(--text-soft);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+.counter_left {
+    font-weight: 700;
+    text-align: right;
+}
+
+/* 上限をこえたとき：バーをしましまにして、文字を大きく */
+.counter.is_over .counter_progress span {
+    background-image: repeating-linear-gradient(45deg, var(--text) 0 6px, var(--bg) 6px 12px);
+}
+
+.counter.is_over .counter_left {
+    font-size: 18px;
+}
+
+/* 数えた結果：4つのマス */
+.counter_stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    margin: 16px 0 0;
+    border-top: 1px solid var(--border);
+    border-left: 1px solid var(--border);
+}
+
+.counter_stats div {
+    padding: 14px;
+    border-right: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+}
+
+.counter_stats dt {
+    color: var(--text-soft);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.counter_stats dd {
+    margin: 4px 0 0;
+    font-size: 26px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+}
+
+/* スマホ：上限の欄を1行にして、結果のマスも小さく1列に */
+@media (max-width: 900px) {
+    .counter_limit {
+        flex-wrap: nowrap;
+        gap: 6px;
+    }
+
+    .counter_limit .app_input {
+        width: 64px;
+        min-height: 40px;
+        padding: 0 6px;
+    }
+
+    .counter_presets {
+        gap: 4px;
+    }
+
+    .counter_presets .app_btn {
+        min-height: 36px;
+        padding: 0 8px;
+    }
+
+    .counter_text {
+        margin-top: 12px;
+        padding: 12px;
+        font-size: 15px;
+        height: clamp(96px, 100svh - 470px, 260px);
+    }
+
+    .counter_progress {
+        margin-top: 12px;
+    }
+
+    .counter_stats div {
+        padding: 8px;
+    }
+
+    .counter_stats dt {
+        font-size: 10px;
+    }
+
+    .counter_stats dd {
+        font-size: 18px;
+    }
+}

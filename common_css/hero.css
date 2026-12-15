@@ -171,6 +171,7 @@
 }
 
 .terminal_body {
+    min-height: calc(1.75em * 7 + 36px);   /* 中身が少なくても、7行分の高さにそろえる */
     padding: 14px 18px 18px;
     font-family: Consolas, "Courier New", "Noto Sans JP", monospace;
     font-size: 15px;

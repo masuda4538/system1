@@ -1,0 +1,143 @@
+/* ---------- タイマー ---------- */
+.timer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+}
+
+/* 残り時間の輪 */
+/* 輪の大きさは、画面の高さに合わせる（低い画面でも1画面におさまるように） */
+.timer_ring {
+    position: relative;
+    width: min(100%, 300px, max(150px, 100vh - 470px));
+    width: min(100%, 300px, max(150px, 100svh - 470px));
+    aspect-ratio: 1 / 1;
+}
+
+.timer_ring svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    transform: rotate(-90deg);   /* 12時の位置から始める */
+}
+
+.timer_ring_bg {
+    fill: none;
+    stroke: var(--border);
+    stroke-width: 10;
+}
+
+.timer_ring_bar {
+    fill: none;
+    stroke: var(--text);
+    stroke-width: 10;
+    stroke-linecap: round;
+    transition: stroke-dashoffset 0.25s linear;
+}
+
+.timer_center {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.timer_time {
+    font-size: clamp(44px, 12vw, 64px);
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.1;
+}
+
+.timer_state {
+    margin-top: 6px;
+    color: var(--text-soft);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+/* 時間になったら、ぴかぴか点めつ */
+.timer.is_done .timer_ring {
+    animation: timer_flash 0.6s steps(1) 6;
+}
+
+@keyframes timer_flash {
+    50% { opacity: 0.25; }
+}
+
+/* 時間を決める欄 */
+.timer_set {
+    display: flex;
+    gap: 16px;
+}
+
+.timer_field {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 700;
+}
+
+.timer_field .app_input {
+    width: 88px;
+    font-size: 20px;
+    text-align: center;
+}
+
+.timer_presets,
+.timer_controls {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+}
+
+.timer_controls .app_btn {
+    min-width: 140px;
+}
+
+/* 動いているあいだは、時間を変えられないようにうすくする */
+.timer.is_running .timer_set,
+.timer.is_running .timer_presets {
+    opacity: 0.35;
+    pointer-events: none;
+}
+
+/* スマホ：すき間をつめて、よく使う時間のボタンを1列に */
+@media (max-width: 900px) {
+    .timer {
+        gap: 16px;
+    }
+
+    .timer_presets {
+        flex-wrap: nowrap;
+        gap: 6px;
+    }
+
+    .timer_preset {
+        min-height: 38px;
+        padding: 0 10px;
+        font-size: 14px;
+    }
+
+    .timer_field .app_input {
+        width: 72px;
+        min-height: 44px;
+    }
+}
+
+@media (max-width: 900px) {
+    /* スタートとリセットを、横に同じ幅で */
+    .timer_controls {
+        flex-wrap: nowrap;
+        width: 100%;
+    }
+
+    .timer_controls .app_btn {
+        flex: 1;
+        min-width: 0;
+    }
+}

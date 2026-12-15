@@ -1,0 +1,167 @@
+/* ---------- TODOリスト ---------- */
+.todo_form {
+    display: flex;
+    gap: 8px;
+}
+
+.todo_input {
+    flex: 1;
+    min-width: 0;
+    font-weight: 500;
+}
+
+.todo_input::placeholder {
+    color: var(--text-soft);
+}
+
+.todo_bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+/* 表示の切りかえ（つながったボタン） */
+.todo_filters {
+    display: inline-flex;
+    border: 2px solid var(--text);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.todo_filter {
+    padding: 8px 16px;
+    border: none;
+    background-color: var(--bg);
+    color: var(--text);
+    font: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.todo_filter + .todo_filter {
+    border-left: 2px solid var(--text);
+}
+
+.todo_filter.is_selected {
+    background-color: var(--text);
+    color: var(--bg);
+}
+
+.todo_count {
+    color: var(--text-soft);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+/* やることの一覧 */
+.todo_list {
+    margin: 16px 0 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--border);
+}
+
+.todo_item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 4px;
+    border-bottom: 1px solid var(--border);
+    animation: todo_in 0.25s ease;
+}
+
+@keyframes todo_in {
+    from { opacity: 0; transform: translateX(-8px); }
+    to   { opacity: 1; transform: none; }
+}
+
+/* 四角いチェック */
+.todo_check {
+    flex-shrink: 0;
+    appearance: none;
+    width: 24px;
+    height: 24px;
+    margin: 0;
+    border: 2px solid var(--text);
+    border-radius: 6px;
+    background-color: var(--bg);
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+}
+
+.todo_check:checked {
+    background-color: var(--text);
+}
+
+.todo_check:checked::after {
+    content: "";
+    width: 6px;
+    height: 11px;
+    margin-top: -3px;
+    border: solid var(--bg);
+    border-width: 0 3px 3px 0;
+    transform: rotate(45deg);
+}
+
+.todo_text {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+    font-weight: 500;
+}
+
+/* できたものは線を引いて、うすく */
+.todo_item.is_done .todo_text {
+    color: var(--text-soft);
+    text-decoration: line-through;
+}
+
+.todo_delete {
+    flex-shrink: 0;
+    width: 32px;
+    height: 32px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    background: none;
+    color: var(--text-soft);
+    font-size: 18px;
+    cursor: pointer;
+}
+
+.todo_delete:hover {
+    border-color: var(--text);
+    color: var(--text);
+}
+
+.todo_empty {
+    padding: 24px 0;
+    color: var(--text-soft);
+    font-size: 14px;
+    text-align: center;
+}
+
+.todo_clear {
+    margin-top: 16px;
+    padding: 0;
+    border: none;
+    background: none;
+    color: var(--text-soft);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+.todo_clear:hover {
+    color: var(--text);
+}
+
+.todo_clear[hidden] {
+    display: none;
+}

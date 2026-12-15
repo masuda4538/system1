@@ -1,0 +1,117 @@
+/* ---------- 電卓 ---------- */
+/* 幅は「400px」「箱の幅」「画面の高さから計算した幅」のうち、いちばん小さいもの
+   （ボタンが5段あるので、画面が低いときは幅をせまくして、1画面におさめる） */
+.calc {
+    width: min(100%, 400px, max(240px, (100vh - var(--header-height) - 330px) * 0.8));
+    width: min(100%, 400px, max(240px, (100svh - var(--header-height) - 330px) * 0.8));
+    margin: 0 auto;
+}
+
+/* 画面 */
+.calc_screen {
+    padding: 18px 20px;
+    border: 2px solid var(--text);
+    border-radius: 12px;
+    text-align: right;
+    overflow: hidden;
+}
+
+.calc_expr {
+    min-height: 1.5em;
+    color: var(--text-soft);
+    font-size: 15px;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.calc_now {
+    font-size: clamp(36px, 9vw, 52px);
+    font-weight: 800;
+    line-height: 1.2;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+/* 数がとても長いときは、文字を小さくする（script.js で is_long をつける） */
+.calc_now.is_long {
+    font-size: clamp(24px, 6vw, 34px);
+}
+
+/* ボタン：4列のマス目 */
+.calc_keys {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin-top: 16px;
+}
+
+.calc_key {
+    aspect-ratio: 1 / 1;
+    border: 2px solid var(--text);
+    border-radius: 14px;
+    background-color: var(--bg);
+    color: var(--text);
+    font: inherit;
+    font-size: 22px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.15s, color 0.15s, transform 0.08s;
+}
+
+.calc_key:hover {
+    background-color: var(--bg-soft);
+}
+
+.calc_key:active,
+.calc_key.is_pressed {
+    transform: scale(0.94);
+}
+
+/* C・⌫・% など：うすい文字 */
+.calc_key.is_func {
+    color: var(--text-soft);
+}
+
+/* ＋−×÷：線を太く */
+.calc_key.is_op {
+    border-width: 3px;
+}
+
+/* 選んでいる記号は、白黒反転 */
+.calc_key.is_op.is_selected {
+    background-color: var(--text);
+    color: var(--bg);
+}
+
+/* ＝：黒くぬる */
+.calc_key.is_equal {
+    background-color: var(--text);
+    color: var(--bg);
+}
+
+.calc_key.is_equal:hover {
+    opacity: 0.85;
+}
+
+.calc_hint {
+    margin-top: 20px;
+    color: var(--text-soft);
+    font-size: 13px;
+    text-align: center;
+}
+
+/* スマホ：キーボードの説明はいらないので消す。すき間も少しつめる */
+@media (max-width: 900px) {
+    .calc_hint {
+        display: none;
+    }
+
+    .calc_keys {
+        gap: 8px;
+        margin-top: 12px;
+    }
+
+    .calc_screen {
+        padding: 12px 16px;
+    }
+}

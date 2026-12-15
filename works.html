@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>作成物 | miffy</title>
+    <meta name="description" content="miffy が HTML・CSS・JavaScript で作ったもの（電卓・タイマー・TODOリストなど）の一覧です。">
+
+    <!-- ページ移動のアニメーション：前のページでクリックした場所を読みこんで、そこから画面が開くように準備する -->
+    <script>
+        (function () {
+            var data = sessionStorage.getItem('page_wipe');
+            if (data === null) { return; }
+            sessionStorage.removeItem('page_wipe');
+            var p = JSON.parse(data);
+            var root = document.documentElement;
+            root.style.setProperty('--wipe-x', p.x + 'px');
+            root.style.setProperty('--wipe-y', p.y + 'px');
+            root.style.setProperty('--wipe-r', p.r + 'px');
+            if (typeof p.title === 'string') {
+                root.style.setProperty('--wipe-label', JSON.stringify(p.title));   // 移動先の名前（円が小さくなるまで表示）
+            }
+            root.classList.add('page_enter');
+        })();
+    </script>
+
+    <!-- JavaScript が動いていることを CSS に知らせる（アニメーション用） -->
+    <script>document.documentElement.classList.add('js');</script>
+
+    <!-- Googleフォントの読み込み -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;800&display=swap" rel="stylesheet">
+
+    <!-- 共通のCSS -->
+    <link rel="stylesheet" href="./common_css/body.css">
+    <link rel="stylesheet" href="./common_css/header.css">
+    <link rel="stylesheet" href="./common_css/footer.css">
+    <link rel="stylesheet" href="./common_css/mobile.css">
+    <link rel="stylesheet" href="./common_css/mode_button.css">
+    <!-- 目次とプロフィール -->
+    <link rel="stylesheet" href="./common_css/toc.css">
+    <link rel="stylesheet" href="./common_css/profile.css">
+    <!-- 最初の画面（3ページ共通） -->
+    <link rel="stylesheet" href="./common_css/hero.css">
+    <!-- このページ専用のCSS（猫の絵などは自己紹介ページと同じ部品を使う） -->
+    <link rel="stylesheet" href="./page_css/about.css">
+    <link rel="stylesheet" href="./page_css/works.css">
+</head>
+<body>
+    <!-- 黒モードを、表示される前に反映する（白く一瞬光るのを防ぐ） -->
+    <script>
+        if (localStorage.getItem('mode') === 'dark') {
+            document.body.classList.add('dark');
+        }
+    </script>
+
+    <!-- ヘッダー（中身は parts/header.html から読み込む） -->
+    <header id="site_header"></header>
+
+    <main class="container with_toc with_profile">
+        <!-- 目次（PCだけ表示。中身は parts/toc.html から読み込む） -->
+        <aside id="site_toc" class="site_toc"></aside>
+
+        <div class="main_body">
+            <!-- ===== 最初の画面（3ページ共通の形：common_css/hero.css） ===== -->
+            <section id="top" class="hero">
+                <div class="hero_inner">
+                    <span class="eyebrow hero_anim" style="--delay: 0.1s">WORKS</span>
+                    <!-- ページの見出し（画面には出さず、読み上げソフトや検索エンジン向けに残す） -->
+                    <h1 class="visually_hidden">作成物</h1>
+
+                    <!-- 左：猫のイラスト／右：窓（スマホでは縦に並ぶ） -->
+                    <div class="hero_stage">
+                        <svg class="hero_art hero_anim" style="--delay: 0.25s" viewBox="0 0 1000 420" preserveAspectRatio="xMidYMax slice" role="img" aria-label="黒猫が、かべにかざった作成物（電卓・タイマー・TODOリスト）を指し棒で指して「じゃーん！」と紹介しているイラスト"><path class="ac_line" d="M60 400 H940"></path><path class="ac_ink sign_star sign_star_1" d="M110 109 Q110 120 121 120 Q110 120 110 131 Q110 120 99 120 Q110 120 110 109 Z"></path><path class="ac_ink sign_star sign_star_2" d="M700 71 Q700 80 709 80 Q700 80 700 89 Q700 80 691 80 Q700 80 700 71 Z"></path><path class="ac_ink sign_star sign_star_3" d="M930 208 Q930 220 942 220 Q930 220 930 232 Q930 220 918 220 Q930 220 930 208 Z"></path><g class="works_frame works_frame_1"><path class="ac_thin" d="M220 52 L170 90 M220 52 L270 90"></path><circle class="ac_ink" cx="220" cy="50" r="5"></circle><rect class="ac_line ac_paper" x="150" y="90" width="140" height="110" rx="4"></rect><rect class="ac_thin" x="160" y="100" width="120" height="90" rx="2"></rect><g transform="translate(220 147) scale(0.95)"><rect class="ac_line ac_paper" x="-28" y="-34" width="56" height="68" rx="7"></rect><rect class="ac_line" x="-20" y="-26" width="40" height="16" rx="3"></rect><rect class="ac_line" x="-20" y="-2" width="9" height="7" rx="2"></rect><rect class="ac_line" x="-6" y="-2" width="9" height="7" rx="2"></rect><rect class="ac_line" x="8" y="-2" width="9" height="7" rx="2"></rect><rect class="ac_line" x="-20" y="10" width="9" height="7" rx="2"></rect><rect class="ac_line" x="-6" y="10" width="9" height="7" rx="2"></rect><rect class="ac_line" x="8" y="10" width="9" height="7" rx="2"></rect><rect class="ac_line" x="-20" y="22" width="9" height="7" rx="2"></rect><rect class="ac_line" x="-6" y="22" width="9" height="7" rx="2"></rect><rect class="ac_line" x="8" y="22" width="9" height="7" rx="2"></rect></g></g><g class="works_frame works_frame_2"><path class="ac_thin" d="M400 52 L350 90 M400 52 L450 90"></path><circle class="ac_ink" cx="400" cy="50" r="5"></circle><rect class="ac_line ac_paper" x="330" y="90" width="140" height="110" rx="4"></rect><rect class="ac_thin" x="340" y="100" width="120" height="90" rx="2"></rect><g transform="translate(400 147) scale(0.95)"><circle class="ac_line ac_paper" cx="0" cy="4" r="28"></circle><path class="ac_line" d="M0 4 V-12 M0 4 L12 12"></path><path class="ac_line" d="M-8 -30 H8 M0 -30 V-24"></path></g></g><g class="works_frame works_frame_3"><path class="ac_thin" d="M580 52 L530 90 M580 52 L630 90"></path><circle class="ac_ink" cx="580" cy="50" r="5"></circle><rect class="ac_line ac_paper" x="510" y="90" width="140" height="110" rx="4"></rect><rect class="ac_thin" x="520" y="100" width="120" height="90" rx="2"></rect><g transform="translate(580 147) scale(0.95)"><rect class="ac_line ac_paper" x="-30" y="-26" width="12" height="12" rx="3"></rect><path class="ac_line" d="M-27 -20 l3 3 l6 -7"></path><path class="ac_line" d="M-10 -20 H24"></path><rect class="ac_line ac_paper" x="-30" y="-8" width="12" height="12" rx="3"></rect><path class="ac_line" d="M-27 -2 l3 3 l6 -7"></path><path class="ac_line" d="M-10 -2 H14"></path><rect class="ac_line ac_paper" x="-30" y="10" width="12" height="12" rx="3"></rect><path class="ac_line" d="M-10 16 H24"></path></g></g><g transform="translate(677.5 208) scale(1.5)"><path class="ac_tail_glow" d="M22 118 C2 122 -4 100 6 86"></path><path class="ac_tail" d="M22 118 C2 122 -4 100 6 86"></path><path class="ac_cat" d="M22 60 Q25 38 29 25 Q31 17 37 20 L53 34 Z"></path><path class="ac_cat" d="M88 60 Q85 38 81 25 Q79 17 73 20 L57 34 Z"></path><path class="ac_cat" d="M55 29 C78 29 91 47 93 68 C95 88 95 104 90 114 C84 124 70 128 55 128 C40 128 26 124 20 114 C15 104 15 88 17 68 C19 47 32 29 55 29 Z"></path><g class="ac_eyes "><circle class="ac_eye" cx="35" cy="58" r="6.2"></circle><circle class="ac_eye" cx="59" cy="58" r="6.2"></circle></g></g><g class="works_pointer"><path class="ac_line" d="M648 318 L590 214"></path><circle class="ac_ink" cx="589" cy="212" r="4"></circle><path class="ac_arm" d="M706 306 L645.0 306 Q636 306 636 315.0 Q636 324 645.0 324 L706 324 Z"></path><path class="ac_arm_line" d="M678.0 306 L645.0 306 Q636 306 636 315.0 Q636 324 645.0 324 L678.0 324"></path></g><text class="ac_text ac_say" x="712" y="196">じゃーん！</text></svg>
+
+                        <!-- 右側の窓（ホームの「実行結果」と同じ形） -->
+                        <div class="terminal hero_anim" style="--delay: 0.4s" role="img" aria-label="作成物の一覧：電卓、タイマー、ストップウォッチ、TODOリスト、文字数カウンター、じゃんけん">
+                            <div class="terminal_bar" aria-hidden="true">
+                                <span class="terminal_dot"></span><span class="terminal_dot"></span><span class="terminal_dot is_filled"></span>
+                                <span class="terminal_title">作成物</span>
+                            </div>
+                            <div class="terminal_body" aria-hidden="true">
+                                <p class="term_line"><span class="term_prompt">$</span> <span class="win_type" style="--chars: 8">ls apps/</span><span class="term_cursor"></span></p>
+                                <p class="term_line win_out" style="--i: 0">calculator/　電卓</p>
+                                <p class="term_line win_out" style="--i: 1">timer/　タイマー</p>
+                                <p class="term_line win_out" style="--i: 2">stopwatch/　ストップウォッチ</p>
+                                <p class="term_line win_out" style="--i: 3">todo/　TODOリスト</p>
+                                <p class="term_line win_out" style="--i: 4">counter/　文字数カウンター</p>
+                                <p class="term_line win_out" style="--i: 5">janken/　じゃんけん</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 下の段：左に説明文、右にボタン（スマホでは縦に並ぶ） -->
+                    <div class="hero_bottom hero_anim" style="--delay: 0.5s">
+                        <p class="hero_text">HTML・CSS・JavaScript で作ったものです。<br>押すと、実際に動かして使えます。</p>
+                        <div class="hero_side">
+                            <div class="hero_buttons">
+                                <a href="#works" class="btn btn_primary">
+                                    作成物を見る
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                                </a>
+                                <a href="index.html#roadmap" class="btn btn_ghost">学習の道のり</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            <div class="scroll_hint" aria-hidden="true">
+                SCROLL
+                <span class="scroll_line"></span>
+            </div>
+            </section>
+
+            <div class="about_layout">
+                <!-- ===== 中身（PCでは左側） ===== -->
+                <div class="about_content">
+                    <section id="works" class="about_block works_block">
+                        <h2>作成物 <span>WORKS</span></h2>
+
+                        <!-- 作ったもの。左に絵、右に内容。カードを押すと、そのアプリがひらく -->
+                        <div class="work_list">
+                            <a id="work_calculator" class="work_card reveal" href="apps/calculator/index.html" data-page-name="電卓" data-page-sub="WORK 01">
+                                <svg class="work_thumb" viewBox="0 0 320 200" role="img" aria-label="電卓のアイコン"><rect class="ac_line ac_paper" x="6" y="6" width="308" height="188" rx="12"></rect><path class="ac_line" d="M6 34 H314"></path><circle class="ac_thin" cx="24" cy="20" r="5"></circle><circle class="ac_thin" cx="40" cy="20" r="5"></circle><circle class="ac_ink" cx="56" cy="20" r="5"></circle><g class="work_icon"><g transform="translate(160 116) scale(1.5)"><rect class="ac_line ac_paper" x="-28" y="-34" width="56" height="68" rx="7"></rect><rect class="ac_line" x="-20" y="-26" width="40" height="16" rx="3"></rect><rect class="ac_line" x="-20" y="-2" width="9" height="7" rx="2"></rect><rect class="ac_line" x="-6" y="-2" width="9" height="7" rx="2"></rect><rect class="ac_line" x="8" y="-2" width="9" height="7" rx="2"></rect><rect class="ac_line" x="-20" y="10" width="9" height="7" rx="2"></rect><rect class="ac_line" x="-6" y="10" width="9" height="7" rx="2"></rect><rect class="ac_line" x="8" y="10" width="9" height="7" rx="2"></rect><rect class="ac_line" x="-20" y="22" width="9" height="7" rx="2"></rect><rect class="ac_line" x="-6" y="22" width="9" height="7" rx="2"></rect><rect class="ac_line" x="8" y="22" width="9" height="7" rx="2"></rect></g></g></svg>
+                                <div class="work_body">
+                                    <span class="work_period"><span class="work_no">01</span>2026.12</span>
+                                    <h3>電卓</h3>
+                                    <p class="work_desc">たし算・ひき算・かけ算・わり算ができる電卓。キーボードでも使えます。</p>
+                                    <p class="hobby_label">使った技術</p>
+                                    <ul class="hobby_tags"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
+                                    <span class="work_open">ひらいて使う <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+                                </div>
+                            </a>
+
+                            <a id="work_timer" class="work_card reveal" href="apps/timer/index.html" data-page-name="タイマー" data-page-sub="WORK 02">
+                                <svg class="work_thumb" viewBox="0 0 320 200" role="img" aria-label="時計のアイコン"><rect class="ac_line ac_paper" x="6" y="6" width="308" height="188" rx="12"></rect><path class="ac_line" d="M6 34 H314"></path><circle class="ac_thin" cx="24" cy="20" r="5"></circle><circle class="ac_thin" cx="40" cy="20" r="5"></circle><circle class="ac_ink" cx="56" cy="20" r="5"></circle><g class="work_icon"><g transform="translate(160 116) scale(1.5)"><circle class="ac_line ac_paper" cx="0" cy="4" r="28"></circle><path class="ac_line" d="M0 4 V-12 M0 4 L12 12"></path><path class="ac_line" d="M-8 -30 H8 M0 -30 V-24"></path></g></g></svg>
+                                <div class="work_body">
+                                    <span class="work_period"><span class="work_no">02</span>2026.12</span>
+                                    <h3>タイマー</h3>
+                                    <p class="work_desc">時間を決めて数えるタイマー。残り時間が輪で分かり、時間になると音が鳴ります。</p>
+                                    <p class="hobby_label">使った技術</p>
+                                    <ul class="hobby_tags"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>SVG</li></ul>
+                                    <span class="work_open">ひらいて使う <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+                                </div>
+                            </a>
+
+                            <a id="work_stopwatch" class="work_card reveal" href="apps/stopwatch/index.html" data-page-name="ストップウォッチ" data-page-sub="WORK 03">
+                                <svg class="work_thumb" viewBox="0 0 320 200" role="img" aria-label="ストップウォッチのアイコン"><rect class="ac_line ac_paper" x="6" y="6" width="308" height="188" rx="12"></rect><path class="ac_line" d="M6 34 H314"></path><circle class="ac_thin" cx="24" cy="20" r="5"></circle><circle class="ac_thin" cx="40" cy="20" r="5"></circle><circle class="ac_ink" cx="56" cy="20" r="5"></circle><g class="work_icon"><g transform="translate(160 116) scale(1.5)"><circle class="ac_line ac_paper" cx="0" cy="4" r="28"></circle><path class="ac_line" d="M0 4 L10 -10"></path><circle class="ac_ink" cx="0" cy="4" r="3"></circle><path class="ac_line" d="M-6 -30 H6 M0 -30 V-24 M20 -20 l5 -5"></path><path class="ac_thin" d="M-20 4 h4 M16 4 h4 M0 24 v-4"></path></g></g></svg>
+                                <div class="work_body">
+                                    <span class="work_period"><span class="work_no">03</span>2026.12</span>
+                                    <h3>ストップウォッチ</h3>
+                                    <p class="work_desc">経過時間をはかるストップウォッチ。ラップを記録して、いちばん速いラップに印がつきます。</p>
+                                    <p class="hobby_label">使った技術</p>
+                                    <ul class="hobby_tags"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
+                                    <span class="work_open">ひらいて使う <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+                                </div>
+                            </a>
+
+                            <a id="work_todo" class="work_card reveal" href="apps/todo/index.html" data-page-name="TODOリスト" data-page-sub="WORK 04">
+                                <svg class="work_thumb" viewBox="0 0 320 200" role="img" aria-label="チェックリストのアイコン"><rect class="ac_line ac_paper" x="6" y="6" width="308" height="188" rx="12"></rect><path class="ac_line" d="M6 34 H314"></path><circle class="ac_thin" cx="24" cy="20" r="5"></circle><circle class="ac_thin" cx="40" cy="20" r="5"></circle><circle class="ac_ink" cx="56" cy="20" r="5"></circle><g class="work_icon"><g transform="translate(160 116) scale(1.5)"><rect class="ac_line ac_paper" x="-30" y="-26" width="12" height="12" rx="3"></rect><path class="ac_line" d="M-27 -20 l3 3 l6 -7"></path><path class="ac_line" d="M-10 -20 H24"></path><rect class="ac_line ac_paper" x="-30" y="-8" width="12" height="12" rx="3"></rect><path class="ac_line" d="M-27 -2 l3 3 l6 -7"></path><path class="ac_line" d="M-10 -2 H14"></path><rect class="ac_line ac_paper" x="-30" y="10" width="12" height="12" rx="3"></rect><path class="ac_line" d="M-10 16 H24"></path></g></g></svg>
+                                <div class="work_body">
+                                    <span class="work_period"><span class="work_no">04</span>2026.12</span>
+                                    <h3>TODOリスト</h3>
+                                    <p class="work_desc">やることを追加して、できたらチェック。ページを閉じても、ブラウザに保存されます。</p>
+                                    <p class="hobby_label">使った技術</p>
+                                    <ul class="hobby_tags"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>localStorage</li></ul>
+                                    <span class="work_open">ひらいて使う <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+                                </div>
+                            </a>
+
+                            <a id="work_counter" class="work_card reveal" href="apps/counter/index.html" data-page-name="文字数カウンター" data-page-sub="WORK 05">
+                                <svg class="work_thumb" viewBox="0 0 320 200" role="img" aria-label="文章と文字数のアイコン"><rect class="ac_line ac_paper" x="6" y="6" width="308" height="188" rx="12"></rect><path class="ac_line" d="M6 34 H314"></path><circle class="ac_thin" cx="24" cy="20" r="5"></circle><circle class="ac_thin" cx="40" cy="20" r="5"></circle><circle class="ac_ink" cx="56" cy="20" r="5"></circle><g class="work_icon"><g transform="translate(160 116) scale(1.5)"><rect class="ac_line ac_paper" x="-30" y="-30" width="60" height="60" rx="6"></rect><path class="ac_thin" d="M-20 -16 h40 M-20 -6 h40 M-20 4 h26"></path><text class="works_icon_text" x="0" y="24" text-anchor="middle">400</text></g></g></svg>
+                                <div class="work_body">
+                                    <span class="work_period"><span class="work_no">05</span>2026.12</span>
+                                    <h3>文字数カウンター</h3>
+                                    <p class="work_desc">文章の文字数を数えます。ES（エントリーシート）の「〇〇字以内」の確認に使えます。</p>
+                                    <p class="hobby_label">使った技術</p>
+                                    <ul class="hobby_tags"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
+                                    <span class="work_open">ひらいて使う <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+                                </div>
+                            </a>
+
+                            <a id="work_janken" class="work_card reveal" href="apps/janken/index.html" data-page-name="じゃんけん" data-page-sub="WORK 06">
+                                <svg class="work_thumb" viewBox="0 0 320 200" role="img" aria-label="グーとチョキの手のアイコン"><rect class="ac_line ac_paper" x="6" y="6" width="308" height="188" rx="12"></rect><path class="ac_line" d="M6 34 H314"></path><circle class="ac_thin" cx="24" cy="20" r="5"></circle><circle class="ac_thin" cx="40" cy="20" r="5"></circle><circle class="ac_ink" cx="56" cy="20" r="5"></circle><g class="work_icon"><g transform="translate(160 116) scale(1.5)"><rect class="ac_line ac_paper" x="-30" y="-6" width="34" height="30" rx="10"></rect><path class="ac_line" d="M-21 -6 V3 M-13 -6 V3 M-5 -6 V3"></path><rect class="ac_line ac_paper" x="8" y="2" width="26" height="22" rx="8"></rect><rect class="ac_line ac_paper" x="10" y="-26" width="8" height="30" rx="4" transform="rotate(-12 14 2)"></rect><rect class="ac_line ac_paper" x="23" y="-26" width="8" height="30" rx="4" transform="rotate(12 27 2)"></rect></g></g></svg>
+                                <div class="work_body">
+                                    <span class="work_period"><span class="work_no">06</span>2026.12</span>
+                                    <h3>じゃんけん</h3>
+                                    <p class="work_desc">黒猫とじゃんけんで勝負するゲーム。勝ち負けで猫の顔が変わります。</p>
+                                    <p class="hobby_label">使った技術</p>
+                                    <ul class="hobby_tags"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>SVG</li></ul>
+                                    <span class="work_open">ひらいて使う <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+                                </div>
+                            </a>
+
+                            <!--
+                            ===== 作品を追加するときのひな形 =====
+                            1. apps/ の中に、新しいフォルダ（例：apps/memo/）を作り、index.html・style.css・script.js を入れる
+                               （ほかのアプリのフォルダをコピーして、中身を書きかえると楽）
+                            2. 下の <a> をまるごとコピーして、いちばん上にはりつけ、中身を書きかえる
+                               ・href … アプリの場所／data-page-name … ページ移動のときに出す名前
+                               ・id は作品ごとに別の名前にする（左の目次 parts/toc.html から、その id へ移動できる）
+
+                            <a id="work_memo" class="work_card reveal" href="apps/memo/index.html" data-page-name="メモ帳" data-page-sub="WORK 07">
+                                <svg class="work_thumb" viewBox="0 0 320 200" aria-hidden="true">
+                                    <rect class="ac_line ac_paper" x="6" y="6" width="308" height="188" rx="12"></rect>
+                                    <path class="ac_line" d="M6 34 H314"></path>
+                                </svg>
+                                <div class="work_body">
+                                    <span class="work_period"><span class="work_no">07</span>2026.12</span>
+                                    <h3>作品の名前</h3>
+                                    <p class="work_desc">どんなものか、何ができるかを1〜2行で。</p>
+                                    <p class="hobby_label">使った技術</p>
+                                    <ul class="hobby_tags"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
+                                    <span class="work_open">ひらいて使う</span>
+                                </div>
+                            </a>
+                            -->
+                        </div>
+                    </section>
+                </div>
+            </div>
+        </div>
+
+        <!-- プロフィール（PCでは右側にいつも表示。中身は parts/profile.html から読み込む） -->
+        <aside id="site_profile" class="profile_side"></aside>
+    </main>
+
+    <!-- フッター（中身は parts/footer.html から読み込む） -->
+    <footer id="site_footer"></footer>
+
+    <!-- 上に戻るボタン -->
+    <button id="to_top" class="to_top" aria-label="ページの上に戻る">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="18 15 12 9 6 15"></polyline></svg>
+    </button>
+
+    <!-- JavaScript（include.js は必ず最後） -->
+    <script src="js/mode_button.js"></script>
+    <script src="js/menu.js"></script>
+    <script src="js/animation.js"></script>
+    <script src="js/page_transition.js"></script>
+    <script src="js/toc.js"></script>
+    <script src="js/include.js"></script>
+</body>
+</html>

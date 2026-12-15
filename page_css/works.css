@@ -1,0 +1,194 @@
+/* =========================================================
+   作成物のページ（works.html）専用
+   ・猫の絵の部品（.ac_line など）や、技術のチップ（.hobby_tags）は about.css のものを使う
+   ========================================================= */
+
+/* ---------- 最初の画面のイラスト：かべの作品を指し棒で指して紹介する猫 ---------- */
+
+/* かべにかけた額が、ゆらゆらゆれる（くぎを軸に） */
+.works_frame {
+    transform-box: fill-box;
+    transform-origin: 50% 0;
+    animation: works_swing 3.2s ease-in-out infinite;
+}
+
+.works_frame_2 {
+    animation-delay: -1.1s;
+}
+
+.works_frame_3 {
+    animation-delay: -2.2s;
+}
+
+@keyframes works_swing {
+    0%, 100% { transform: rotate(-1.5deg); }
+    50%      { transform: rotate(1.5deg); }
+}
+
+/* 指し棒を、ちょんちょんと動かす（猫の手もとを軸に） */
+.works_pointer {
+    transform-box: fill-box;
+    transform-origin: 100% 80%;
+    animation: works_point 1.6s ease-in-out infinite;
+}
+
+@keyframes works_point {
+    0%, 100% { transform: rotate(0deg); }
+    50%      { transform: rotate(6deg); }
+}
+
+/* ---------- 作成物の一覧：1つずつ縦に並べ、左に絵・右に内容 ---------- */
+.works_block {
+    container-type: inline-size;   /* 欄の幅に合わせて並べ方を変えるため */
+}
+
+.work_list {
+    margin-top: 32px;
+    border-top: 1px solid var(--border);
+}
+
+/* 1つの作品（線で区切る）。左：絵（1）／右：内容（2）。カード全体が、アプリへのリンク */
+.work_card {
+    color: inherit;
+    text-decoration: none;
+    transition: background-color 0.3s;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    align-items: center;
+    gap: clamp(20px, 3vw, 48px);
+    padding: clamp(24px, 2.6vw, 36px) 0;
+    border-bottom: 1px solid var(--border);
+}
+
+/* 作品の絵（アプリの窓の中にアイコン） */
+.work_thumb {
+    display: block;
+    width: 100%;
+    max-width: 300px;
+    height: auto;
+    overflow: visible;
+}
+
+/* マウスを乗せると、アイコンが少しはねる */
+.work_icon {
+    transform-box: fill-box;
+    transform-origin: center;
+    transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.work_card:hover .work_icon {
+    transform: translateY(-6px) scale(1.06);
+}
+
+/* キーボードでえらんだときも、どこにいるか分かるように */
+.work_card:focus-visible {
+    outline: 3px solid var(--text);
+    outline-offset: 4px;
+}
+
+/* 「ひらいて使う →」 */
+.work_open {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 18px;
+    padding-bottom: 2px;
+    border-bottom: 2px solid var(--text);
+    font-size: 14px;
+    font-weight: 800;
+}
+
+.work_open svg {
+    width: 16px;
+    height: 16px;
+    transition: transform 0.3s;
+}
+
+.work_card:hover .work_open svg {
+    transform: translateX(5px);
+}
+
+/* 期間（番号つき） */
+.work_period {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    color: var(--text-soft);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    font-variant-numeric: tabular-nums;
+}
+
+.work_no {
+    color: var(--text);
+    font-size: 12px;
+    letter-spacing: 0.1em;
+}
+
+/* 「制作中」のマーク */
+.now_badge {
+    display: inline-block;
+    padding: 0 8px;
+    background-color: var(--text);
+    color: var(--bg);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+}
+
+.work_body h3 {
+    margin-top: 8px;
+    font-size: clamp(19px, 1.8vw, 24px);
+    font-weight: 800;
+    line-height: 1.4;
+}
+
+.work_desc {
+    margin-top: 8px;
+    color: var(--text-soft);
+    font-size: 15px;
+    line-height: 1.9;
+}
+
+/* 「使った技術」の見出しとチップ（about.css の .hobby_label / .hobby_tags） */
+.work_body .hobby_label {
+    margin-top: 16px;
+}
+
+/* アイコンの中の数字（文字数カウンターの「400」） */
+.works_icon_text {
+    fill: var(--text);
+    font-size: 16px;
+    font-weight: 800;
+}
+
+/* 欄がせまいとき（スマホ）：趣味と同じく、左に小さめの絵・右に内容 */
+@container (max-width: 560px) {
+    .work_card {
+        grid-template-columns: 36% 1fr;
+        align-items: start;
+        gap: 14px;
+        padding: 20px 0;
+    }
+
+    .work_period {
+        gap: 6px;
+        font-size: 12px;
+    }
+
+    .work_body h3 {
+        margin-top: 4px;
+        font-size: 17px;
+    }
+
+    .work_desc {
+        margin-top: 4px;
+        font-size: 13px;
+        line-height: 1.8;
+    }
+
+    .work_body .hobby_label {
+        margin-top: 10px;
+    }
+}

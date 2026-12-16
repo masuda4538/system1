@@ -1,0 +1,185 @@
+/* ---------- 五目並べ ---------- */
+.gm {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+.gm_top {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 10px;
+    width: min(100%, 520px);
+}
+
+.gm_top .app_turn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    justify-self: start;
+    white-space: nowrap;
+}
+
+#gm_p2 {
+    justify-self: end;
+}
+
+.gm_msg {
+    font-size: 14px;
+    font-weight: 800;
+    text-align: center;
+}
+
+.gm_mini {
+    width: 14px;
+    height: 14px;
+    border: 2px solid #111111;
+    border-radius: 50%;
+}
+
+.gm_mini.is_black { background-color: #111111; }
+.gm_mini.is_white { background-color: #FFFFFF; }
+
+body.dark .gm_mini.is_black {
+    border-color: #FFFFFF;
+}
+
+/* 盤：15×15。マスのまん中に線がくるように、背景で十字をかく */
+.gm_board {
+    display: grid;
+    grid-template-columns: repeat(15, minmax(0, 1fr));
+    grid-template-rows: repeat(15, minmax(0, 1fr));
+    flex-shrink: 0;
+    width: min(100%, 540px, max(260px, 100vh - 370px));
+    width: min(100%, 540px, max(260px, 100svh - 370px));
+    aspect-ratio: 1 / 1;
+    padding: 6px;
+    border: 3px solid var(--text);
+    border-radius: 10px;
+    background-color: #E4E4E4;
+}
+
+.gm_cell {
+    position: relative;
+    min-width: 0;
+    min-height: 0;
+    padding: 0;
+    border: 0;
+    background:
+        linear-gradient(#555555, #555555) center / 1.5px 100% no-repeat,
+        linear-gradient(#555555, #555555) center / 100% 1.5px no-repeat;
+    cursor: pointer;
+}
+
+/* はしのマスは、線を半分にする（盤の外へ出ないように） */
+.gm_cell.is_top { background-size: 1.5px 50%, 100% 1.5px; background-position: center bottom, center; }
+.gm_cell.is_bottom { background-size: 1.5px 50%, 100% 1.5px; background-position: center top, center; }
+.gm_cell.is_left { background-size: 1.5px 100%, 50% 1.5px; background-position: center, right center; }
+.gm_cell.is_right { background-size: 1.5px 100%, 50% 1.5px; background-position: center, left center; }
+.gm_cell.is_top.is_left { background-size: 1.5px 50%, 50% 1.5px; background-position: center bottom, right center; }
+.gm_cell.is_top.is_right { background-size: 1.5px 50%, 50% 1.5px; background-position: center bottom, left center; }
+.gm_cell.is_bottom.is_left { background-size: 1.5px 50%, 50% 1.5px; background-position: center top, right center; }
+.gm_cell.is_bottom.is_right { background-size: 1.5px 50%, 50% 1.5px; background-position: center top, left center; }
+
+/* 星（目じるしの点） */
+.gm_cell.is_star::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 22%;
+    height: 22%;
+    border-radius: 50%;
+    background-color: #555555;
+    transform: translate(-50%, -50%);
+}
+
+.gm_cell:hover:not(:disabled)::after {
+    content: "";
+    position: absolute;
+    inset: 12%;
+    border-radius: 50%;
+    background-color: rgba(0, 0, 0, 0.18);
+}
+
+.gm_cell:disabled {
+    cursor: default;
+}
+
+/* 石 */
+.gm_stone {
+    position: absolute;
+    inset: 6%;
+    z-index: 1;
+    border: 2px solid #111111;
+    border-radius: 50%;
+    animation: gm_put 0.2s cubic-bezier(0.2, 0.8, 0.2, 1.4);
+}
+
+.gm_stone.is_black {
+    background: radial-gradient(circle at 35% 30%, #555555, #111111 60%);
+}
+
+.gm_stone.is_white {
+    background: radial-gradient(circle at 35% 30%, #FFFFFF, #DDDDDD 70%);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+@keyframes gm_put {
+    from { transform: scale(0.4); }
+}
+
+/* 最後に置いた石：まん中に小さな印 */
+.gm_stone.is_last::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 28%;
+    height: 28%;
+    border-radius: 50%;
+    background-color: #888888;
+    transform: translate(-50%, -50%);
+}
+
+/* 5つならんだ石 */
+.gm_stone.is_win {
+    box-shadow: 0 0 0 2px #E4E4E4, 0 0 0 4px #111111;
+}
+
+.gm_bottom {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.gm_bottom .app_btn {
+    min-height: 36px;
+    padding: 0 12px;
+    font-size: 13px;
+}
+
+@media (max-width: 900px) {
+    .gm_board {
+        width: min(100%, 460px, max(260px, 100vh - 400px));
+        width: min(100%, 460px, max(260px, 100svh - 400px));
+        padding: 4px;
+    }
+
+    .gm_msg {
+        font-size: 12px;
+    }
+
+    .gm_top .app_turn {
+        padding: 2px 8px;
+        font-size: 12px;
+    }
+
+    .gm_stone {
+        border-width: 1.5px;
+    }
+}

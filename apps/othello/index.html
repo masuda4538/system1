@@ -112,6 +112,7 @@
                     <li><span class="app_key">クリック</span><span>点が出ているマスに置ける。はさんだ石が、自分の色になる</span></li>
                     <li><span class="app_key">パス</span><span>置ける所がないときは、自動でパス</span></li>
                     <li><span class="app_key">勝ち</span><span>最後に、石が多い方の勝ち</span></li>
+                    <li><span class="app_key">待った</span><span>1手もどせる（猫と遊んでいるときは、猫の手といっしょに）</span></li>
                     <li><span class="app_key">ふたりで</span><span>黒（1P）と白（2P）が、交代で置く</span></li>
                     </ul>
                     <button type="button" class="app_btn is_primary app_help_close">わかった！</button>
@@ -132,6 +133,7 @@
 
                 <div class="ot_bottom">
                     <svg class="app_cat ot_cat" id="ot_cat" data-face="normal" viewBox="0 0 110 110" aria-hidden="true"><g transform="translate(0 -8)"><path class="ac_cat" d="M22 60 Q25 38 29 25 Q31 17 37 20 L53 34 Z"></path><path class="ac_cat" d="M88 60 Q85 38 81 25 Q79 17 73 20 L57 34 Z"></path><path class="ac_cat" d="M55 29 C78 29 91 47 93 68 C95 88 95 104 90 114 C84 124 70 128 55 128 C40 128 26 124 20 114 C15 104 15 88 17 68 C19 47 32 29 55 29 Z"></path><g class="app_face app_face_normal"><circle class="ac_eye" cx="40" cy="58" r="6.2"></circle><circle class="ac_eye" cx="64" cy="58" r="6.2"></circle></g><g class="app_face app_face_happy"><path class="ac_happy" d="M34 60 Q40 52 46 60 M58 60 Q64 52 70 60"></path></g><g class="app_face app_face_sad"><path class="ac_happy" d="M34 56 Q40 64 46 56 M58 56 Q64 64 70 56"></path><path class="app_tear" d="M72 64 q3 6 0 9 q-3 -3 0 -9 Z"></path></g></g></svg>
+                    <button type="button" class="app_btn" id="ot_undo">待った</button>
                     <button type="button" class="app_btn" id="ot_reset">はじめから</button>
                 </div>
             </div>

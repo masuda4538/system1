@@ -10,6 +10,7 @@ const message = document.getElementById('c4_msg');
 const levelBox = document.getElementById('c4_levels');
 const levelButtons = document.querySelectorAll('.c4_level');
 const resetButton = document.getElementById('c4_reset');
+const undoButton = document.getElementById('c4_undo');
 const vsButtons = document.querySelectorAll('.app_vs_btn');
 const tags = { 1: document.getElementById('c4_p1'), '-1': document.getElementById('c4_p2') };
 
@@ -27,6 +28,7 @@ let depth = 4;
 let over = false;
 let busy = false;
 let round = 0;
+let history = [];   // 置いた石 { r, c, color }（待った用）
 const cells = [];
 
 for (let r = 0; r < ROWS; r++) {
@@ -184,6 +186,7 @@ function updateButtons() {
   });
   tags[1].classList.toggle('is_now', turn === BLACK && !over);
   tags[-1].classList.toggle('is_now', turn === WHITE && !over);
+  undoButton.disabled = history.length === 0 || busy;
 }
 
 // c の列に、今の番の石を落とす
@@ -191,6 +194,7 @@ function play(c) {
   const r = dropRow(board, c);
   if (r < 0 || over) { return; }
   board[r][c] = turn;
+  history.push({ r: r, c: c, color: turn });
   drawDisc(r, c, true);
 
   const line = winLine(board, r, c);
@@ -236,11 +240,34 @@ colButtons.forEach(function (button, c) {
   });
 });
 
+// 待った：猫と遊んでいるときは、猫の石とあなたの石の2つをもどす
+undoButton.addEventListener('click', function () {
+  if (busy || history.length === 0) { return; }
+  let last = history.pop();
+  removeDisc(last);
+  if (vs === 'cat' && last.color === WHITE && history.length > 0) {
+    last = history.pop();
+    removeDisc(last);
+  }
+  round++;
+  turn = last.color;
+  over = false;
+  cellsBox.querySelectorAll('.is_win').forEach(function (d) { d.classList.remove('is_win'); });
+  message.textContent = '1手もどしました。' + nameOf(turn) + 'の番です（' + (turn === BLACK ? '黒' : '白') + '）';
+  updateButtons();
+});
+
+function removeDisc(m) {
+  board[m.r][m.c] = 0;
+  cells[m.r * COLS + m.c].textContent = '';
+}
+
 function start() {
   round++;
   board = [];
   for (let r = 0; r < ROWS; r++) { board.push(Array(COLS).fill(0)); }
   cells.forEach(function (cell) { cell.textContent = ''; });
+  history = [];
   turn = BLACK;
   over = false;
   busy = false;

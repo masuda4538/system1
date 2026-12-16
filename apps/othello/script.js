@@ -8,6 +8,7 @@ const boardBox = document.getElementById('ot_board');
 const message = document.getElementById('ot_msg');
 const cat = document.getElementById('ot_cat');
 const resetButton = document.getElementById('ot_reset');
+const undoButton = document.getElementById('ot_undo');
 const vsButtons = document.querySelectorAll('.app_vs_btn');
 const tags = { 1: document.getElementById('ot_p1'), '-1': document.getElementById('ot_p2') };
 
@@ -35,6 +36,7 @@ let turn = BLACK;
 let vs = 'cat';          // 'cat'（猫と）か 'two'（ふたりで）
 let busy = false;        // 猫が考えている間は、押せないようにする
 let lastMove = -1;
+let history = [];        // 待った用：置く前のようす
 let round = 0;
 const cells = [];
 
@@ -129,10 +131,12 @@ function draw(flipped) {
   document.getElementById('ot_count2').textContent = countOf(board, WHITE);
   tags[1].classList.toggle('is_now', turn === BLACK);
   tags[-1].classList.toggle('is_now', turn === WHITE);
+  undoButton.disabled = history.length === 0 || busy;
 }
 
 // 石を置いて、はさんだ石をひっくり返す
 function put(i, c) {
+  history.push({ board: board.slice(), turn: c, lastMove: lastMove });
   const list = flips(board, i, c);
   board[i] = c;
   list.forEach(function (k) { board[k] = c; });
@@ -286,6 +290,7 @@ function start() {
   turn = BLACK;
   busy = false;
   lastMove = -1;
+  history = [];
   cells.forEach(function (cell) { cell.textContent = ''; });
   cat.dataset.face = 'normal';
   document.getElementById('ot_name1').textContent = nameOf(BLACK);
@@ -300,6 +305,20 @@ vsButtons.forEach(function (button) {
     vsButtons.forEach(function (b) { b.setAttribute('aria-pressed', String(b === button)); });
     start();
   });
+});
+
+// 待った：猫と遊んでいるときは、あなた（黒）の番になるまでもどす
+undoButton.addEventListener('click', function () {
+  if (busy || history.length === 0) { return; }
+  let s = history.pop();
+  while (vs === 'cat' && s.turn === WHITE && history.length > 0) { s = history.pop(); }
+  round++;   // 猫が打つ予定があっても、取り消す
+  board = s.board;
+  turn = s.turn;
+  lastMove = s.lastMove;
+  cat.dataset.face = 'normal';
+  message.textContent = '1手もどしました。' + nameOf(turn) + 'の番です（' + colorName(turn) + '）';
+  draw();
 });
 
 resetButton.addEventListener('click', start);

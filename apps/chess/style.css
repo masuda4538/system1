@@ -1,0 +1,228 @@
+/* ---------- チェス ---------- */
+.ch {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    --board: min(100%, 520px, max(260px, 100vh - 420px));
+}
+
+@supports (height: 100svh) {
+    .ch {
+        --board: min(100%, 520px, max(260px, 100svh - 420px));
+    }
+}
+
+/* 名前と、取った駒の段 */
+.ch_row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: var(--board);
+    min-height: 34px;
+}
+
+.ch_row .app_turn {
+    flex-shrink: 0;
+    font-size: 12px;
+}
+
+.ch_taken {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    min-width: 0;
+    font-size: 20px;
+    line-height: 1;
+}
+
+.ch_taken .ch_piece {
+    position: static;
+    margin-right: -4px;
+    font-size: 20px;
+}
+
+.ch_taken small {
+    margin-left: 8px;
+    color: var(--text-soft);
+    font-size: 12px;
+    font-weight: 800;
+}
+
+/* 盤：明るいマスと暗いマス（盤は「物」なので、ダークモードでも同じ色） */
+.ch_board {
+    display: grid;
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    grid-template-rows: repeat(8, minmax(0, 1fr));
+    flex-shrink: 0;
+    width: var(--board);
+    aspect-ratio: 1 / 1;
+    border: 3px solid var(--text);
+    border-radius: 6px;
+    overflow: hidden;
+    container-type: inline-size;   /* 駒の大きさを、盤の幅（cqw）で決めるため */
+}
+
+.ch_cell {
+    position: relative;
+    display: grid;
+    place-items: center;
+    min-width: 0;
+    min-height: 0;
+    padding: 0;
+    border: 0;
+    cursor: pointer;
+}
+
+.ch_cell.is_light { background-color: #EEEEEE; }
+.ch_cell.is_dark  { background-color: #A8A8A8; }
+
+/* 最後に動いたマス・えらんだ駒・チェックされているキング */
+.ch_cell.is_last { box-shadow: inset 0 0 0 100px rgba(0, 0, 0, 0.12); }
+.ch_cell.is_selected { box-shadow: inset 0 0 0 100px rgba(0, 0, 0, 0.3); }
+.ch_cell.is_check { box-shadow: inset 0 0 0 4px #111111, inset 0 0 0 7px #FFFFFF; }
+
+/* 動けるマス：空きマスは点、相手の駒があるマスは輪 */
+.ch_cell.is_target::after {
+    content: "";
+    position: absolute;
+    width: 28%;
+    height: 28%;
+    border-radius: 50%;
+    background-color: rgba(0, 0, 0, 0.35);
+    pointer-events: none;
+}
+
+.ch_cell.is_target.has_piece::after {
+    width: 86%;
+    height: 86%;
+    border: 4px solid rgba(0, 0, 0, 0.4);
+    background: none;
+}
+
+/* 駒：白い駒は、白くぬって黒いふち */
+.ch_piece {
+    font-family: "Segoe UI Symbol", "Noto Sans Symbols 2", "DejaVu Sans", "Apple Symbols", serif;
+    font-size: 9cqw;   /* 1マスの 7割くらい */
+    line-height: 1;
+    pointer-events: none;
+    user-select: none;
+}
+
+.ch_piece.is_b {
+    color: #111111;
+}
+
+.ch_piece.is_w {
+    color: #FFFFFF;
+    -webkit-text-stroke: 1.5px #111111;
+    paint-order: stroke fill;
+    text-shadow: 0 1px 1px rgba(0, 0, 0, 0.35);
+}
+
+/* マスのすみの、列と行の名前 */
+.ch_file,
+.ch_rank {
+    position: absolute;
+    color: #555555;
+    font-size: 9px;
+    font-weight: 800;
+    line-height: 1;
+    pointer-events: none;
+}
+
+.ch_file { right: 3px; bottom: 2px; }
+.ch_rank { top: 3px; left: 3px; }
+
+.ch_msg {
+    min-height: 1.4em;
+    font-size: 14px;
+    font-weight: 800;
+    text-align: center;
+}
+
+.ch_bottom {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.ch_bottom .app_btn {
+    min-height: 36px;
+    padding: 0 12px;
+    font-size: 13px;
+}
+
+/* 昇格のえらぶカード */
+.ch_promote {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    z-index: 5;
+    padding: 14px 18px;
+    border: 3px solid var(--text);
+    border-radius: 14px;
+    background-color: var(--bg);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+    text-align: center;
+    transform: translate(-50%, -50%);
+}
+
+.ch_promote p {
+    margin-bottom: 8px;
+    font-weight: 800;
+}
+
+.ch_promote_btns {
+    display: flex;
+    gap: 6px;
+}
+
+.ch_pro {
+    width: 56px;
+    height: 56px;
+    padding: 0;
+    border: 2px solid var(--text);
+    border-radius: 10px;
+    background-color: #EEEEEE;
+    font-family: "Segoe UI Symbol", "Noto Sans Symbols 2", "DejaVu Sans", "Apple Symbols", serif;
+    font-size: 38px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.ch_pro.is_w { color: #FFFFFF; -webkit-text-stroke: 1.5px #111111; paint-order: stroke fill; }
+.ch_pro.is_b { color: #111111; }
+
+.ch_pro:hover {
+    background-color: #CCCCCC;
+}
+
+@media (max-width: 900px) {
+    .ch {
+        gap: 6px;
+        --board: min(100%, 460px, max(236px, 100vh - 446px));
+    }
+
+    @supports (height: 100svh) {
+        .ch {
+            --board: min(100%, 460px, max(236px, 100svh - 446px));
+        }
+    }
+
+    .ch_row {
+        min-height: 28px;
+    }
+
+    .ch_taken,
+    .ch_taken .ch_piece {
+        font-size: 16px;
+    }
+
+    .ch_msg {
+        font-size: 13px;
+    }
+}

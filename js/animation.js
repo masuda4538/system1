@@ -123,6 +123,14 @@ function setupScroll() {
   toTopButton.addEventListener('click', function () {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   });
+
+  // 右のプロフィールの「ページTOPに戻る」ボタン
+  // （プロフィールはあとから読みこまれるので、document でまとめてクリックを受け取る）
+  document.addEventListener('click', function (event) {
+    if (event.target.closest('[data-to-top]')) {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  });
 }
 
 setupReveal();
